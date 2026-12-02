@@ -57,7 +57,7 @@ final class Catalog {
 	}
 
 	/**
-	 * Get catalog (cached, stale on failure). Index only — no page HTML.
+	 * Get catalog (cached, stale on failure). Index only: no page HTML.
 	 *
 	 * @return array<string,mixed>|\WP_Error
 	 */

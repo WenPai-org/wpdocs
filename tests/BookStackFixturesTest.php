@@ -4,7 +4,7 @@
  *
  *   php tests/BookStackFixturesTest.php
  *
- * Fixtures live in tests/fixtures/bookstack/*.json — refresh by saving
+ * Fixtures live in tests/fixtures/bookstack/*.json: refresh by saving
  * live API responses (strip secrets); never commit tokens.
  *
  * @package Wpdocs

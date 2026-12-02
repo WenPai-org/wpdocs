@@ -445,7 +445,7 @@ final class Settings {
 		}
 
 		// Persist only keys that were saved before, posted now, or generated
-		// secrets — never inject pure defaults into the option. Absent keys keep
+		// secrets: never inject pure defaults into the option. Absent keys keep
 		// "unset" semantics downstream (e.g. tree_url → default /books probe).
 		$generated = array( 'refresh_secret', 'git_webhook_secret' );
 		$persist   = array();

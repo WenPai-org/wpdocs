@@ -83,12 +83,12 @@
 				</div></div>
 			</div>
 		</div>
-		<p class="note">取舍逻辑：第一卡四行（主选择/连接/绑定/跳转）都是「现在怎样」的直接答案，且各带 pill 异常态，留；第二卡里四条端点是诊断证据——首页/站点地图/发布树/接口的成败已由第一卡「CocoBook 已连接/探测失败」pill 和顶部 .next/notice 承担。规则：<strong>全部正常 → details 收起；任一端点失败/异常 → PHP 输出 open 默认展开</strong>，summary 行同时带异常计数。「探测失败率」聚合结论留在外面。</p>
+		<p class="note">取舍逻辑：第一卡四行（主选择/连接/绑定/跳转）都是「现在怎样」的直接答案，且各带 pill 异常态，留；第二卡里四条端点是诊断证据，首页/站点地图/发布树/接口的成败已由第一卡「CocoBook 已连接/探测失败」pill 和顶部 .next/notice 承担。规则：<strong>全部正常 → details 收起；任一端点失败/异常 → PHP 输出 open 默认展开</strong>，summary 行同时带异常计数。「探测失败率」聚合结论留在外面。</p>
 	</section>
 
 	<!-- ============ ② 同步 webhook ============ -->
 	<section class="cmp-sec">
-		<h2>② 工具 · 同步 — CocoBook Webhook 挤成两节</h2>
+		<h2>② 工具 · 同步，CocoBook Webhook 挤成两节</h2>
 		<p class="why">现状：字段里 code + 两条 hint 上下叠，像两节。提案：合并成一条 hint；URL 后加 kit copy_button（0.8 已入库原语）。</p>
 		<div class="cmp-grid">
 			<div class="cmp-col">

@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin menus — wenpai-admin-ui 档 A.
+ * Admin menus: wenpai-admin-ui 档 A.
  *
  * @package Wpdocs
  */
@@ -558,7 +558,7 @@ final class Menu {
 	}
 
 	/**
-	 * Books list for settings checkgroup — cached; remote fetch only on miss/expiry.
+	 * Books list for settings checkgroup: cached; remote fetch only on miss/expiry.
 	 * Books change rarely, so the TTL is long; a settings save marks it stale.
 	 *
 	 * @return array<string,mixed>|\WP_Error|null

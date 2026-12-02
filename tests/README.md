@@ -12,7 +12,7 @@ php tests/BindResolveDraftTest.php
 php tests/PublishProbeTest.php
 ```
 
-需要：PHP ≥ 8.0，`php` 在 PATH。不连数据库、不启 Studio、不读密钥。
+需要：PHP ≥ 8.0，`php` 在 PATH。无需数据库、Studio 或密钥。
 
 | 文件 | 作用 |
 |------|------|

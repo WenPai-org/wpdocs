@@ -4,7 +4,7 @@
  *
  * Exact: post_name === docs_page_slug (optional book filter).
  * Book+page: post_name === "{book}/{page}" or "{book}-{page}".
- * Fuzzy (prefix / Levenshtein / title): stubbed empty — never invents a weak bind.
+ * Fuzzy (prefix / Levenshtein / title): stubbed empty: never invents a weak bind.
  *
  * @package Wpdocs
  */

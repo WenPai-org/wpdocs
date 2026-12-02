@@ -566,7 +566,7 @@ final class WPMind {
 			}
 		}
 
-		// 2. Cached CocoBook catalog links (file cache peek only — zero network).
+		// 2. Cached CocoBook catalog links (file cache peek only: zero network).
 		if ( count( $collected ) < $limit && function_exists( 'get_post' ) && class_exists( Client::class ) && self::settings_configured() ) {
 			try {
 				$cached = Client::peek( 'catalog_v1' );

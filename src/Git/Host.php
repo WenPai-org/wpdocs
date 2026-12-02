@@ -1,6 +1,6 @@
 <?php
 /**
- * Embedded Git_It_Write host — settings backed by wpdocs options.
+ * Embedded Git_It_Write host: settings backed by wpdocs options.
  *
  * @package Wpdocs
  */

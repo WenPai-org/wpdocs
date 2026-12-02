@@ -50,7 +50,7 @@ body.wenpai-ui-page .wenpai-app .field-ctl-row .btn .wenpai-ico {
 
 /* Status rows: kit owns .simple-row + .tile; no product kv override. */
 
-/* —— chrome density (overlay numbers) —— */
+/* == chrome density (overlay numbers) == */
 body.wenpai-ui-page .wenpai-app .wenpai-page-head {
   align-items: center;
   margin-bottom: 0;
@@ -182,7 +182,7 @@ body.wenpai-ui-page .wenpai-app .sr-only {
 .wenpai-app .wenpai-page-head .wenpai-subnav { margin: 0; }
 .wenpai-app .wenpai-subnav .seg { display: inline-flex; }
 
-/* Choice cards on settings — full width; simple page stacks label above cards. */
+/* Choice cards on settings: full width; simple page stacks label above cards. */
 .wenpai-app .wpdocs-settings-form .choice-cards {
   width: 100%;
 }

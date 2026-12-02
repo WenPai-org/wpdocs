@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased — 审计修复（绑定接管 + 反查 + UI 细节）
+## Unreleased，审计修复（绑定接管 + 反查 + UI 细节）
 
 - **绑定可驱动内容接管**：`Frontend::entry_for()` 在 catalog（BookStack `wp-id`/`wp-path`/`wp-slug` 标签）未命中时，回退查 `wpdocs_bindings` 的 active 绑定；绑定文章在「文档站读取」模式下渲染 CocoBook 正文并共用 `cocobook:page:{id}` 评论。标签仍是首选来源。
 - **修复绑定反查**：`assets/admin/admin.js` 原发送 `post_id=` 且按顶层字段读响应，与 REST `/bindings/resolve`（`wp_post_id`/`docs_page_id` 参数、`{row:…}` 包裹）不匹配，反查恒失败。现发送 `id=`（后端先按文章、再按文档页解析），JS 从 `data.row` 取值。
@@ -13,12 +13,12 @@
 - **新增 `uninstall.php`**：卸载时删除 `wpdocs_*` options/transients、`wpdocs_bindings`/`wpdocs_redirects` 表、`wpdocs_check`/`wpdocs_sync_legacy`/`wpdocs_catalog_rebuild` cron、`wp-content/cache/wpdocs/` 文件缓存。`cocobook_docs_*` 别名与 `giw_*` option 保留（旧插件回滚路径 / 独立 GIW 数据）。
 - **`Settings::save()` 持久化瘦身**：option 只写「曾保存过 / 本次提交过 / 生成的密钥」三类键，不再把全部 defaults 落库；`tree_url` 空值不再持久化（UI 语义本就是留空 = 默认 `/books`），旧保存遗留的 `tree_url=''` 会在下次保存时清掉。
 - **catalog 索引 stale-while-revalidate**：`Catalog::get()` 在索引过期/被标记 stale 时返回旧缓存并通过 `wpdocs_catalog_rebuild` 单次 cron 事件后台重建，前台不再同步等待全站扫描；无缓存首次仍同步构建一次；`DISABLE_WP_CRON` 时回退旧的同步行为。
-- **映射一致性抽检**：`DriftCheck::run()` 新增 `consistency` 段，比较 active 绑定与 catalog `wp-id` 标签——`both`/`binding_only`/`tag_only`/`conflict` 四类计数；概览页在 `conflict>0` 时给出 warn 提示（标签优先，提示去绑定页核对）。为「绑定表收敛为唯一权威」的迁移决策提供数据。
+- **映射一致性抽检**：`DriftCheck::run()` 新增 `consistency` 段，比较 active 绑定与 catalog `wp-id` 标签，`both`/`binding_only`/`tag_only`/`conflict` 四类计数；概览页在 `conflict>0` 时给出 warn 提示（标签优先，提示去绑定页核对）。为「绑定表收敛为唯一权威」的迁移决策提供数据。
 - **列表截断透明化**：绑定/跳转表格超 100 条时显示「共 N 条，显示最近 M 条」提示（kit 无分页原语，先保证不误导）。
 - **清理 `.tmp-giw/`**：GIW 上游留存目录删除，对软链目录跑 Plugin Check 不再出现 compressed/hidden 文件误报。
 - 验证：`tests/run.sh` ALL PASS；lint findings=0；Studio 实测 `?id=` 正反查命中、绑定文章输出 `X-Wpdocs-Page: 5975` 与 `.wpdocs-body`；`save()` 后 option 中 `tree_url` 已移除、`/status` tree 探测恢复 `/books` 200；标记 catalog stale 后前台 0.14s 返回并自动完成后台重建；`DriftCheck::run()` consistency 段实测输出。
 
-## Unreleased — Settings schema 迁移（kit 0.10.3）
+## Unreleased: Settings schema 迁移（kit 0.10.3）
 
 - vendor wenpai-admin-ui **0.10.2 → 0.10.3**。
 - 设置页接入 `Wenpai_Admin_Settings` schema（`src/Admin/Schema.php`）：16 个叶子字段走 `field_html()`，声明 type/label/desc/mode/group/depends_on；`content_mode`/`mode`/`comments` 等自定义控件仍注册进 schema 供 depends_on 与服务端初始状态。
@@ -27,9 +27,9 @@
 - 密钥字段换 kit `secret` 类型：自带「已保存」态、「显示」开关、「清除已保存的值」。
 - wp-config 常量锁定字段保留 `<code>` 展示（包在带 mode/group 属性的包装里，分组显隐不受影响）。
 - 自定义件保留：主选择/读取范围 choice 卡、书目 checkgroup（远程数据）、试点/文章类型 CSV、Git 仓库组合字段、状态行、开关行。
-- 验证：`tests/run.sh` 全绿；lint PASS findings=0；Studio wpdocs-dev 实测——三内容源切换显隐正确、分组 section 显隐正确、保存往返 site_tag/git_repositories 正确、简单+keep 连接块无重复输入、零 JS 错误。
+- 验证：`tests/run.sh` 全绿；lint PASS findings=0；Studio wpdocs-dev 实测，三内容源切换显隐正确、分组 section 显隐正确、保存往返 site_tag/git_repositories 正确、简单+keep 连接块无重复输入、零 JS 错误。
 
-## Unreleased — Admin UI kit 0.9.0 + IA 收敛
+## Unreleased: Admin UI kit 0.9.0 + IA 收敛
 
 - vendor wenpai-admin-ui **0.6.2 → 0.9.0**：书目 `chk-grid` → kit `checkgroup`；文档页搜索/试解析/别名预览 → kit `suggest` + `preview`；跳转筛选 → `list_bar`；表格行操作 → `row_actions`；帮助页 → `help_page` 骨架；内容源显隐 → kit `depends_on`。
 - 简单/高级与分组改用 kit 0.9 合同：`mode()`/`mode_attrs()`/`section()`/`group_attrs()` + `[data-wenpai-groups]`，私有 `data-for-mode`/`data-adv-group` 全部移除；同步页 Webhook 改 `code_inline()`。
@@ -40,7 +40,7 @@
 - 性能：设置页书目列表走 `Client::remember` 缓存（TTL 1h，保存设置时失效）；同步页删除未使用的 books 远程请求。后台各页 ≈ WP 基线。
 - 左侧菜单名「文派文档」→「文档」（浏览器标题不变）。
 
-## Unreleased — Admin UI baseline
+## Unreleased: Admin UI baseline
 
 - vendor 精确的 wenpai-admin-ui **0.3.2** tag；菜单迁到「设置 → 文派文档」，新链接统一 `options-general.php?page=wpdocs&tab=...`，保留旧深链回调与文档标题。
 - 概览 / 设置 / 工具 / 帮助共用一个页面路由；绑定、跳转、同步仍为工具内 subnav。设置保存与行动作保留 `updated/error/mode/filter` 状态，新增 `tests/AdminUrlTest.php`。
@@ -48,14 +48,14 @@
 - 健康提示不再暴露 cURL / 主机错误详情；页脚和清除密钥文案统一中文。
 - 验收：`tests/run.sh` 全绿；Admin UI lint + `--strict-colors` 通过；Chrome 九个新旧入口 200、360px 无横向溢出、无 JS 错误；原值保存前后 option 完全一致。helper 迁移仍待包含 `Wenpai_Admin_UI` 的正式 kit 版本。
 
-## 0.3.0 — 2026-11-03
+## 0.3.0: 2026-11-03
 
 ### 三种内容模式 + Git
 
 - 主选择「内容从哪来」三选一：**保留正文** / **文档站读取** / **Git 写入**
 - 设置：主选择 → 该源连接 → 旁路能力（旧链跳转）；Git 仓库用 `owner/name` 一行；工具子页仍是绑定/跳转/同步（同步按源切换）
 - 统一评论仅「文档站读取」；整合 Git it Write；保留正文下可一次性从 CocoBook 导入；旧 `mode=off` 迁移为保留正文
-- UI 命名收口：产品侧说 CocoBook，模式名钉死「读取 / 写入 / 保留」
+- UI 命名统一：产品侧说 CocoBook，模式名钉死「读取 / 写入 / 保留」
 - 设置对齐档 A：简单页一张卡（主选择 + 该源连接 + 旁路）；保存设置；导入用 `.wenpai-gate`
 - 保存不再因隐藏面板误清书目 / Git 仓库；概览 `.next` 按内容源给出
 - 工具 → 绑定：列表「远端」列显示 CocoBook 页标题；404→远端失效、别名漂移→别名已变（`Bind\RemoteMeta`，短 TTL transient，不存正文）
@@ -96,7 +96,7 @@
 - `tests/redirect-vs-cocobook-docs.md` 对照旧仓勾完；Redirect TODO 注释清除
 
 
-## 0.3.0-dev — 2026-11-02
+## 0.3.0-dev: 2026-11-02
 
 - Admin：vendor wenpai-admin-ui **0.2.3**，三页换 `.wenpai-app` 壳（需 `prototypes/wpdocs/APPROVAL.md`）。
 - REST upsert 同时接受 JSON 与表单参数；`wp_post_id<=0` 拒绝写入。

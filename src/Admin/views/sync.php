@@ -1,6 +1,6 @@
 <?php
 /**
- * Tools · sync — 按当前内容模式只露相关动作。
+ * Tools · sync，按当前内容模式只露相关动作。
  *
  * @package Wpdocs
  *

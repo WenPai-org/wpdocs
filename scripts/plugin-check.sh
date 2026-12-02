@@ -77,7 +77,7 @@ if [[ "${WPDOCS_SKIP_ZIP:-}" != "1" ]]; then
 		ZIP_PATH="$REPO_ROOT/dist/${PLUGIN_SLUG}-${VER}-candidate.zip"
 	fi
 	if [[ ! -f "$ZIP_PATH" ]]; then
-		echo "missing zip $ZIP_PATH — run: python3 scripts/build-candidate.py --version <ver>" >&2
+		echo "missing zip $ZIP_PATH: run: python3 scripts/build-candidate.py --version <ver>" >&2
 		exit 2
 	fi
 	if [[ -e "$LIVE" || -L "$LIVE" ]]; then

@@ -272,7 +272,7 @@ final class Controller {
 	}
 
 	/**
-	 * POST /bindings/resolve-batch — source=slug drafts.
+	 * POST /bindings/resolve-batch: source=slug drafts.
 	 *
 	 * Default is dry-run (no table writes). Upsert only when apply=true.
 	 *
@@ -400,7 +400,7 @@ final class Controller {
 	}
 
 	/**
-	 * GET /search?q= — BookStack search proxy (Token required).
+	 * GET /search?q=: BookStack search proxy (Token required).
 	 *
 	 * @return WP_REST_Response|WP_Error
 	 */
@@ -435,7 +435,7 @@ final class Controller {
 	}
 
 	/**
-	 * GET /suggest?q= — bind candidates from BookStack search (pages by default).
+	 * GET /suggest?q=: bind candidates from BookStack search (pages by default).
 	 *
 	 * @return WP_REST_Response|WP_Error
 	 */

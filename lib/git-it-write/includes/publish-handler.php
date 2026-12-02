@@ -99,7 +99,7 @@ class GIW_Publish_Handler{
         $repo = GIW_Discovery::find( $base_dir, $dir_name );
 
         if( !$repo ){
-            GIW_Utils::log( 'publish_by_dir_name: repo not found — ' . $dir_name );
+            GIW_Utils::log( 'publish_by_dir_name: repo not found: ' . $dir_name );
             return false;
         }
 
