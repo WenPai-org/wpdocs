@@ -176,8 +176,14 @@ wpdocs_ms_expect(
 );
 
 Abilities::reset();
+$GLOBALS['wpdocs_ut_actions'] = array();
 Abilities::register();
 Abilities::register(); // Idempotent second call.
+wpdocs_ms_expect(
+	'wp_abilities_api_init registers at priority 20 (after wpbee-connect)',
+	$GLOBALS['wpdocs_ut_actions']['wp_abilities_api_init'][0]['priority'] ?? 0,
+	20
+);
 Abilities::register_category();
 Abilities::register_abilities();
 

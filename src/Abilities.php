@@ -48,7 +48,7 @@ final class Abilities {
 
 		if ( function_exists( 'add_action' ) ) {
 			add_action( 'wp_abilities_api_categories_init', array( self::class, 'register_category' ) );
-			add_action( 'wp_abilities_api_init', array( self::class, 'register_abilities' ) );
+			add_action( 'wp_abilities_api_init', array( self::class, 'register_abilities' ), 20 );
 		}
 
 		if ( function_exists( 'add_filter' ) ) {
