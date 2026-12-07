@@ -50,23 +50,6 @@ wp_clear_scheduled_hook( 'wpdocs_sync_legacy' );
 wp_clear_scheduled_hook( 'wpdocs_catalog_rebuild' );
 delete_transient( 'wpdocs_cat_rebuild_lock' );
 
-// File cache: wp-content/cache/wpdocs/.
-$dir = trailingslashit( WP_CONTENT_DIR ) . 'cache/wpdocs/';
-if ( is_dir( $dir ) ) {
-	require_once ABSPATH . 'wp-admin/includes/file.php';
-	WP_Filesystem();
-	global $wp_filesystem;
-	if ( $wp_filesystem ) {
-		$wp_filesystem->delete( $dir, true );
-	} else {
-		// Fallback: plain recursive delete.
-		$it = new RecursiveIteratorIterator(
-			new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ),
-			RecursiveIteratorIterator::CHILD_FIRST
-		);
-		foreach ( $it as $f ) {
-			$f->isDir() ? rmdir( $f->getPathname() ) : unlink( $f->getPathname() );
-		}
-		rmdir( $dir );
-	}
-}
+// File cache: isolated per site in Multisite (`site-{blog_id}/`), root in single-site.
+require_once __DIR__ . '/src/Cache.php';
+\Wpdocs\Cache::clear();

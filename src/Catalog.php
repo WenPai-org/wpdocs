@@ -11,6 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/Cache.php';
+
 /**
  * Builds and queries the page index.
  *
@@ -36,11 +38,21 @@ final class Catalog {
 	public const REBUILD_HOOK = 'wpdocs_catalog_rebuild';
 
 	/**
-	 * Memoized catalog for this request.
+	 * Memoized catalog for this request, keyed by Cache::scope_key().
 	 *
-	 * @var array<string,mixed>|null
+	 * @var array<string,array<string,mixed>>
 	 */
-	private static ?array $memo = null;
+	private static array $memo = array();
+
+	/**
+	 * Reset in-memory catalog memo for the active site (or a target Multisite blog_id).
+	 *
+	 * @param int|null $blog_id Optional target blog ID.
+	 */
+	public static function reset_memo( ?int $blog_id = null ): void {
+		$scope = null === $blog_id ? Cache::scope_key() : Cache::scope_key( $blog_id );
+		unset( self::$memo[ $scope ] );
+	}
 
 	/**
 	 * Resolve catalog-index TTL from the page body setting.
@@ -62,32 +74,33 @@ final class Catalog {
 	 * @return array<string,mixed>|\WP_Error
 	 */
 	public static function get() {
-		if ( null !== self::$memo ) {
-			return self::$memo;
+		$scope = Cache::scope_key();
+		if ( isset( self::$memo[ $scope ] ) ) {
+			return self::$memo[ $scope ];
 		}
 		$ttl = self::index_ttl( (int) Settings::get( 'page_ttl' ) );
 		$hit = Client::peek( self::KEY );
 		if ( $hit && ! $hit['s'] && ( time() - $hit['t'] ) < $ttl ) {
-			self::$memo = $hit['d'];
-			return self::$memo;
+			self::$memo[ $scope ] = $hit['d'];
+			return self::$memo[ $scope ];
 		}
 		if ( $hit ) {
 			// WP-Cron fully disabled: keep the old synchronous rebuild.
 			if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
-				$cat = Client::remember( self::KEY, $ttl, array( self::class, 'build' ) );
-				self::$memo = is_wp_error( $cat ) ? $hit['d'] : $cat;
-				return self::$memo;
+				$cat                  = Client::remember( self::KEY, $ttl, array( self::class, 'build' ) );
+				self::$memo[ $scope ] = is_wp_error( $cat ) ? $hit['d'] : $cat;
+				return self::$memo[ $scope ];
 			}
 			// Expired or marked stale: serve the last good index and rebuild in
 			// the background so page views never block on a full catalog sweep.
 			self::schedule_rebuild();
-			self::$memo = $hit['d'];
-			return self::$memo;
+			self::$memo[ $scope ] = $hit['d'];
+			return self::$memo[ $scope ];
 		}
 		// No cache at all (first run / cleared): one synchronous build.
 		$cat = Client::remember( self::KEY, $ttl, array( self::class, 'build' ) );
 		if ( ! is_wp_error( $cat ) ) {
-			self::$memo = $cat;
+			self::$memo[ $scope ] = $cat;
 		}
 		return $cat;
 	}
@@ -112,7 +125,7 @@ final class Catalog {
 
 	/** Force a rebuild now. Returns the catalog or error. */
 	public static function rebuild() {
-		self::$memo = null;
+		self::reset_memo();
 		Client::mark_stale( self::KEY );
 		Client::$last_error = null;
 		delete_transient( 'wpdocs_cat_rebuild_lock' );
@@ -321,7 +334,7 @@ final class Catalog {
 			Client::mark_stale( 'page_' . $page_id );
 		}
 		Client::mark_stale( self::KEY );
-		self::$memo = null;
+		self::reset_memo();
 	}
 
 	/**

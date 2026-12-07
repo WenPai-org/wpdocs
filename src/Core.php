@@ -50,12 +50,28 @@ final class Core {
 		Frontend::register();
 		Embed::register();
 		Integration\WPMind::register();
+		Abilities::register();
 		add_action( 'rest_api_init', array( self::class, 'routes' ) );
 		add_action( self::CHECK_HOOK, array( self::class, 'daily_check' ) );
 		add_action( Catalog::REBUILD_HOOK, array( Catalog::class, 'rebuild' ) );
 		add_action( 'init', array( self::class, 'ensure_schedule' ) );
+		add_action( 'wp_uninitialize_site', array( self::class, 'on_uninitialize_site' ) );
 		if ( is_admin() ) {
 			add_action( 'admin_notices', array( self::class, 'health_notice' ) );
+		}
+	}
+
+	/**
+	 * Remove isolated disk cache directory when a Multisite subsite is deleted.
+	 *
+	 * @param object|int $old_site Deleted WP_Site object or numeric blog ID.
+	 */
+	public static function on_uninitialize_site( $old_site ): void {
+		$blog_id = is_object( $old_site ) && isset( $old_site->blog_id )
+			? (int) $old_site->blog_id
+			: (int) $old_site;
+		if ( $blog_id > 0 && Cache::is_multisite() ) {
+			Client::clear_cache( $blog_id );
 		}
 	}
 

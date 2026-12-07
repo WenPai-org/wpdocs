@@ -13,10 +13,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/Cache.php';
+
 /**
  * Read-only BookStack client.
  *
- * Page bodies are cached as files under wp-content/cache/wpdocs/ so
+ * Page bodies are cached as files under wp-content/cache/wpdocs/ (or
+ * wp-content/cache/wpdocs/site-{blog_id}/ in Multisite) so
  * large HTML never lands in wp_options. The last good copy is never deleted:
  * the webhook, the daily check and a manual sync only mark entries stale, and a
  * stale entry is replaced only after a successful fetch. If CocoBook can't be
@@ -138,25 +141,43 @@ final class Client {
 		return is_wp_error( $fresh ) ? $fresh : new \WP_Error( 'cocobook_docs_empty', 'Empty response' );
 	}
 
-	/** Cache directory (created on demand). */
-	public static function cache_dir(): string {
-		$dir = trailingslashit( WP_CONTENT_DIR ) . 'cache/wpdocs/';
-		if ( ! is_dir( $dir ) ) {
-			wp_mkdir_p( $dir );
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-			@file_put_contents( $dir . 'index.php', "<?php // Silence.\n" );
+	/**
+	 * Cache directory for the active site (or target Multisite blog_id), created on demand.
+	 *
+	 * @param int|null $blog_id Optional target blog ID in Multisite mode.
+	 */
+	public static function cache_dir( ?int $blog_id = null ): string {
+		return Cache::dir( $blog_id, true );
+	}
+
+	/**
+	 * Clear cached entries for the active site (or target Multisite blog_id).
+	 *
+	 * In Multisite mode, deletes only `cache/wpdocs/site-{blog_id}/` without
+	 * touching other subsite cache directories.
+	 *
+	 * @param int|null $blog_id Optional target blog ID in Multisite mode.
+	 * @return int Number of cached JSON files removed.
+	 */
+	public static function clear_cache( ?int $blog_id = null ): int {
+		if ( class_exists( Catalog::class, false ) ) {
+			Catalog::reset_memo( $blog_id );
 		}
-		return $dir;
+		if ( class_exists( Frontend::class, false ) ) {
+			Frontend::reset_cache( $blog_id );
+		}
+		return Cache::clear( $blog_id );
 	}
 
 	/**
 	 * Cache file path for a key.
 	 *
-	 * @param string $key Key.
+	 * @param string $key    Key.
+	 * @param bool   $create Create directory on demand when writing.
 	 */
-	private static function cache_path( string $key ): string {
+	private static function cache_path( string $key, bool $create = false ): string {
 		$safe = preg_replace( '/[^a-z0-9_\-]/', '_', strtolower( $key ) );
-		return self::cache_dir() . $safe . '-' . substr( md5( $key . wp_salt( 'auth' ) ), 0, 10 ) . '.json';
+		return Cache::dir( null, $create ) . $safe . '-' . substr( md5( $key . wp_salt( 'auth' ) ), 0, 10 ) . '.json';
 	}
 
 	/**
@@ -176,7 +197,7 @@ final class Client {
 	 * @return array{t:int,d:array<string,mixed>}|null
 	 */
 	private static function cache_read( string $key ): ?array {
-		return self::file_read( self::cache_path( $key ) );
+		return self::file_read( self::cache_path( $key, false ) );
 	}
 
 	/**
@@ -209,7 +230,7 @@ final class Client {
 	 * @param array<string,mixed> $data Data.
 	 */
 	private static function cache_write( string $key, array $data ): void {
-		self::file_write( self::cache_path( $key ), array( 't' => time(), 's' => false, 'd' => $data ) );
+		self::file_write( self::cache_path( $key, true ), array( 't' => time(), 's' => false, 'd' => $data ) );
 	}
 
 	/**
@@ -237,7 +258,7 @@ final class Client {
 	 * @param string $key Key.
 	 */
 	public static function forget( string $key ): void {
-		$file = self::cache_path( $key );
+		$file = self::cache_path( $key, false );
 		if ( is_file( $file ) ) {
 			wp_delete_file( $file );
 		}
@@ -250,7 +271,7 @@ final class Client {
 	 * @return bool Whether an entry existed.
 	 */
 	public static function mark_stale( string $key ): bool {
-		return self::stale_file( self::cache_path( $key ) );
+		return self::stale_file( self::cache_path( $key, false ) );
 	}
 
 	/**
@@ -260,9 +281,13 @@ final class Client {
 	 * @return int Entries marked.
 	 */
 	public static function mark_stale_prefix( string $prefix ): int {
+		$dir = Cache::dir( null, false );
+		if ( ! is_dir( $dir ) ) {
+			return 0;
+		}
 		$n     = 0;
 		$safe  = preg_replace( '/[^a-z0-9_\-]/', '_', strtolower( $prefix ) );
-		$files = glob( self::cache_dir() . $safe . '*.json' );
+		$files = glob( $dir . $safe . '*.json' );
 		foreach ( is_array( $files ) ? $files : array() as $file ) {
 			if ( self::stale_file( $file ) ) {
 				++$n;
