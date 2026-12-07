@@ -11,6 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/Cache.php';
+
 /**
  * Renders CocoBook pages on existing brand-site URLs.
  *
@@ -24,11 +26,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Frontend {
 
 	/**
-	 * Per-request decision cache.
+	 * Per-request decision cache keyed by `{scope}:{post_id}`.
 	 *
-	 * @var array<int,array<string,mixed>|false>
+	 * @var array<string,array<string,mixed>|false>
 	 */
 	private static array $decided = array();
+
+	/**
+	 * Clear per-request decision cache for active site (or target Multisite blog_id).
+	 *
+	 * @param int|null $blog_id Optional target blog ID.
+	 */
+	public static function reset_cache( ?int $blog_id = null ): void {
+		$prefix = ( null === $blog_id ? Cache::scope_key() : Cache::scope_key( $blog_id ) ) . ':';
+		foreach ( array_keys( self::$decided ) as $key ) {
+			if ( 0 === strncmp( (string) $key, $prefix, strlen( $prefix ) ) ) {
+				unset( self::$decided[ $key ] );
+			}
+		}
+	}
 
 	/** Register hooks. */
 	public static function register(): void {
@@ -53,8 +69,9 @@ final class Frontend {
 		if ( ! $post instanceof \WP_Post ) {
 			return null;
 		}
-		if ( isset( self::$decided[ $post->ID ] ) ) {
-			return self::$decided[ $post->ID ] ?: null;
+		$memo_key = Cache::scope_key() . ':' . $post->ID;
+		if ( isset( self::$decided[ $memo_key ] ) ) {
+			return self::$decided[ $memo_key ] ?: null;
 		}
 		$entry = null;
 		$mode  = Settings::mode();
@@ -76,8 +93,8 @@ final class Frontend {
 		 * @param array|null $entry Catalog entry or null.
 		 * @param \WP_Post   $post  Post.
 		 */
-		$entry                     = apply_filters( 'cocobook_docs_entry', $entry, $post );
-		self::$decided[ $post->ID ] = is_array( $entry ) ? $entry : false;
+		$entry                      = apply_filters( 'cocobook_docs_entry', $entry, $post );
+		self::$decided[ $memo_key ] = is_array( $entry ) ? $entry : false;
 		return is_array( $entry ) ? $entry : null;
 	}
 
