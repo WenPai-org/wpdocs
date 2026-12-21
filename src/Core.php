@@ -49,6 +49,7 @@ final class Core {
 
 		Frontend::register();
 		Embed::register();
+		Integration\Suite::register();
 		Integration\WPMind::register();
 		Abilities::register();
 		add_action( 'rest_api_init', array( self::class, 'routes' ) );

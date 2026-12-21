@@ -69,17 +69,17 @@ $mode_lab = array(
 			<?php echo Wenpai_Admin_UI::empty_state_html( array( 'text' => __( 'Git 核心未加载。', 'wpdocs' ) ) ); ?>
 		<?php else : ?>
 			<div class="wenpai-actions">
-				<form method="post" action="<?php echo esc_url( \Wpdocs\Admin\Menu::url( 'tools', 'sync' ) ); ?>" style="display:inline">
+				<form method="post" action="<?php echo esc_url( \Wpdocs\Admin\Menu::url( 'tools', 'sync' ) ); ?>" class="wpdocs-inline-form">
 					<?php wp_nonce_field( 'wpdocs_git_pull', 'wpdocs_git_pull_nonce' ); ?>
 					<button type="submit" class="btn btn-primary"><?php esc_html_e( '拉取仓库', 'wpdocs' ); ?></button>
 				</form>
-				<form method="post" action="<?php echo esc_url( \Wpdocs\Admin\Menu::url( 'tools', 'sync' ) ); ?>" style="display:inline">
+				<form method="post" action="<?php echo esc_url( \Wpdocs\Admin\Menu::url( 'tools', 'sync' ) ); ?>" class="wpdocs-inline-form">
 					<?php wp_nonce_field( 'wpdocs_git_pull', 'wpdocs_git_pull_nonce' ); ?>
 					<input type="hidden" name="wpdocs_git_force" value="1" />
 					<button type="submit" class="btn btn-ghost"><?php esc_html_e( '强制全量', 'wpdocs' ); ?></button>
 				</form>
 				<?php if ( ! empty( $general['base_directory'] ) ) : ?>
-					<form method="post" action="<?php echo esc_url( \Wpdocs\Admin\Menu::url( 'tools', 'sync' ) ); ?>" style="display:inline">
+					<form method="post" action="<?php echo esc_url( \Wpdocs\Admin\Menu::url( 'tools', 'sync' ) ); ?>" class="wpdocs-inline-form">
 						<?php wp_nonce_field( 'wpdocs_git_sync_local', 'wpdocs_git_sync_local_nonce' ); ?>
 						<button type="submit" class="btn btn-ghost"><?php esc_html_e( '同步本地目录', 'wpdocs' ); ?></button>
 					</form>
@@ -89,7 +89,7 @@ $mode_lab = array(
 			View::field(
 				array(
 					'label'   => __( 'Webhook', 'wpdocs' ),
-					'help'    => __( 'Forgejo push → 此地址；Secret 在设置高级里。', 'wpdocs' ),
+					'help'    => __( 'Forgejo / GitHub / GitLab push → 此地址；Secret 在设置高级里。', 'wpdocs' ),
 					'control' => Wenpai_Admin_UI::code_inline_html( array( 'code' => $hook ) ),
 				)
 			);
@@ -122,11 +122,11 @@ $mode_lab = array(
 
 	<?php elseif ( Settings::CONTENT_COCOBOOK === $content ) : ?>
 		<div class="wenpai-actions">
-			<form method="post" action="<?php echo esc_url( \Wpdocs\Admin\Menu::url( 'tools', 'sync' ) ); ?>" style="display:inline">
+			<form method="post" action="<?php echo esc_url( \Wpdocs\Admin\Menu::url( 'tools', 'sync' ) ); ?>" class="wpdocs-inline-form">
 				<?php wp_nonce_field( 'wpdocs_test', 'wpdocs_test_nonce' ); ?>
 				<button type="submit" class="btn btn-ghost"><?php esc_html_e( '测试连接', 'wpdocs' ); ?></button>
 			</form>
-			<form method="post" action="<?php echo esc_url( \Wpdocs\Admin\Menu::url( 'tools', 'sync' ) ); ?>" style="display:inline">
+			<form method="post" action="<?php echo esc_url( \Wpdocs\Admin\Menu::url( 'tools', 'sync' ) ); ?>" class="wpdocs-inline-form">
 				<?php wp_nonce_field( 'wpdocs_sync', 'wpdocs_sync_nonce' ); ?>
 				<button type="submit" class="btn btn-primary"><?php esc_html_e( '更新索引', 'wpdocs' ); ?></button>
 			</form>
@@ -177,7 +177,7 @@ $mode_lab = array(
 				<button type="submit" class="btn btn-danger" <?php disabled( ! Settings::is_configured() ); ?>><?php esc_html_e( '从 CocoBook 导入', 'wpdocs' ); ?></button>
 			</div>
 		</form>
-		<form method="post" action="<?php echo esc_url( \Wpdocs\Admin\Menu::url( 'tools', 'sync' ) ); ?>" style="margin-top:12px">
+		<form method="post" action="<?php echo esc_url( \Wpdocs\Admin\Menu::url( 'tools', 'sync' ) ); ?>" class="wpdocs-secondary-form">
 			<?php wp_nonce_field( 'wpdocs_test', 'wpdocs_test_nonce' ); ?>
 			<button type="submit" class="btn btn-ghost" <?php disabled( ! Settings::is_configured() ); ?>><?php esc_html_e( '测试连接', 'wpdocs' ); ?></button>
 		</form>

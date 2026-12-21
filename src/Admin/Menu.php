@@ -19,6 +19,7 @@ use Wpdocs\Core;
 use Wpdocs\Compat\Legacy;
 use Wpdocs\Git\Engine as GitEngine;
 use Wpdocs\Import\CocoBook as CocoBookImport;
+use Wpdocs\Integration\Suite;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -61,6 +62,19 @@ final class Menu {
 		add_filter( 'admin_title', array( self::class, 'help_admin_title' ), 10, 2 );
 		add_filter( 'manage_posts_columns', array( self::class, 'post_column' ) );
 		add_action( 'manage_posts_custom_column', array( self::class, 'post_column_content' ), 10, 2 );
+
+		if ( defined( 'WPDOCS_FILE' ) && class_exists( 'Wenpai_Admin_Shell', false ) && method_exists( 'Wenpai_Admin_Shell', 'register_plugin_links' ) ) {
+			\Wenpai_Admin_Shell::register_plugin_links(
+				WPDOCS_FILE,
+				array(
+					'slug'         => 'wpdocs',
+					'menu_slug'    => 'wpdocs',
+					'homepage_url' => 'https://wpcy.com/docs',
+					'docs_url'     => 'https://wpcy.com/document',
+					'support_url'  => 'https://wpcy.com/support',
+				)
+			);
+		}
 	}
 
 	/**
@@ -89,17 +103,23 @@ final class Menu {
 	}
 
 	public static function menu(): void {
+		$display = class_exists( Suite::class ) ? Suite::display() : array();
+		$title   = ! empty( $display['title'] ) ? (string) $display['title'] : __( '文派文档', 'wpdocs' );
+		$label   = ! empty( $display['whitelabel'] ) && ! empty( $display['brand'] )
+			? (string) $display['brand']
+			: __( '文档', 'wpdocs' );
+
 		if ( class_exists( \Wenpai_Admin_Menu::class, false ) ) {
 			\Wenpai_Admin_Menu::register(
 				array(
 					'slug'   => 'wpdocs',
-					'label'  => __( '文档', 'wpdocs' ),
-					'title'  => __( '文派文档', 'wpdocs' ),
+					'label'  => $label,
+					'title'  => $title,
 					'render' => array( self::class, 'render_page' ),
 				)
 			);
 		} else {
-			add_options_page( __( '文派文档', 'wpdocs' ), __( '文档', 'wpdocs' ), 'manage_options', 'wpdocs', array( self::class, 'render_page' ) );
+			add_options_page( $title, $label, 'manage_options', 'wpdocs', array( self::class, 'render_page' ) );
 		}
 
 		// Legacy deep links keep working without adding visible menu entries.
@@ -128,8 +148,21 @@ final class Menu {
 		self::render_status();
 	}
 
+	/**
+	 * Determine whether the current admin request is a WPDocs page
+	 * (standalone settings page, nested under WPCY `<parent>_page_wpdocs`, or legacy slug).
+	 */
+	public static function is_wpdocs_screen( string $hook ): bool {
+		if ( str_contains( $hook, 'wpdocs' ) ) {
+			return true;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen detection.
+		$page = isset( $_GET['page'] ) ? sanitize_key( (string) wp_unslash( $_GET['page'] ) ) : '';
+		return 'wpdocs' === $page || str_starts_with( $page, 'wpdocs-' ) || str_starts_with( $page, 'wpdocs_' );
+	}
+
 	public static function assets( string $hook ): void {
-		if ( ! str_contains( $hook, 'wpdocs' ) ) {
+		if ( ! self::is_wpdocs_screen( $hook ) ) {
 			return;
 		}
 		if ( class_exists( 'Wenpai_Admin_Loader', false ) ) {
@@ -170,14 +203,22 @@ final class Menu {
 
 	/** @return array<string,mixed> */
 	private static function shell_args( string $current ): array {
-		$icon = static function ( string $name ): string {
+		$icon    = static function ( string $name ): string {
 			return View::icon( $name );
 		};
-		$mark = '<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M8 3.5h7.4L21.5 9.6V23a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 23V5A1.5 1.5 0 0 1 8 3.5zm7.2 1.3v5.1h5.1z"/></svg>';
+		$display = class_exists( Suite::class ) ? Suite::display() : array(
+			'brand'        => __( '文派文档', 'wpdocs' ),
+			'plugin_name'  => 'WPDocs',
+			'docs_url'     => 'https://wpcy.com/document',
+			'feedback_url' => 'https://wpcy.com/support',
+			'whitelabel'   => false,
+			'hide_links'   => false,
+		);
+		$mark    = '<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M8 3.5h7.4L21.5 9.6V23a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 23V5A1.5 1.5 0 0 1 8 3.5zm7.2 1.3v5.1h5.1z"/></svg>';
 
 		return array(
 			'slug'               => 'wpdocs',
-			'name'               => __( '文派文档', 'wpdocs' ),
+			'name'               => (string) ( $display['brand'] ?? __( '文派文档', 'wpdocs' ) ),
 			'mark_html'          => $mark,
 			'home_url'           => self::url( 'overview' ),
 			'current'            => $current,
@@ -204,12 +245,13 @@ final class Menu {
 			'help_url'           => self::url( 'help' ),
 			'help_label'         => __( '帮助', 'wpdocs' ),
 			'help_icon_html'     => $icon( 'help' ),
-			'feedback_url'       => 'https://wpcy.com/support',
+			'feedback_url'       => (string) ( $display['feedback_url'] ?? '' ),
 			'feedback_label'     => __( '反馈', 'wpdocs' ),
 			'feedback_icon_html' => $icon( 'feedback' ),
-			'version'            => __( '文派文档', 'wpdocs' ) . ' ' . WPDOCS_VERSION,
-			'doc_url'            => 'https://wpcy.com/document',
-			'doc_label'          => __( '文档', 'wpdocs' ),
+			'version'            => (string) ( $display['plugin_name'] ?? 'WPDocs' ) . ' ' . WPDOCS_VERSION,
+			'doc_url'            => (string) ( $display['docs_url'] ?? '' ),
+			'doc_label'          => __( '使用文档', 'wpdocs' ),
+			'whitelabel'         => ! empty( $display['whitelabel'] ),
 		);
 	}
 

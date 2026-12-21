@@ -165,6 +165,15 @@ body.wenpai-ui-page .wenpai-app .wpdocs-inline-form {
   margin: 0;
 }
 
+body.wenpai-ui-page .wenpai-app .wpdocs-clear-chk {
+  display: block;
+  margin-top: var(--wenpai-space-2);
+}
+
+body.wenpai-ui-page .wenpai-app .wpdocs-secondary-form {
+  margin-top: var(--wenpai-space-3);
+}
+
 /* Overview collapsible probe summary left chevron */
 body.wenpai-ui-page .wenpai-app .wpdocs-status-stack details > summary {
   cursor: pointer;

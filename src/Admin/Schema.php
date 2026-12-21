@@ -165,17 +165,31 @@ final class Schema {
 				'depends_on' => array( 'field' => 'content_mode', 'value' => $cocok ),
 			),
 			// --- Git connection / misc ---
-			'git_forgejo_url' => array(
-				'type'      => 'url',
-				'label'     => __( 'Forgejo 地址', 'wpdocs' ),
+			'git_provider' => array(
+				'type'      => 'select',
+				'default'   => 'forgejo',
+				'label'     => __( 'Git 平台', 'wpdocs' ),
+				'choices'   => array(
+					'forgejo' => 'Forgejo / Gitea',
+					'github'  => 'GitHub',
+					'gitlab'  => 'GitLab',
+				),
 				'mode'      => 'advanced',
 				'group'     => 'connect',
 				'depends_on' => array( 'field' => 'content_mode', 'value' => $git ),
 			),
-			'git_forgejo_token' => array(
+			'git_host_url' => array(
+				'type'      => 'url',
+				'label'     => __( 'Git 服务地址', 'wpdocs' ),
+				'desc'      => __( '自建 Forgejo / Gitea 或 GitLab 填写根地址；GitHub.com 可留空。', 'wpdocs' ),
+				'mode'      => 'advanced',
+				'group'     => 'connect',
+				'depends_on' => array( 'field' => 'content_mode', 'value' => $git ),
+			),
+			'git_token' => array(
 				'type'      => 'secret',
-				'label'     => __( 'Token', 'wpdocs' ),
-				'desc'      => __( '留空表示不修改已保存的值。', 'wpdocs' ),
+				'label'     => __( '访问 Token', 'wpdocs' ),
+				'desc'      => __( '公开仓库可留空；留空表示不修改已保存的值。', 'wpdocs' ),
 				'mode'      => 'advanced',
 				'group'     => 'connect',
 				'depends_on' => array( 'field' => 'content_mode', 'value' => $git ),

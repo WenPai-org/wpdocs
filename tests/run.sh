@@ -59,6 +59,9 @@ php tests/WPMindIntegrationTest.php
 echo "== Multisite cache isolation & wpdocs/status Ability tests (no WP) =="
 php tests/unit-wpdocs-multisite-cache.php
 
+echo "== WenPai L0 suite contracts & v0.15.0 help tests (no WP) =="
+php tests/SuiteL0ContractsTest.php
+
 echo "== dry-run must not persist =="
 # Listener::dry_run body (until the next method) must not call hit() or log_unmatched().
 dry_body="$(awk '

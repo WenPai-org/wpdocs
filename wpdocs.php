@@ -6,8 +6,8 @@
  * Version:           0.3.0
  * Requires at least: 6.0
  * Requires PHP:      8.0
- * Author:            WPCY.COM
- * Author URI:        https://wpcy.com/docs
+ * Author:            文派开源
+ * Author URI:        https://wpcy.com
  * License:           GPL-2.0-or-later
  * Text Domain:       wpdocs
  * Update URI:        https://updates.wenpai.net

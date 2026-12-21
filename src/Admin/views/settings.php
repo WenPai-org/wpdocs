@@ -268,7 +268,7 @@ echo Wenpai_Admin_UI::row_html( array( 'icon_html' => View::icon( 'info' ), 'tit
 					$ph_keep         = ! empty( $s['token_secret'] ) ? esc_attr__( '留空表示不修改已保存的值', 'wpdocs' ) : '';
 					$secret_ctl_keep = '<input id="wpdocs-token-secret-keep" type="password" name="' . esc_attr( $opt ) . '[token_secret]" value="" autocomplete="new-password" placeholder="' . $ph_keep . '" />';
 					if ( ! empty( $s['token_secret'] ) ) {
-						$secret_ctl_keep .= '<label class="chk" style="display:block;margin-top:8px"><input type="checkbox" name="' . esc_attr( $opt ) . '[token_secret_clear]" value="1" /> ' . esc_html__( '清除密钥', 'wpdocs' ) . '</label>';
+						$secret_ctl_keep .= '<label class="chk wpdocs-clear-chk"><input type="checkbox" name="' . esc_attr( $opt ) . '[token_secret_clear]" value="1" /> ' . esc_html__( '清除密钥', 'wpdocs' ) . '</label>';
 					}
 				}
 				View::field(
@@ -394,7 +394,8 @@ echo Wenpai_Admin_UI::row_html( array( 'icon_html' => View::icon( 'info' ), 'tit
 			<?php endif; ?>
 			<?php if ( ! $adv ) : ?>
 				<?php
-				$git_row_desc = '' !== $git_slug ? $git_slug : ( '' !== (string) ( $s['git_forgejo_url'] ?? '' ) ? (string) $s['git_forgejo_url'] : __( '未填写', 'wpdocs' ) );
+				$git_host_val = (string) ( $s['git_host_url'] ?? $s['git_forgejo_url'] ?? '' );
+				$git_row_desc = '' !== $git_slug ? $git_slug : ( '' !== $git_host_val ? $git_host_val : __( '未填写', 'wpdocs' ) );
 				$git_row_ok   = '' !== $git_slug || '' !== (string) ( $s['git_base_directory'] ?? '' );
 				echo Wenpai_Admin_UI::row_html( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kit-escaped.
 					array(
@@ -413,8 +414,21 @@ echo Wenpai_Admin_UI::row_html( array( 'icon_html' => View::icon( 'info' ), 'tit
 			<?php endif; ?>
 			<?php echo $group_div( 'connect' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<?php
-			echo $field( 'git_forgejo_url' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo $field( 'git_forgejo_token' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			if ( Settings::is_locked( 'git_provider' ) ) {
+				$locked_field( 'connect', __( 'Git 平台', 'wpdocs' ), '', Settings::git_provider() );
+			} else {
+				echo $field( 'git_provider' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			if ( Settings::is_locked( 'git_host_url' ) ) {
+				$locked_field( 'connect', __( 'Git 服务地址', 'wpdocs' ), '', (string) Settings::get( 'git_host_url' ) );
+			} else {
+				echo $field( 'git_host_url' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			if ( Settings::is_locked( 'git_token' ) ) {
+				$locked_field( 'connect', __( '访问 Token', 'wpdocs' ), __( '留空表示不修改已保存的值。', 'wpdocs' ), __( '已由 wp-config.php 常量设置', 'wpdocs' ) );
+			} else {
+				echo $field( 'git_token' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
 			View::field(
 				array(
 					'for'       => 'wpdocs-git-slug',
