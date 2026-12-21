@@ -159,9 +159,19 @@ final class Repository {
 		return (int) $wpdb->insert_id;
 	}
 
+	private static function table_exists(): bool {
+		global $wpdb;
+		$table = self::table();
+		$found = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
+		return is_string( $found ) && $found === $table;
+	}
+
 	/** @return object[] */
 	public static function list( int $limit = 100, int $offset = 0 ): array {
 		global $wpdb;
+		if ( ! self::table_exists() ) {
+			return array();
+		}
 		$limit  = max( 1, min( 500, $limit ) );
 		$offset = max( 0, $offset );
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -170,6 +180,9 @@ final class Repository {
 
 	public static function count( string $status = '' ): int {
 		global $wpdb;
+		if ( ! self::table_exists() ) {
+			return 0;
+		}
 		if ( $status && in_array( $status, array( 'active', 'disabled' ), true ) ) {
 			return (int) $wpdb->get_var(
 				$wpdb->prepare( 'SELECT COUNT(*) FROM ' . self::table() . ' WHERE status = %s', $status )
