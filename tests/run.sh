@@ -53,6 +53,12 @@ php tests/BookStackFixturesTest.php
 echo "== Multi-provider Git unit tests (no WP) =="
 php tests/GitProviderTest.php
 
+echo "== WPMind integration unit tests (no WP) =="
+php tests/WPMindIntegrationTest.php
+
+echo "== Multisite cache isolation & wpdocs/status Ability tests (no WP) =="
+php tests/unit-wpdocs-multisite-cache.php
+
 echo "== dry-run must not persist =="
 # Listener::dry_run body (until the next method) must not call hit() or log_unmatched().
 dry_body="$(awk '

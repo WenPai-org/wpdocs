@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings — kit 0.10 schema contract.
+ * Settings: kit 0.10 schema contract.
  *
  * Leaf fields render via Wenpai_Admin_Settings::field_html() (Schema::fields()).
  * Product widgets stay custom but registered in the schema when they feed
@@ -222,7 +222,7 @@ $git_slug = trim( (string) ( $primary['username'] ?? '' ) . '/' . (string) ( $pr
 		<div data-wenpai-groups data-wenpai-groups-default="connect">
 
 		<?php if ( $adv ) : ?>
-			<?php // Shared CocoBook/keep connection — one field set for both modes. ?>
+			<?php // Shared CocoBook/keep connection: one field set for both modes. ?>
 			<div class="wpdocs-when-content"<?php echo $dep_attr( '["keep","cocobook"]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo Settings::CONTENT_GIT === $content_mode ? ' hidden' : ''; ?>>
 				<?php echo $group_div( 'connect' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php

@@ -70,7 +70,7 @@ final class RemoteMeta {
 		foreach ( $ids as $pid ) {
 			$stored_slug = (string) ( $slug_by_id[ $pid ] ?? '' );
 			// Circuit breaker: after repeated transport/auth failures the API is
-			// down or misconfigured — stop probing so admin renders stay fast.
+			// down or misconfigured: stop probing so admin renders stay fast.
 			if ( $infra_fail >= 3 ) {
 				$out[ $pid ] = self::circuit_open();
 				continue;

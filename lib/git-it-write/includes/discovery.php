@@ -16,14 +16,14 @@ class GIW_Discovery{
         $repos    = array();
 
         if( !is_dir( $base_dir ) ){
-            GIW_Utils::log( 'Discovery: base_directory does not exist — ' . $base_dir );
+            GIW_Utils::log( 'Discovery: base_directory does not exist: ' . $base_dir );
             return $repos;
         }
 
         $entries = scandir( $base_dir );
 
         if( $entries === false ){
-            GIW_Utils::log( 'Discovery: cannot read base_directory — ' . $base_dir );
+            GIW_Utils::log( 'Discovery: cannot read base_directory: ' . $base_dir );
             return $repos;
         }
 

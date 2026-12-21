@@ -1,6 +1,6 @@
 <?php
 /**
- * Content mode migration smoke (no WP bootstrap — pure Settings helpers via stubs skipped).
+ * Content mode migration smoke (no WP bootstrap: pure Settings helpers via stubs skipped).
  *
  * Run: php tests/ContentModeTest.php
  *

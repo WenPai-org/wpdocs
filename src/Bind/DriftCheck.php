@@ -2,7 +2,7 @@
 /**
  * Periodic sample of bindings vs remote BookStack pages (slug drift / missing).
  *
- * Stores a compact summary transient only — never page HTML.
+ * Stores a compact summary transient only: never page HTML.
  *
  * @package Wpdocs
  */

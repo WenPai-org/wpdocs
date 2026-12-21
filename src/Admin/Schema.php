@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings form schema — Wenpai_Admin_Settings contract (kit 0.10).
+ * Settings form schema: Wenpai_Admin_Settings contract (kit 0.10).
  *
  * Fields are declared once here; the template renders leaf fields via
  * field_html() and keeps product widgets (content-mode cards, books
