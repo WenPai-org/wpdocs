@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Content modes (上线方式):
  *  - keep      保留现有文章正文
  *  - cocobook  从 CocoBook / BookStack 读取（运行时换正文；可试点/全部）
- *  - git       从 Git（Forgejo/本地）导入 Markdown 写入文章（整合 Git it Write）
+ *  - git       从 Git（Forgejo/GitHub/GitLab/本地）导入 Markdown 写入文章（整合 Git it Write）
  *
  * Legacy `mode` off|pilot|all is kept as CocoBook rollout scope.
  *
@@ -46,32 +46,33 @@ final class Settings {
 	 */
 	public static function defaults(): array {
 		return array(
-			'base_url'       => 'https://docs.cocobook.com',
-			'token_id'       => '',
-			'token_secret'   => '',
-			'site_tag'       => '',
-			'books'          => array(),
-			'bff_url'        => 'https://comments.cyberforums.com',
-			'content_mode'   => self::CONTENT_COCOBOOK,
-			'mode'           => self::MODE_PILOT,
-			'pilot_post_ids' => array(),
-			'post_types'     => array( 'post' ),
-			'new_page_prefix'=> '/document/',
-			'page_ttl'       => 0, // 0 = never expire; refreshed only when CocoBook changes.
-			'tree_url'       => '',
-			'comments'       => true,
-			'refresh_secret' => '',
-			'redirects'      => false, // 301 legacy WP paths to CocoBook (see Redirects).
-			'comment_min_chars' => 30, // Legacy comments shorter than this are not migrated.
-			// Git import (ex-Git it Write).
-			'git_forgejo_url'          => '',
-			'git_forgejo_token'        => '',
-			'git_webhook_secret'       => '',
-			'git_base_directory'       => '',
-			'git_default_post_type'    => 'post',
-			'git_default_post_author'  => 1,
-			'git_sync_interval'        => 'hourly',
-			'git_repositories'         => array(),
+			'base_url'                => 'https://docs.cocobook.com',
+			'token_id'                => '',
+			'token_secret'            => '',
+			'site_tag'                => '',
+			'books'                   => array(),
+			'bff_url'                 => 'https://comments.cyberforums.com',
+			'content_mode'            => self::CONTENT_COCOBOOK,
+			'mode'                    => self::MODE_PILOT,
+			'pilot_post_ids'          => array(),
+			'post_types'              => array( 'post' ),
+			'new_page_prefix'         => '/document/',
+			'page_ttl'                => 0, // 0 = never expire; refreshed only when CocoBook changes.
+			'tree_url'                => '',
+			'comments'                => true,
+			'refresh_secret'          => '',
+			'redirects'               => false, // 301 legacy WP paths to CocoBook (see Redirects).
+			'comment_min_chars'       => 30, // Legacy comments shorter than this are not migrated.
+			// Git import (ex-Git it Write; Forgejo/Gitea, GitHub, GitLab, or local directory).
+			'git_provider'            => 'forgejo',
+			'git_host_url'            => '',
+			'git_token'               => '',
+			'git_webhook_secret'      => '',
+			'git_base_directory'      => '',
+			'git_default_post_type'   => 'post',
+			'git_default_post_author' => 1,
+			'git_sync_interval'       => 'hourly',
+			'git_repositories'        => array(),
 		);
 	}
 
@@ -83,7 +84,7 @@ final class Settings {
 	public static function raw(): array {
 		$saved = Legacy::get_option( self::OPTION, array() );
 		$all   = array_merge( self::defaults(), is_array( $saved ) ? $saved : array() );
-		return self::migrate_content_mode( $all );
+		return self::migrate_git_keys( self::migrate_content_mode( $all ) );
 	}
 
 	/**
@@ -94,7 +95,7 @@ final class Settings {
 	 */
 	private static function migrate_content_mode( array $all ): array {
 		if ( empty( $all['content_mode'] ) || ! is_string( $all['content_mode'] ) ) {
-			$m = (string) ( $all['mode'] ?? self::MODE_PILOT );
+			$m                   = (string) ( $all['mode'] ?? self::MODE_PILOT );
 			$all['content_mode'] = self::MODE_OFF === $m ? self::CONTENT_KEEP : self::CONTENT_COCOBOOK;
 		}
 		if ( ! in_array( $all['content_mode'], array( self::CONTENT_KEEP, self::CONTENT_COCOBOOK, self::CONTENT_GIT ), true ) ) {
@@ -104,15 +105,73 @@ final class Settings {
 	}
 
 	/**
+	 * Normalize legacy git_forgejo_* keys onto git_provider/git_host_url/git_token.
+	 *
+	 * @param array<string,mixed> $all Settings.
+	 * @return array<string,mixed>
+	 */
+	public static function migrate_git_keys( array $all ): array {
+		if ( '' === (string) ( $all['git_host_url'] ?? '' ) && '' !== (string) ( $all['git_forgejo_url'] ?? '' ) ) {
+			$all['git_host_url'] = untrailingslashit( (string) $all['git_forgejo_url'] );
+		} elseif ( '' !== (string) ( $all['git_host_url'] ?? '' ) ) {
+			$all['git_host_url'] = untrailingslashit( (string) $all['git_host_url'] );
+		}
+		if ( '' === (string) ( $all['git_token'] ?? '' ) && '' !== (string) ( $all['git_forgejo_token'] ?? '' ) ) {
+			$all['git_token'] = (string) $all['git_forgejo_token'];
+		}
+		$provider            = (string) ( $all['git_provider'] ?? '' );
+		$all['git_provider'] = in_array( $provider, array( 'forgejo', 'github', 'gitlab' ), true ) ? $provider : 'forgejo';
+		unset( $all['git_forgejo_url'], $all['git_forgejo_token'] );
+		return $all;
+	}
+
+	/**
+	 * Persist the git_* rename once so raw get_option consumers see the new keys.
+	 */
+	public static function maybe_migrate_git_keys(): void {
+		$saved = Legacy::get_option( self::OPTION, array() );
+		if ( ! is_array( $saved ) || ( ! isset( $saved['git_forgejo_url'] ) && ! isset( $saved['git_forgejo_token'] ) ) ) {
+			return;
+		}
+		if ( '' === (string) ( $saved['git_host_url'] ?? '' ) && '' !== (string) ( $saved['git_forgejo_url'] ?? '' ) ) {
+			$saved['git_host_url'] = untrailingslashit( (string) $saved['git_forgejo_url'] );
+		}
+		if ( '' === (string) ( $saved['git_token'] ?? '' ) && '' !== (string) ( $saved['git_forgejo_token'] ?? '' ) ) {
+			$saved['git_token'] = (string) $saved['git_forgejo_token'];
+		}
+		if ( empty( $saved['git_provider'] ) ) {
+			$saved['git_provider'] = 'forgejo';
+		}
+		// Keep legacy mirror keys only until settings form migrates; drop only if new key is present.
+		unset( $saved['git_forgejo_url'], $saved['git_forgejo_token'] );
+		Legacy::update_option( self::OPTION, $saved );
+	}
+
+	/**
+	 * Resolve legacy git_forgejo_* key aliases to canonical keys.
+	 */
+	private static function canonical_key( string $key ): string {
+		if ( 'git_forgejo_url' === $key ) {
+			return 'git_host_url';
+		}
+		if ( 'git_forgejo_token' === $key ) {
+			return 'git_token';
+		}
+		return $key;
+	}
+
+	/**
 	 * Get one setting; wp-config constants win for connection fields.
 	 *
 	 * @param string $key Setting key.
 	 * @return mixed
 	 */
 	public static function get( string $key ) {
-		$const = self::constant_for( $key );
-		if ( null !== $const && defined( $const ) && '' !== (string) constant( $const ) ) {
-			return (string) constant( $const );
+		$key = self::canonical_key( $key );
+		foreach ( self::constants_for( $key ) as $const ) {
+			if ( defined( $const ) && '' !== (string) constant( $const ) ) {
+				return (string) constant( $const );
+			}
 		}
 		$all = self::raw();
 		return $all[ $key ] ?? null;
@@ -124,31 +183,44 @@ final class Settings {
 	 * @param string $key Setting key.
 	 */
 	public static function is_locked( string $key ): bool {
-		$const = self::constant_for( $key );
-		return null !== $const && defined( $const ) && '' !== (string) constant( $const );
+		$key = self::canonical_key( $key );
+		foreach ( self::constants_for( $key ) as $const ) {
+			if ( defined( $const ) && '' !== (string) constant( $const ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
-	 * Constant name that overrides a key.
+	 * Constant names that override a key (new name first, legacy alias after).
 	 *
-	 * @param string $key Setting key.
+	 * @param string $key Canonical setting key.
+	 * @return string[]
 	 */
-	private static function constant_for( string $key ): ?string {
+	private static function constants_for( string $key ): array {
 		$map = array(
-			'base_url'       => 'WPDOCS_BASE_URL',
-			'token_id'       => 'WPDOCS_TOKEN_ID',
-			'token_secret'   => 'WPDOCS_TOKEN_SECRET',
-			'refresh_secret' => 'WPDOCS_REFRESH_SECRET',
-			'git_forgejo_url'   => 'WPDOCS_GIT_FORGEJO_URL',
-			'git_forgejo_token'=> 'WPDOCS_GIT_FORGEJO_TOKEN',
-			'git_webhook_secret' => 'WPDOCS_GIT_WEBHOOK_SECRET',
+			'base_url'           => array( 'WPDOCS_BASE_URL' ),
+			'token_id'           => array( 'WPDOCS_TOKEN_ID' ),
+			'token_secret'       => array( 'WPDOCS_TOKEN_SECRET' ),
+			'refresh_secret'     => array( 'WPDOCS_REFRESH_SECRET' ),
+			'git_provider'       => array( 'WPDOCS_GIT_PROVIDER' ),
+			'git_host_url'       => array( 'WPDOCS_GIT_HOST_URL', 'WPDOCS_GIT_FORGEJO_URL' ),
+			'git_token'          => array( 'WPDOCS_GIT_TOKEN', 'WPDOCS_GIT_FORGEJO_TOKEN' ),
+			'git_webhook_secret' => array( 'WPDOCS_GIT_WEBHOOK_SECRET' ),
 		);
-		return $map[ $key ] ?? null;
+		return $map[ $key ] ?? array();
 	}
 
 	/** BookStack base URL without trailing slash. */
 	public static function base_url(): string {
 		return untrailingslashit( esc_url_raw( (string) self::get( 'base_url' ) ) );
+	}
+
+	/** Git provider: forgejo | github | gitlab. */
+	public static function git_provider(): string {
+		$p = (string) self::get( 'git_provider' );
+		return in_array( $p, array( 'forgejo', 'github', 'gitlab' ), true ) ? $p : 'forgejo';
 	}
 
 	/** Comments BFF URL without trailing slash. */
@@ -229,10 +301,14 @@ final class Settings {
 	 * @return array<string,mixed>
 	 */
 	public static function git_general(): array {
-		$token = (string) self::get( 'git_forgejo_token' );
+		$host  = untrailingslashit( (string) self::get( 'git_host_url' ) );
+		$token = (string) self::get( 'git_token' );
 		return array(
 			'webhook_secret'       => (string) self::get( 'git_webhook_secret' ),
-			'forgejo_url'          => untrailingslashit( (string) self::get( 'git_forgejo_url' ) ),
+			'provider'             => self::git_provider(),
+			'host_url'             => $host,
+			'access_token'         => $token,
+			'forgejo_url'          => $host,
 			'forgejo_access_token' => $token,
 			'base_directory'       => (string) self::get( 'git_base_directory' ),
 			'default_post_type'    => sanitize_key( (string) self::get( 'git_default_post_type' ) ) ?: 'post',
@@ -302,7 +378,7 @@ final class Settings {
 			$out['site_tag'] = sanitize_key( (string) $input['site_tag'] );
 		}
 		if ( isset( $input['content_mode'] ) ) {
-			$cm = sanitize_key( (string) $input['content_mode'] );
+			$cm                  = sanitize_key( (string) $input['content_mode'] );
 			$out['content_mode'] = in_array( $cm, array( self::CONTENT_KEEP, self::CONTENT_COCOBOOK, self::CONTENT_GIT ), true )
 				? $cm
 				: self::CONTENT_COCOBOOK;
@@ -351,16 +427,29 @@ final class Settings {
 			$out['comment_min_chars'] = max( 1, min( 1000, (int) $input['comment_min_chars'] ) );
 		}
 
-		// Git fields.
-		if ( isset( $input['git_forgejo_url'] ) && ! self::is_locked( 'git_forgejo_url' ) ) {
-			$out['git_forgejo_url'] = untrailingslashit( esc_url_raw( trim( (string) $input['git_forgejo_url'] ) ) );
-		}
-		if ( ! self::is_locked( 'git_forgejo_token' ) ) {
-			if ( isset( $input['git_forgejo_token'] ) && '' !== trim( (string) $input['git_forgejo_token'] ) ) {
-				$out['git_forgejo_token'] = sanitize_text_field( (string) $input['git_forgejo_token'] );
+		// Git fields (accept both new git_host_url/git_token and legacy git_forgejo_* form fields).
+		$posted_git_url   = $input['git_host_url'] ?? $input['git_forgejo_url'] ?? null;
+		$posted_git_token = $input['git_token'] ?? $input['git_forgejo_token'] ?? null;
+		if ( isset( $input['git_provider'] ) && ! self::is_locked( 'git_provider' ) ) {
+			$p = sanitize_key( (string) $input['git_provider'] );
+			if ( in_array( $p, array( 'forgejo', 'github', 'gitlab' ), true ) ) {
+				$out['git_provider'] = $p;
 			}
-			if ( ! empty( $input['git_forgejo_token_clear'] ) || self::kit_cleared( $input, 'git_forgejo_token' ) ) {
-				$out['git_forgejo_token'] = '';
+		}
+		if ( null !== $posted_git_url && ! self::is_locked( 'git_host_url' ) ) {
+			$out['git_host_url'] = untrailingslashit( esc_url_raw( trim( (string) $posted_git_url ) ) );
+		}
+		if ( ! self::is_locked( 'git_token' ) ) {
+			if ( null !== $posted_git_token && '' !== trim( (string) $posted_git_token ) ) {
+				$out['git_token'] = sanitize_text_field( (string) $posted_git_token );
+			}
+			if (
+				! empty( $input['git_token_clear'] )
+				|| ! empty( $input['git_forgejo_token_clear'] )
+				|| self::kit_cleared( $input, 'git_token' )
+				|| self::kit_cleared( $input, 'git_forgejo_token' )
+			) {
+				$out['git_token'] = '';
 			}
 		}
 		if ( isset( $input['git_webhook_secret'] ) && ! self::is_locked( 'git_webhook_secret' ) ) {
@@ -379,7 +468,7 @@ final class Settings {
 			$out['git_default_post_author'] = max( 1, (int) $input['git_default_post_author'] );
 		}
 		if ( isset( $input['git_sync_interval'] ) ) {
-			$iv = sanitize_key( (string) $input['git_sync_interval'] );
+			$iv                       = sanitize_key( (string) $input['git_sync_interval'] );
 			$out['git_sync_interval'] = in_array( $iv, array( 'every_30_minutes', 'hourly', 'every_6_hours', 'every_12_hours', 'daily' ), true )
 				? $iv
 				: 'hourly';
@@ -387,33 +476,35 @@ final class Settings {
 		if ( isset( $input['git_repositories'] ) && is_array( $input['git_repositories'] ) ) {
 			$out['git_repositories'] = self::sanitize_git_repos( $input['git_repositories'] );
 		} elseif ( self::CONTENT_GIT === ( $out['content_mode'] ?? '' ) && array_key_exists( 'git_repo_slug', $input ) ) {
-			// Simple settings form: one primary repo as owner/name. Only when Git 写入.
-			$slug   = trim( (string) $input['git_repo_slug'] );
+			// Simple settings form: update primary repo [1] while preserving secondary repos [2..N].
+			$slug   = trim( (string) $input['git_repo_slug'], " \t\n\r\0\x0B/" );
 			$folder = sanitize_text_field( (string) ( $input['git_repo_folder'] ?? '' ) );
 			$branch = sanitize_text_field( (string) ( $input['git_repo_branch'] ?? 'main' ) ) ?: 'main';
 			$user   = '';
 			$repo   = '';
 			if ( '' !== $slug && false !== strpos( $slug, '/' ) ) {
-				$parts = explode( '/', $slug, 2 );
-				$user  = sanitize_text_field( $parts[0] );
-				$repo  = sanitize_text_field( $parts[1] );
+				$pos  = (int) strrpos( $slug, '/' );
+				$user = sanitize_text_field( substr( $slug, 0, $pos ) );
+				$repo = sanitize_text_field( substr( $slug, $pos + 1 ) );
 			}
-			if ( '' === $user && '' === $repo ) {
-				$out['git_repositories'] = array();
+			$existing = is_array( $out['git_repositories'] ?? null ) ? $out['git_repositories'] : array();
+			if ( '' === $user || '' === $repo ) {
+				unset( $existing[1] );
 			} else {
-				$out['git_repositories'] = array(
-					1 => array(
-						'username'         => $user,
-						'repository'       => $repo,
-						'folder'           => $folder,
-						'branch'           => $branch,
-						'post_type'        => sanitize_key( (string) ( $input['git_repo_post_type'] ?? $out['git_default_post_type'] ?? 'post' ) ) ?: 'post',
-						'post_author'      => max( 1, (int) ( $input['git_repo_post_author'] ?? $out['git_default_post_author'] ?? 1 ) ),
-						'content_template' => '%%content%%',
-						'last_publish'     => (int) ( $input['git_repo_last_publish'] ?? 0 ),
-					),
+				$prev_1        = isset( $existing[1] ) && is_array( $existing[1] ) ? $existing[1] : array();
+				$existing[1]   = array(
+					'username'         => $user,
+					'repository'       => $repo,
+					'folder'           => $folder,
+					'branch'           => $branch,
+					'post_type'        => sanitize_key( (string) ( $input['git_repo_post_type'] ?? $prev_1['post_type'] ?? $out['git_default_post_type'] ?? 'post' ) ) ?: 'post',
+					'post_author'      => max( 1, (int) ( $input['git_repo_post_author'] ?? $prev_1['post_author'] ?? $out['git_default_post_author'] ?? 1 ) ),
+					'content_template' => (string) ( $prev_1['content_template'] ?? '%%content%%' ),
+					'last_publish'     => (int) ( $input['git_repo_last_publish'] ?? $prev_1['last_publish'] ?? 0 ),
 				);
 			}
+			ksort( $existing );
+			$out['git_repositories'] = $existing;
 		}
 		// CocoBook rollout: UI only offers pilot|all; coerce off → pilot when in cocobook.
 		if ( self::CONTENT_COCOBOOK === ( $out['content_mode'] ?? '' ) && self::MODE_OFF === ( $out['mode'] ?? '' ) ) {
@@ -433,30 +524,30 @@ final class Settings {
 			$out['git_webhook_secret'] = wp_generate_password( 32, false, false );
 		}
 
-		// Adopt standalone GIW general settings once when switching to git with empty forgejo url.
-		if ( self::CONTENT_GIT === ( $out['content_mode'] ?? '' ) && '' === (string) ( $out['git_forgejo_url'] ?? '' ) ) {
+		// Adopt standalone GIW general settings once when switching to git with empty host url.
+		if ( self::CONTENT_GIT === ( $out['content_mode'] ?? '' ) && '' === (string) ( $out['git_host_url'] ?? '' ) ) {
 			$giw = get_option( 'giw_general_settings', array() );
 			if ( is_array( $giw ) && ! empty( $giw['forgejo_url'] ) ) {
-				$out['git_forgejo_url']    = untrailingslashit( (string) $giw['forgejo_url'] );
-				$out['git_forgejo_token']  = (string) ( $giw['forgejo_access_token'] ?? $out['git_forgejo_token'] );
+				$out['git_host_url']       = untrailingslashit( (string) $giw['forgejo_url'] );
+				$out['git_token']          = (string) ( $giw['forgejo_access_token'] ?? $out['git_token'] );
 				$out['git_webhook_secret'] = (string) ( $giw['webhook_secret'] ?? $out['git_webhook_secret'] );
 				$out['git_base_directory'] = (string) ( $giw['base_directory'] ?? $out['git_base_directory'] );
 			}
 		}
 
 		// Persist only keys that were saved before, posted now, or generated
-		// secrets — never inject pure defaults into the option. Absent keys keep
-		// "unset" semantics downstream (e.g. tree_url → default /books probe).
+		// secrets — never inject pure defaults into the option.
+		unset( $saved_raw['git_forgejo_url'], $saved_raw['git_forgejo_token'] );
 		$generated = array( 'refresh_secret', 'git_webhook_secret' );
 		$persist   = array();
 		foreach ( $out as $k => $v ) {
 			$posted_repo = 'git_repositories' === $k && array_key_exists( 'git_repo_slug', $input );
-			if ( array_key_exists( $k, $saved_raw ) || array_key_exists( $k, $input ) || $posted_repo || in_array( $k, $generated, true ) ) {
+			$posted_git  = ( 'git_host_url' === $k && ( array_key_exists( 'git_forgejo_url', $input ) || '' !== (string) $v ) )
+				|| ( 'git_token' === $k && ( array_key_exists( 'git_forgejo_token', $input ) || '' !== (string) $v ) );
+			if ( array_key_exists( $k, $saved_raw ) || array_key_exists( $k, $input ) || $posted_repo || $posted_git || in_array( $k, $generated, true ) ) {
 				$persist[ $k ] = $v;
 			}
 		}
-		// tree_url UI contract: empty means "use default /books" → drop the key
-		// (also cleans up '' persisted by older saves).
 		if ( isset( $persist['tree_url'] ) && '' === trim( (string) $persist['tree_url'] ) ) {
 			unset( $persist['tree_url'] );
 		}

@@ -22,6 +22,7 @@ $options = array(
 	'wpdocs_health',
 	'wpdocs_metrics_v1',
 	'wpdocs_404',
+	'wpdocs_404_imported',
 	'wpdocs_bindings_db',
 	'wpdocs_redirects_db',
 );

@@ -11,7 +11,7 @@ body.wenpai-ui-page .wenpai-app .wenpai-mark svg {
 body.wenpai-ui-page .wenpai-app main.wenpai-main {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--wenpai-space-5);
 }
 
 body.wenpai-ui-page .wenpai-app main.wenpai-main > .wenpai-page-head {
@@ -45,7 +45,7 @@ body.wenpai-ui-page .wenpai-app .field-ctl-row input[type="search"] {
 body.wenpai-ui-page .wenpai-app .field-ctl-row .btn .wenpai-ico {
   width: 16px;
   height: 16px;
-  margin-right: 6px;
+  margin-right: var(--wenpai-space-1-5);
 }
 
 /* Status rows: kit owns .simple-row + .tile; no product kv override. */
@@ -57,7 +57,7 @@ body.wenpai-ui-page .wenpai-app .wenpai-page-head {
 }
 
 body.wenpai-ui-page .wenpai-main > .wenpai-stack {
-  gap: 20px;
+  gap: var(--wenpai-space-5);
 }
 
 body.wenpai-ui-page .wenpai-app .section-title {
@@ -67,7 +67,7 @@ body.wenpai-ui-page .wenpai-app .section-title {
 }
 
 body.wenpai-ui-page .wenpai-app .section-desc {
-  margin: 4px 0 8px;
+  margin: var(--wenpai-space-1) 0 var(--wenpai-space-2);
   font-size: 13px;
   line-height: 20px;
 }
@@ -79,15 +79,16 @@ body.wenpai-ui-page .wenpai-app .wenpai-lede {
 }
 
 body.wenpai-ui-page .wenpai-app .card {
-  padding: 20px 24px;
+  padding: var(--wenpai-space-5) var(--wenpai-space-6);
 }
 
 body.wenpai-ui-page .wenpai-app .wenpai-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin: 4px 0 0;
-  padding-top: 8px;
+  gap: var(--wenpai-space-2);
+  margin: var(--wenpai-space-1) 0 0;
+  padding-top: var(--wenpai-space-2);
 }
 
 body.wenpai-ui-page .wenpai-app .field + .wenpai-actions {
@@ -100,7 +101,7 @@ body.wenpai-ui-page .wenpai-app .notice {
 }
 
 body.wenpai-ui-page .wenpai-app .wenpai-notice-wrap {
-  margin-bottom: 16px;
+  margin-bottom: var(--wenpai-space-4);
 }
 
 body.wenpai-ui-page .wenpai-app .wenpai-page-head + .notice,
@@ -116,7 +117,7 @@ body.wenpai-ui-page .wenpai-app .next {
 body.wenpai-ui-page .wenpai-app .mode .btn-primary {
   height: 32px;
   min-height: 32px;
-  padding: 0 12px;
+  padding: 0 var(--wenpai-space-3);
   font-size: 13px;
 }
 
@@ -129,7 +130,7 @@ body.wenpai-ui-page .wenpai-app input[type="number"]::-webkit-inner-spin-button 
 /* help steps: tighter action under hint */
 body.wenpai-ui-page .wenpai-app .wpdocs-help-step .wenpai-actions {
   margin: 0;
-  padding-top: 2px;
+  padding-top: var(--wenpai-space-0-5);
 }
 
 body.wenpai-ui-page .wenpai-app .wpdocs-help-step .hint {
@@ -143,7 +144,7 @@ body.wenpai-ui-page .wenpai-app .field.is-note .field-ctl .hint {
 
 /* delete confirm gate sits above the list table */
 body.wenpai-ui-page .wenpai-app .card > .wenpai-gate {
-  margin: 8px 0 12px;
+  margin: var(--wenpai-space-2) 0 var(--wenpai-space-3);
 }
 
 /* list head + row actions */
@@ -151,8 +152,8 @@ body.wenpai-ui-page .wenpai-app .wpdocs-list-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 8px;
+  gap: var(--wenpai-space-4);
+  margin-bottom: var(--wenpai-space-2);
 }
 
 body.wenpai-ui-page .wenpai-app .wpdocs-list-head .section-title {
@@ -164,19 +165,38 @@ body.wenpai-ui-page .wenpai-app .wpdocs-inline-form {
   margin: 0;
 }
 
-body.wenpai-ui-page .wenpai-app .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+/* Overview collapsible probe summary left chevron */
+body.wenpai-ui-page .wenpai-app .wpdocs-status-stack details > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--wenpai-space-1-5);
+  padding: var(--wenpai-space-3) 0;
+  border-top: 1px solid var(--wenpai-line-soft);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--wenpai-ink-2);
 }
 
+body.wenpai-ui-page .wenpai-app .wpdocs-status-stack details > summary::-webkit-details-marker {
+  display: none;
+}
 
+body.wenpai-ui-page .wenpai-app .wpdocs-status-stack details > summary::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+body.wenpai-ui-page .wenpai-app .wpdocs-status-stack details[open] > summary::before {
+  transform: rotate(45deg);
+}
 
 /* Tools subnav sits in page-head right / under lede. */
 .wenpai-app .wenpai-page-head .wenpai-subnav { margin: 0; }
@@ -188,15 +208,15 @@ body.wenpai-ui-page .wenpai-app .sr-only {
 }
 
 .wenpai-app .wpdocs-settings-form .field.is-hero,
-.wenpai-app .wpdocs-settings-form.wpdocs-simple .field {
+.wenpai-app .wpdocs-settings-form.wpdocs-simple .field:not(.wenpai-field--row) {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 8px;
+  gap: var(--wenpai-space-2);
 }
 
 .wenpai-app .wpdocs-settings-form .field.is-hero .field-label,
-.wenpai-app .wpdocs-settings-form.wpdocs-simple .field .field-label {
+.wenpai-app .wpdocs-settings-form.wpdocs-simple .field:not(.wenpai-field--row) .field-label {
   width: auto;
   max-width: none;
 }

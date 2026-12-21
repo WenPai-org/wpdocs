@@ -22,7 +22,7 @@ class GIW_Shortcodes{
         $atts = shortcode_atts( array(
             'post_id' => $current_post_id,
             'text' => 'Edit this page',
-            'icon' => '<i class="fas fa-pen"></i> &nbsp; ',
+            'icon' => '',
             'auto_p' => false
         ), $atts );
 

@@ -43,6 +43,9 @@ final class Git_It_Write {
 	public static function default_general_settings(): array {
 		return array(
 			'webhook_secret'       => '',
+			'provider'             => 'forgejo',
+			'host_url'             => '',
+			'access_token'         => '',
 			'forgejo_url'          => '',
 			'forgejo_access_token' => '',
 			'base_directory'       => '',

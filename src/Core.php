@@ -54,6 +54,7 @@ final class Core {
 		add_action( Catalog::REBUILD_HOOK, array( Catalog::class, 'rebuild' ) );
 		add_action( 'init', array( self::class, 'ensure_schedule' ) );
 		if ( is_admin() ) {
+			add_action( 'admin_init', array( Settings::class, 'maybe_migrate_git_keys' ) );
 			add_action( 'admin_notices', array( self::class, 'health_notice' ) );
 		}
 	}

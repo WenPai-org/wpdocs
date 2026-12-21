@@ -52,21 +52,21 @@ class GIW_Publish_Handler{
 
         GIW_Utils::log( '********** Publishing posts by repository full name ' . $full_name . ' **********' );
 
-        $name_split = explode( '/', $full_name );
-        if( count( $name_split ) != 2 ){
+        $all_results = array();
+        $target_full = trim( (string) $full_name, '/' );
+        if ( '' === $target_full || false === strpos( $target_full, '/' ) ) {
             return false;
         }
-
-        $all_results = array();
-        $username = $name_split[0];
-        $repo_name = $name_split[1];
 
         $all_repos = Git_It_Write::all_repositories();
 
         foreach( $all_repos as $id => $repo ){
             if( $id == 0 ) continue;
+            if( empty( $repo['username'] ) || empty( $repo['repository'] ) ) continue;
 
-            if( $repo[ 'username' ] == $username && $repo[ 'repository' ] == $repo_name ){
+            // username may itself contain '/' (GitLab subgroups) — compare joined full path.
+            $configured = trim( (string) $repo['username'], '/' ) . '/' . trim( (string) $repo['repository'], '/' );
+            if( $configured === $target_full ){
                 GIW_Utils::log( 'There is a repo configured for this' );
                 $result = self::publish_by_id( $id );
                 array_push( $all_results, $result );

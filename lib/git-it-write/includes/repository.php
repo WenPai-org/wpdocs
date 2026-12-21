@@ -26,14 +26,12 @@ class GIW_Repository{
 
     public function get( $url ){
 
-        $general_settings = Git_It_Write::general_settings();
-
-        $access_token = $general_settings[ 'forgejo_access_token' ];
+        $headers = GIW_Provider::auth_headers();
+        if ( ! isset( $headers['Accept'] ) ) {
+            $headers['Accept'] = 'application/json';
+        }
         $args = array(
-            'headers' => array(
-                'Authorization' => 'token ' . $access_token,
-                'Accept' => 'application/json',
-            ),
+            'headers' => $headers,
         );
 
         $response = wp_remote_get( $url, $args );
@@ -58,22 +56,19 @@ class GIW_Repository{
     }
 
     public function tree_url(){
-        $base = rtrim( Git_It_Write::general_settings()[ 'forgejo_url' ], '/' );
-        return $base . '/api/v1/repos/' . $this->user . '/' . $this->repo . '/git/trees/' . $this->branch . '?recursive=1';
+        return GIW_Provider::tree_url( $this->user, $this->repo, $this->branch );
     }
 
     public function raw_url( $file_path ){
-        $base = rtrim( Git_It_Write::general_settings()[ 'forgejo_url' ], '/' );
-        return $base . '/' . $this->user . '/' . $this->repo . '/raw/branch/' . $this->branch . '/' . $file_path;
+        return GIW_Provider::raw_url( $this->user, $this->repo, $this->branch, $file_path );
     }
 
     public function github_url( $file_path ){
-        $base = rtrim( Git_It_Write::general_settings()[ 'forgejo_url' ], '/' );
-        return $base . '/' . $this->user . '/' . $this->repo . '/src/branch/' . $this->branch . '/' . $file_path;
+        return GIW_Provider::web_url( $this->user, $this->repo, $this->branch, $file_path );
     }
 
     public function add_to_structure( $structure, $path_split, $item ){
-        
+
         if( count( $path_split ) == 1 ){
 
             $full_file_name = $path_split[0];
@@ -114,21 +109,18 @@ class GIW_Repository{
 
         GIW_Utils::log( 'Building repo structure ...' );
 
-        $tree_url = $this->tree_url();
-        $data = $this->get_json( $tree_url );
+        $tree = GIW_Provider::fetch_tree( $this->user, $this->repo, $this->branch );
 
-        if( !$data ){
-            GIW_Utils::log( 'Failed to fetch the repository tree! ['. $tree_url .']' );
+        if( ! $tree ){
+            GIW_Utils::log( 'Failed to fetch the repository tree! [' . GIW_Provider::kind() . ' ' . $this->user . '/' . $this->repo . ']' );
             return false;
         }
 
-        if( !property_exists( $data, 'tree' ) ){
-            GIW_Utils::log( 'Repository not found on Forgejo! ['. $tree_url .']. Error message [' . ( property_exists( $data, 'message' ) ? $data->message : '' ) . ']' );
-            return false;
-        }
-
-        foreach( $data->tree as $item ){
-            if( $item->type == 'tree' ){
+        foreach( $tree as $item ){
+            if( isset( $item->type ) && 'tree' === $item->type ){
+                continue;
+            }
+            if( ! isset( $item->path ) ){
                 continue;
             }
 
@@ -151,8 +143,4 @@ class GIW_Repository{
 
     }
 
-
-
 }
-
-?>

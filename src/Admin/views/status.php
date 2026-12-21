@@ -96,11 +96,18 @@ elseif ( Settings::CONTENT_KEEP === $content && $empty_maps ) :
 		Wenpai_Admin_UI::next( array( 'icon_html' => View::icon( 'link' ), 'state' => 'accent', 'title' => __( '还没有绑定或跳转', 'wpdocs' ), 'desc' => __( '保留正文时，绑定用于一次性导入；跳转处理旧路径。', 'wpdocs' ), 'actions' => array( array( 'label' => __( '去工具', 'wpdocs' ), 'variant' => 'primary', 'href' => \Wpdocs\Admin\Menu::url( 'tools', 'bindings' ) ) ) ) );
 		?>
 	<?php
-elseif ( Settings::CONTENT_COCOBOOK === $content && ! $configured ) :
+elseif ( Settings::CONTENT_COCOBOOK === $content && '' === $base_show ) :
 	$show_next = true;
 	?>
 	<?php
 		Wenpai_Admin_UI::next( array( 'icon_html' => View::icon( 'settings' ), 'state' => 'accent', 'title' => __( '还没连上 CocoBook', 'wpdocs' ), 'desc' => __( '当前是文档站读取。先在设置填写地址与 Token。', 'wpdocs' ), 'actions' => array( array( 'label' => __( '去设置', 'wpdocs' ), 'variant' => 'primary', 'href' => \Wpdocs\Admin\Menu::url( 'settings' ) ) ) ) );
+		?>
+	<?php
+elseif ( Settings::CONTENT_COCOBOOK === $content && ! Settings::is_configured() ) :
+	$show_next = true;
+	?>
+	<?php
+		Wenpai_Admin_UI::next( array( 'icon_html' => View::icon( 'plug' ), 'state' => 'warn', 'title' => __( '还没填 API Token', 'wpdocs' ), 'desc' => __( '搜索、同步书目和接口探测需要 Token ID 与 Secret。', 'wpdocs' ), 'actions' => array( array( 'label' => __( '去设置', 'wpdocs' ), 'variant' => 'primary', 'href' => \Wpdocs\Admin\Menu::url( 'settings' ) ) ) ) );
 		?>
 	<?php
 elseif ( Settings::CONTENT_COCOBOOK === $content && $probe_failed ) :
@@ -115,13 +122,6 @@ elseif ( Settings::CONTENT_COCOBOOK === $content && $empty_maps ) :
 	?>
 	<?php
 		Wenpai_Admin_UI::next( array( 'icon_html' => View::icon( 'link' ), 'state' => 'accent', 'title' => __( '还没有绑定或跳转', 'wpdocs' ), 'desc' => __( '在工具里添加绑定，或同步书目后按标签对应文章。', 'wpdocs' ), 'actions' => array( array( 'label' => __( '去工具', 'wpdocs' ), 'variant' => 'primary', 'href' => \Wpdocs\Admin\Menu::url( 'tools', 'bindings' ) ) ) ) );
-		?>
-	<?php
-elseif ( Settings::CONTENT_COCOBOOK === $content && ! Settings::is_configured() && '' !== $base_show ) :
-	$show_next = true;
-	?>
-	<?php
-		Wenpai_Admin_UI::next( array( 'icon_html' => View::icon( 'plug' ), 'state' => 'warn', 'title' => __( '还没填 API Token', 'wpdocs' ), 'desc' => __( '搜索、同步书目和接口探测需要 Token ID 与 Secret。', 'wpdocs' ), 'actions' => array( array( 'label' => __( '去设置', 'wpdocs' ), 'variant' => 'primary', 'href' => \Wpdocs\Admin\Menu::url( 'settings' ) ) ) ) );
 		?>
 	<?php
 endif;

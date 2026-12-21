@@ -21,6 +21,7 @@ RUNTIME_ROOTS = (
 )
 RUNTIME_FILES = {
 	"wpdocs.php",
+	"uninstall.php",
 	"readme.txt",
 	"LICENSE",
 	"composer.json",
@@ -77,6 +78,8 @@ def tracked_runtime_files() -> list[str]:
 			names.append(name)
 	if MAIN_FILE not in names:
 		raise SystemExit(f"candidate zip missing main file {MAIN_FILE}")
+	if "uninstall.php" not in names:
+		raise SystemExit("candidate zip missing uninstall.php")
 	if "vendor/autoload.php" not in names:
 		raise SystemExit("candidate zip missing vendor/autoload.php")
 	if "lib/git-it-write/includes/publisher.php" not in names:

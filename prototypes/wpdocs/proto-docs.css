@@ -1,0 +1,98 @@
+/* WPDocs v0.4.0 Prototype Stylesheet — minimal kit-token additions only */
+
+.wenpai-app .wenpai-grid-auto {
+	margin-bottom: var(--wenpai-space-5);
+}
+
+.wenpai-app .wenpai-grid-auto > .card {
+	margin-bottom: 0;
+}
+
+/* Overview collapsible probe breakdown (left chevron) */
+.wpdocs-probe-fold {
+	margin-top: var(--wenpai-space-3);
+	padding-top: var(--wenpai-space-3);
+	border-top: 1px solid var(--wenpai-line-soft);
+}
+
+.wpdocs-probe-fold > summary {
+	display: flex;
+	align-items: center;
+	gap: var(--wenpai-space-2);
+	cursor: pointer;
+	list-style: none;
+	font-size: var(--wenpai-text-meta);
+	line-height: var(--wenpai-leading-meta);
+	font-weight: var(--wenpai-weight-regular);
+	color: var(--wenpai-ink);
+}
+
+.wpdocs-probe-fold > summary::-webkit-details-marker {
+	display: none;
+}
+
+.wpdocs-probe-fold > summary::before {
+	content: "▸";
+	display: inline-block;
+	color: var(--wenpai-ink-3);
+	transition: transform var(--wenpai-motion-base) var(--wenpai-motion-ease);
+}
+
+.wpdocs-probe-fold[open] > summary::before {
+	transform: rotate(90deg);
+}
+
+.wpdocs-probe-fold > .wenpai-status-list {
+	margin-top: var(--wenpai-space-3);
+}
+
+/* Wide table cell spacing inside .wenpai-table-wrap */
+.wenpai-table-wrap .tbl th,
+.wenpai-table-wrap .tbl td {
+	padding-inline-end: var(--wenpai-space-4);
+	white-space: nowrap;
+}
+
+.wenpai-table-wrap .tbl td:first-child {
+	white-space: normal;
+	min-width: 12rem;
+}
+
+.wpdocs-card-bar {
+	margin-bottom: var(--wenpai-space-3);
+	padding-bottom: var(--wenpai-space-3);
+	border-bottom: 1px solid var(--wenpai-line-soft);
+}
+
+.wpdocs-inline-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--wenpai-space-2);
+	margin-bottom: var(--wenpai-space-3);
+}
+
+.wpdocs-inline-form input[type="text"],
+.wpdocs-inline-form select {
+	min-height: var(--wenpai-size-control);
+	padding: var(--wenpai-space-1) var(--wenpai-space-3);
+	border: 1px solid var(--wenpai-control-line);
+	border-radius: var(--wenpai-radius-md);
+	background: var(--wenpai-card);
+	color: var(--wenpai-ink);
+	font-family: var(--wenpai-font);
+	font-size: var(--wenpai-text-body);
+	font-weight: var(--wenpai-weight-regular);
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.wpdocs-inline-input-grow {
+	flex: 1 1 14rem;
+	min-width: 0;
+}
+
+/* Cards wrapped in a settings form keep the page card rhythm. */
+.wenpai-app form > .card + .card {
+	margin-top: var(--wenpai-space-5);
+}

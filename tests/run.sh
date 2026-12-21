@@ -11,7 +11,7 @@ while IFS= read -r f; do
 	if ! php -l "$f"; then
 		fail=1
 	fi
-done < <(find . -name '*.php' -not -path './lib/*' | sort)
+done < <(find . -name '*.php' -not -path './lib/wenpai-admin-ui/*' -not -path './vendor/*' | sort)
 if [[ "$fail" -ne 0 ]]; then
 	echo "php -l failed" >&2
 	exit 1
@@ -49,6 +49,9 @@ php tests/MetricsTest.php
 
 echo "== BookStack fixture (VCR) tests (no WP) =="
 php tests/BookStackFixturesTest.php
+
+echo "== Multi-provider Git unit tests (no WP) =="
+php tests/GitProviderTest.php
 
 echo "== dry-run must not persist =="
 # Listener::dry_run body (until the next method) must not call hit() or log_unmatched().
@@ -130,5 +133,8 @@ if ! echo "$status_body" | grep -q 'Metrics::snapshot'; then
 	exit 1
 fi
 echo "ok publish HEAD-only, no option writes"
+
+echo "== Prototype generator freshness check =="
+php prototypes/wpdocs/build.php --check
 
 echo "ALL PASS"

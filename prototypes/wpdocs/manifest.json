@@ -1,0 +1,46 @@
+{
+  "plugin": "wpdocs",
+  "widths": [
+    1440,
+    1280,
+    782,
+    390
+  ],
+  "pages": [
+    {
+      "id": "overview",
+      "state": "ok",
+      "path": "overview.html"
+    },
+    {
+      "id": "overview",
+      "state": "empty",
+      "path": "overview-empty.html"
+    },
+    {
+      "id": "sources",
+      "state": "ok",
+      "path": "sources.html"
+    },
+    {
+      "id": "bindings",
+      "state": "ok",
+      "path": "bindings.html"
+    },
+    {
+      "id": "redirects",
+      "state": "ok",
+      "path": "redirects.html"
+    },
+    {
+      "id": "settings",
+      "state": "ok",
+      "path": "settings.html"
+    },
+    {
+      "id": "help",
+      "state": "ok",
+      "path": "help.html"
+    }
+  ]
+}

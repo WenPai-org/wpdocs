@@ -83,6 +83,7 @@ final class Bootstrap {
 
 		$inc = WPDOCS_DIR . 'lib/git-it-write/includes/';
 		require_once $inc . 'utilities.php';
+		require_once $inc . 'provider.php';
 		require_once $inc . 'publisher.php';
 		require_once $inc . 'publish-handler.php';
 		require_once $inc . 'parsedown.php';
