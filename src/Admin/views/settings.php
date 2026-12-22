@@ -140,7 +140,7 @@ if ( is_array( $books ) && ! is_wp_error( $books ) && ! empty( $books['data'] ) 
 	$books_sel   = count( array_intersect( $picked, wp_list_pluck( $books_list, 'id' ) ) );
 	$books_ctl  .= '<div class="wenpai-checkgroup" data-wenpai-checkgroup data-wenpai-count-total="' . esc_attr( (string) $books_total ) . '">'
 		. '<div class="wenpai-checkgroup__head">'
-		. '<span class="wenpai-checkgroup__count" data-wenpai-count-template="' . esc_attr( __( '已选 %1$d / %2$d', 'wpdocs' ) ) . '">'
+		. '<span class="wpdocs-cg-count" data-wenpai-count-template="' . esc_attr( __( '已选 %1$d / %2$d', 'wpdocs' ) ) . '">'
 		. esc_html( sprintf( __( '已选 %1$d / %2$d', 'wpdocs' ), $books_sel, $books_total ) )
 		. '</span>'
 		. '<span class="wenpai-checkgroup__acts">'

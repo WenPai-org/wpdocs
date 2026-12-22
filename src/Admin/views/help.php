@@ -121,7 +121,7 @@ $help_groups = array(
 			),
 			array(
 				'title' => __( 'REST 与只读诊断能力', 'wpdocs' ),
-				'body'  => __( 'REST 命名空间为 /wpdocs/v1（需 manage_options 权限）；同时注册只读 wpdocs/status 能力供站点诊断与管理工具读取脱敏状态。', 'wpdocs' ),
+				'body'  => __( 'REST 命名空间为 /wpdocs/v1（需站点管理员权限）；同时注册只读 wpdocs/status 能力供站点诊断与管理工具读取脱敏状态。', 'wpdocs' ),
 			),
 		),
 	),
