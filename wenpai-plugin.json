@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "slug": "wpdocs",
+  "name_zh": "文派文档",
+  "name_en": "WPDocs",
+  "tagline_zh": "连接站点文档内容来源（保留正文、文档站读取或 Git 写入），提供文档绑定、旧路径跳转与酷可文档协同。",
+  "tier": "A",
+  "brand_style": "wenpai",
+  "channel": "wenpai",
+  "multisite_profile": "M2",
+  "lifecycle": "active",
+  "version": "0.4.0",
+  "requires_wp": "6.0",
+  "tested_wp": "7.2",
+  "requires_php": "8.0",
+  "urls": {
+    "home": "https://wpcy.com/document",
+    "docs": "https://wpcy.com/document",
+    "support": "https://wpcy.com/support"
+  },
+  "affiliated_plugins": [
+    "wp-china-yes",
+    "wpmind",
+    "wpbridge"
+  ],
+  "include_paths": [
+    "wpdocs.php",
+    "uninstall.php",
+    "readme.txt",
+    "LICENSE",
+    "composer.json",
+    "composer.lock",
+    "assets",
+    "languages",
+    "src",
+    "lib",
+    "vendor"
+  ]
+}
