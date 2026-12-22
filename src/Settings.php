@@ -27,6 +27,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 
 require_once __DIR__ . '/SettingsSaveTrait.php';
+if ( ! class_exists( MultisiteStore::class, false ) && is_readable( __DIR__ . '/MultisiteStore.php' ) ) {
+	require_once __DIR__ . '/MultisiteStore.php';
+}
 
 final class Settings {
 	use SettingsSaveTrait;
@@ -86,9 +89,18 @@ final class Settings {
 	 * @return array<string,mixed>
 	 */
 	public static function raw(): array {
-		$saved = Legacy::get_option( self::OPTION, array() );
+		$saved = class_exists( MultisiteStore::class ) ? MultisiteStore::read_site_raw() : Legacy::get_option( self::OPTION, array() );
 		$all   = array_merge( self::defaults(), is_array( $saved ) ? $saved : array() );
 		return self::migrate_git_keys( self::migrate_content_mode( $all ) );
+	}
+
+	/**
+	 * Inspect field provenance and readonly flags via M2 MultisiteStore.
+	 *
+	 * @return array<string, array{value: mixed, source: string, readonly: bool}>
+	 */
+	public static function inspect_fields(): array {
+		return class_exists( MultisiteStore::class ) ? MultisiteStore::inspect_fields() : array();
 	}
 
 	/**

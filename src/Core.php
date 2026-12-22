@@ -106,6 +106,7 @@ final class Core {
 		wp_clear_scheduled_hook( self::LEGACY_HOOK );
 		wp_clear_scheduled_hook( Catalog::REBUILD_HOOK );
 		wp_clear_scheduled_hook( 'giw_cron_sync' );
+		wp_clear_scheduled_hook( 'wenpai_core_usage_beacon_wpdocs' );
 	}
 
 	/**

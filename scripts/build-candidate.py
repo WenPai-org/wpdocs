@@ -45,6 +45,7 @@ FORBIDDEN_PREFIXES = (
 	"scripts/",
 	"prototypes/",
 	".forgejo/",
+	".tushuo/",
 	".github/",
 	"node_modules/",
 	".tmp-giw/",

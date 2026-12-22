@@ -30,15 +30,20 @@ final class Plugin {
 		self::$booted = true;
 
 		Legacy::register_aliases();
+		MultisiteStore::register_hooks();
+		Telemetry::init();
+		Telemetry::register_suite();
 		Updater::register_default();
 		Core::init();
 		Listener::register();
 		\Wpdocs\Git\Bootstrap::maybe_boot();
+		\Wpdocs\Demo\DemoCliCommand::register();
 		add_action( 'admin_init', array( RedirectRepo::class, 'install' ) );
 		add_action( 'admin_init', array( BindRepo::class, 'install' ) );
 		add_action( 'rest_api_init', array( Controller::class, 'register' ) );
 		if ( is_admin() ) {
 			Menu::register();
+			\Wpdocs\Admin\MultisiteUI::register();
 		}
 	}
 

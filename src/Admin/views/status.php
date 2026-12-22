@@ -60,6 +60,10 @@ View::page_head(
 );
 View::saved_notice();
 View::error_notice();
+if ( ! class_exists( \Wpdocs\Admin\MultisiteUI::class, false ) && is_readable( WPDOCS_DIR . 'src/Admin/MultisiteUI.php' ) ) {
+	require_once WPDOCS_DIR . 'src/Admin/MultisiteUI.php';
+}
+\Wpdocs\Admin\MultisiteUI::render_subsite_banner();
 
 $configured   = Settings::is_configured() || ( '' !== $base_show );
 $empty_maps   = ( 0 === $bind_n && 0 === $redir_n );

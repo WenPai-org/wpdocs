@@ -38,6 +38,10 @@ View::page_head(
 );
 View::saved_notice();
 View::error_notice();
+if ( ! class_exists( \Wpdocs\Admin\MultisiteUI::class, false ) && is_readable( WPDOCS_DIR . 'src/Admin/MultisiteUI.php' ) ) {
+	require_once WPDOCS_DIR . 'src/Admin/MultisiteUI.php';
+}
+\Wpdocs\Admin\MultisiteUI::render_subsite_banner();
 
 $content_mode = Settings::content_mode();
 $rollout_raw  = (string) ( $s['mode'] ?? Settings::MODE_PILOT );

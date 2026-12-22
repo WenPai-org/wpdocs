@@ -68,6 +68,9 @@ php tests/PluginCoreAdoptionTest.php
 echo "== Wave 2 release hygiene, PHP 8.0 lock, i18n & Cron cleanup tests (no WP) =="
 php tests/Wave2ReleaseHygieneTest.php
 
+echo "== Golden Template v0.16.2 Multisite M2, Telemetry, Demo & Tushuo tests (no WP) =="
+php tests/unit-golden-template-v0162.php
+
 echo "== dry-run must not persist =="
 # Listener::dry_run body (until the next method) must not call hit() or log_unmatched().
 dry_body="$(awk '

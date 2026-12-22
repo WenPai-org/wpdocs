@@ -1,0 +1,16 @@
+.git
+.github
+.forgejo
+.gitignore
+.distignore
+.editorconfig
+.tushuo
+tests
+docs
+scripts
+prototypes
+node_modules
+.tmp-giw
+dist
+*.md
+!readme.txt
