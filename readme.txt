@@ -4,7 +4,7 @@ Tags: documentation, bookstack, redirects
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 
 内容从哪来（保留正文 / 文档站读取 / Git 写入）、绑定、旧路径跳转、CocoBook 只读探测。
@@ -29,8 +29,10 @@ License: GPLv2 or later
 
 == Changelog ==
 
-= Unreleased =
-* 后台 UI 对齐 wenpai-admin-ui 0.8.1；设置简单/高级分组重排；后台菜单名「文档」；页面加载不再每次请求文档站书目列表
+= 0.4.0 =
+* 后台 UI 升级对齐 wenpai-admin-ui 0.16.1 与 PluginCore 更新器，新增多站点缓存隔离与文派心思 GEO 文档联动
+* 锁定 Composer 生产依赖 PHP 8.0.0 平台兼容，补齐 Domain Path 与 languages/wpdocs.pot 多语言模板
+* 停用与卸载流程补齐 giw_cron_sync 定时任务清理，设置页书目列表改为按需缓存加载
 
 = 0.3.0 =
 * 主选择：保留正文 / 文档站读取 / Git 写入；评论仅文档站读取

@@ -13,7 +13,7 @@ mkdir( $wpdocs_content, 0755, true );
 
 define( 'ABSPATH', $wpdocs_tmp_root . '/' );
 define( 'WP_CONTENT_DIR', $wpdocs_content );
-define( 'WPDOCS_VERSION', '0.3.0' );
+define( 'WPDOCS_VERSION', '0.4.0' );
 define( 'MINUTE_IN_SECONDS', 60 );
 define( 'HOUR_IN_SECONDS', 3600 );
 define( 'DAY_IN_SECONDS', 86400 );
@@ -79,7 +79,11 @@ final class WpdocsMultisiteTestWpdb {
 		return $out;
 	}
 
-	public function get_var( string $sql ): int {
+	/** @return string|int */
+	public function get_var( string $sql ) {
+		if ( preg_match( "/^SHOW TABLES LIKE '([^']+)'$/i", $sql, $m ) ) {
+			return $m[1];
+		}
 		$bid  = (int) $GLOBALS['wpdocs_ut_blog_id'];
 		$rows = $GLOBALS['wpdocs_ut_bindings'][ $bid ] ?? array();
 		if ( false !== strpos( $sql, 'wpdocs_redirects' ) ) {

@@ -65,6 +65,9 @@ php tests/SuiteL0ContractsTest.php
 echo "== PluginCore updater & EcoServiceGuard tests (no WP) =="
 php tests/PluginCoreAdoptionTest.php
 
+echo "== Wave 2 release hygiene, PHP 8.0 lock, i18n & Cron cleanup tests (no WP) =="
+php tests/Wave2ReleaseHygieneTest.php
+
 echo "== dry-run must not persist =="
 # Listener::dry_run body (until the next method) must not call hit() or log_unmatched().
 dry_body="$(awk '

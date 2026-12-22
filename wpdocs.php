@@ -3,13 +3,14 @@
  * Plugin Name:       文派文档
  * Plugin URI:        https://wpcy.com/document
  * Description:       文派文档（WPDocs）：连接站点文档内容来源（保留正文、文档站读取或 Git 写入），提供文档绑定、旧路径跳转与酷可文档协同。
- * Version:           0.3.0
+ * Version:           0.4.0
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            文派开源
  * Author URI:        https://wpcy.com
  * License:           GPL-2.0-or-later
  * Text Domain:       wpdocs
+ * Domain Path:       /languages
  * Update URI:        https://updates.wenpai.net
  *
  * @package Wpdocs
@@ -19,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WPDOCS_VERSION', '0.3.0' );
+define( 'WPDOCS_VERSION', '0.4.0' );
 define( 'WPDOCS_FILE', __FILE__ );
 define( 'WPDOCS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WPDOCS_URL', plugin_dir_url( __FILE__ ) );

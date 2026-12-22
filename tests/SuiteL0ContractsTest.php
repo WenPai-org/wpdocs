@@ -17,7 +17,7 @@
 declare(strict_types=1);
 
 define( 'ABSPATH', __DIR__ . '/../' );
-define( 'WPDOCS_VERSION', '0.3.0' );
+define( 'WPDOCS_VERSION', '0.4.0' );
 define( 'WPDOCS_DIR', dirname( __DIR__ ) . '/' );
 define( 'WPDOCS_URL', 'https://example.test/wp-content/plugins/wpdocs/' );
 define( 'WPDOCS_FILE', dirname( __DIR__ ) . '/wpdocs.php' );
@@ -201,10 +201,19 @@ $GLOBALS['wpdb'] = new class() {
 	public int $total     = 5;
 	public int $active    = 3;
 	public function prepare( string $sql, ...$args ): string {
-		unset( $args );
+		foreach ( $args as $arg ) {
+			if ( false !== strpos( $sql, '%d' ) ) {
+				$sql = (string) preg_replace( '/%d/', (string) (int) $arg, $sql, 1 );
+			} elseif ( false !== strpos( $sql, '%s' ) ) {
+				$sql = (string) preg_replace( '/%s/', "'" . (string) $arg . "'", $sql, 1 );
+			}
+		}
 		return $sql;
 	}
 	public function get_var( string $sql ) {
+		if ( preg_match( "/^SHOW TABLES LIKE '([^']+)'$/i", $sql, $m ) ) {
+			return $m[1];
+		}
 		return false !== strpos( $sql, 'WHERE status' ) ? $this->active : $this->total;
 	}
 };

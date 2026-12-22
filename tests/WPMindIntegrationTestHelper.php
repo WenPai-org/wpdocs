@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ . '/../' );
 }
 if ( ! defined( 'WPDOCS_VERSION' ) ) {
-	define( 'WPDOCS_VERSION', '0.3.0' );
+	define( 'WPDOCS_VERSION', '0.4.0' );
 }
 if ( ! defined( 'HOUR_IN_SECONDS' ) ) {
 	define( 'HOUR_IN_SECONDS', 3600 );
@@ -257,7 +257,11 @@ final class WpdocsTestWpdb {
 		return $rows;
 	}
 
-	public function get_var( string $sql ): int {
+	/** @return string|int */
+	public function get_var( string $sql ) {
+		if ( preg_match( "/^SHOW TABLES LIKE '([^']+)'$/i", $sql, $m ) ) {
+			return $m[1];
+		}
 		if ( preg_match( "/WHERE status = '([^']+)'/", $sql, $m ) ) {
 			$status = $m[1];
 			$n      = 0;

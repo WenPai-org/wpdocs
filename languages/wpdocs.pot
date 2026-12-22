@@ -1,0 +1,1677 @@
+# Copyright (C) 2026 文派开源
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: 文派文档 0.4.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpdocs\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-22T05:52:37+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wpdocs\n"
+
+#. Plugin Name of the plugin
+#: wpdocs.php
+#: src/Abilities.php:86
+#: src/Admin/Menu.php:107
+#: src/Admin/Menu.php:210
+#: src/Admin/Menu.php:221
+#: src/Admin/Menu.php:264
+#: src/Integration/Suite.php:75
+#: src/Integration/Suite.php:76
+msgid "文派文档"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wpdocs.php
+msgid "https://wpcy.com/document"
+msgstr ""
+
+#. Description of the plugin
+#: wpdocs.php
+msgid "文派文档（WPDocs）：连接站点文档内容来源（保留正文、文档站读取或 Git 写入），提供文档绑定、旧路径跳转与酷可文档协同。"
+msgstr ""
+
+#. Author of the plugin
+#: wpdocs.php
+msgid "文派开源"
+msgstr ""
+
+#. Author URI of the plugin
+#: wpdocs.php
+msgid "https://wpcy.com"
+msgstr ""
+
+#: lib/git-it-write/includes/publisher.php:478
+msgid "Unsupported image format."
+msgstr ""
+
+#: lib/git-it-write/includes/publisher.php:492
+msgid "Could not create temporary file."
+msgstr ""
+
+#: src/Abilities.php:87
+msgid "文派文档（wpdocs）文档源配置、多站点缓存隔离与同步状态只读诊断工具。"
+msgstr ""
+
+#: src/Abilities.php:199
+msgid "查看文派文档状态与缓存隔离诊断"
+msgstr ""
+
+#: src/Abilities.php:200
+msgid "只读返回当前站点已配置文档源数量与类型（脱敏无 API Token）、多站点缓存隔离状态、当前缓存目录状态及文档同步条数。"
+msgstr ""
+
+#: src/Abilities.php:245
+msgid "当前用户缺少 manage_options 权限。"
+msgstr ""
+
+#: src/Admin/Menu.php:93
+#: src/Admin/Menu.php:126
+#: src/Admin/Menu.php:234
+#: src/Admin/views/settings.php:35
+msgid "设置"
+msgstr ""
+
+#: src/Admin/Menu.php:94
+#: src/Admin/Menu.php:127
+#: src/Admin/Menu.php:240
+#: src/Admin/Menu.php:376
+msgid "工具"
+msgstr ""
+
+#: src/Admin/Menu.php:95
+#: src/Admin/Menu.php:128
+#: src/Admin/Menu.php:354
+#: src/Admin/Menu.php:372
+#: src/Admin/views/bindings.php:25
+#: src/Admin/views/status.php:277
+msgid "绑定"
+msgstr ""
+
+#: src/Admin/Menu.php:96
+#: src/Admin/Menu.php:129
+#: src/Admin/Menu.php:359
+#: src/Admin/Menu.php:373
+#: src/Admin/views/redirects.php:27
+#: src/Admin/views/status.php:287
+msgid "跳转"
+msgstr ""
+
+#: src/Admin/Menu.php:97
+#: src/Admin/Menu.php:130
+#: src/Admin/Menu.php:246
+#: src/Admin/views/help.php:24
+msgid "帮助"
+msgstr ""
+
+#: src/Admin/Menu.php:110
+msgid "文档"
+msgstr ""
+
+#: src/Admin/Menu.php:228
+#: src/Admin/views/status.php:57
+msgid "概览"
+msgstr ""
+
+#: src/Admin/Menu.php:249
+msgid "反馈"
+msgstr ""
+
+#: src/Admin/Menu.php:253
+#: src/Admin/views/help.php:46
+msgid "使用文档"
+msgstr ""
+
+#: src/Admin/Menu.php:364
+#: src/Admin/Menu.php:374
+#: src/Admin/views/sync.php:50
+msgid "同步"
+msgstr ""
+
+#: src/Admin/Menu.php:372
+msgid "文章对到文档页。"
+msgstr ""
+
+#: src/Admin/Menu.php:373
+msgid "旧路径 301 / 410。"
+msgstr ""
+
+#: src/Admin/Menu.php:374
+msgid "按「内容从哪来」更新索引、一次性导入或拉取 Git。"
+msgstr ""
+
+#: src/Admin/Menu.php:436
+msgid "文档绑定"
+msgstr ""
+
+#: src/Admin/Schema.php:36
+#: src/Admin/Schema.php:254
+#: src/Admin/views/settings.php:404
+#: src/Admin/views/settings.php:435
+#: src/Admin/views/status.php:254
+msgid "仓库"
+msgstr ""
+
+#: src/Admin/Schema.php:37
+#: src/Admin/Schema.php:47
+msgid "同步与缓存"
+msgstr ""
+
+#: src/Admin/Schema.php:41
+#: src/Admin/Schema.php:44
+msgid "连接"
+msgstr ""
+
+#: src/Admin/Schema.php:45
+msgid "书目与范围"
+msgstr ""
+
+#: src/Admin/Schema.php:46
+msgid "评论"
+msgstr ""
+
+#: src/Admin/Schema.php:67
+#: src/Admin/views/settings.php:189
+#: src/Admin/views/status.php:229
+msgid "内容从哪来"
+msgstr ""
+
+#: src/Admin/Schema.php:69
+#: src/Admin/views/help.php:63
+#: src/Admin/views/settings.php:53
+#: src/Admin/views/status.php:26
+#: src/Admin/views/sync.php:44
+#: src/Integration/SuiteDiagnosticsTrait.php:188
+#: src/Integration/SuiteDiagnosticsTrait.php:290
+#: src/Integration/WPMind.php:226
+msgid "保留正文"
+msgstr ""
+
+#: src/Admin/Schema.php:70
+#: src/Admin/views/help.php:67
+#: src/Admin/views/settings.php:58
+#: src/Admin/views/status.php:27
+#: src/Admin/views/sync.php:45
+#: src/Integration/SuiteDiagnosticsTrait.php:186
+#: src/Integration/WPMind.php:224
+msgid "文档站读取"
+msgstr ""
+
+#: src/Admin/Schema.php:71
+#: src/Admin/views/help.php:71
+#: src/Admin/views/settings.php:63
+#: src/Admin/views/status.php:28
+#: src/Admin/views/sync.php:46
+#: src/Integration/SuiteDiagnosticsTrait.php:187
+#: src/Integration/WPMind.php:225
+msgid "Git 写入"
+msgstr ""
+
+#: src/Admin/Schema.php:77
+#: src/Admin/views/settings.php:333
+msgid "读取范围"
+msgstr ""
+
+#: src/Admin/Schema.php:79
+#: src/Admin/views/settings.php:75
+#: src/Admin/views/status.php:33
+#: src/Integration/SuiteDiagnosticsTrait.php:191
+msgid "试点"
+msgstr ""
+
+#: src/Admin/Schema.php:80
+#: src/Admin/views/redirects.php:141
+#: src/Admin/views/settings.php:80
+#: src/Admin/views/status.php:34
+#: src/Integration/SuiteDiagnosticsTrait.php:192
+msgid "全部"
+msgstr ""
+
+#: src/Admin/Schema.php:86
+#: src/Admin/views/settings.php:359
+msgid "统一评论"
+msgstr ""
+
+#: src/Admin/Schema.php:92
+#: src/Admin/views/settings.php:230
+#: src/Admin/views/settings.php:277
+msgid "CocoBook 地址"
+msgstr ""
+
+#: src/Admin/Schema.php:93
+#: src/Admin/views/settings.php:230
+msgid "CocoBook / BookStack 根地址。"
+msgstr ""
+
+#: src/Admin/Schema.php:100
+#: src/Admin/views/settings.php:235
+#: src/Admin/views/settings.php:285
+msgid "Token ID"
+msgstr ""
+
+#: src/Admin/Schema.php:107
+#: src/Admin/views/settings.php:240
+#: src/Admin/views/settings.php:292
+msgid "Token Secret"
+msgstr ""
+
+#: src/Admin/Schema.php:108
+#: src/Admin/views/settings.php:240
+#: src/Admin/views/settings.php:293
+#: src/Admin/views/settings.php:428
+msgid "留空表示不修改已保存的值。"
+msgstr ""
+
+#: src/Admin/Schema.php:116
+msgid "站点标签"
+msgstr ""
+
+#: src/Admin/Schema.php:117
+msgid "未勾选书目时，自动用带此标签的书。"
+msgstr ""
+
+#: src/Admin/Schema.php:124
+msgid "评论服务"
+msgstr ""
+
+#: src/Admin/Schema.php:136
+msgid "发布树地址"
+msgstr ""
+
+#: src/Admin/Schema.php:137
+msgid "留空用「CocoBook 根地址/books」。"
+msgstr ""
+
+#: src/Admin/Schema.php:145
+msgid "缓存秒数"
+msgstr ""
+
+#: src/Admin/Schema.php:146
+msgid "页正文缓存；0 = 正文不过期。发布树索引仍最多约 5 分钟刷新。"
+msgstr ""
+
+#: src/Admin/Schema.php:153
+#: src/Admin/views/settings.php:374
+msgid "Webhook 密钥"
+msgstr ""
+
+#: src/Admin/Schema.php:154
+#: src/Admin/views/settings.php:374
+msgid "拼进工具 → 同步里的 Webhook URL。留空保存时自动生成；也可在 wp-config 用 WPDOCS_REFRESH_SECRET。"
+msgstr ""
+
+#: src/Admin/Schema.php:162
+msgid "旧评论迁移阈值"
+msgstr ""
+
+#: src/Admin/Schema.php:171
+#: src/Admin/views/settings.php:418
+msgid "Git 平台"
+msgstr ""
+
+#: src/Admin/Schema.php:183
+#: src/Admin/views/settings.php:423
+msgid "Git 服务地址"
+msgstr ""
+
+#: src/Admin/Schema.php:184
+msgid "自建 Forgejo / Gitea 或 GitLab 填写根地址；GitHub.com 可留空。"
+msgstr ""
+
+#: src/Admin/Schema.php:191
+#: src/Admin/views/settings.php:428
+msgid "访问 Token"
+msgstr ""
+
+#: src/Admin/Schema.php:192
+msgid "公开仓库可留空；留空表示不修改已保存的值。"
+msgstr ""
+
+#: src/Admin/Schema.php:199
+msgid "Webhook Secret"
+msgstr ""
+
+#: src/Admin/Schema.php:206
+msgid "本地目录"
+msgstr ""
+
+#: src/Admin/Schema.php:207
+msgid "填了则走本地扫描，忽略上方远程仓库。"
+msgstr ""
+
+#: src/Admin/Schema.php:214
+#: src/Admin/Schema.php:246
+#: src/Admin/views/bindings.php:54
+#: src/Admin/views/settings.php:382
+msgid "文章类型"
+msgstr ""
+
+#: src/Admin/Schema.php:223
+#: src/Admin/views/settings.php:325
+msgid "书目"
+msgstr ""
+
+#: src/Admin/Schema.php:233
+#: src/Admin/views/settings.php:342
+msgid "试点文章 ID"
+msgstr ""
+
+#: src/Admin/Schema.php:262
+#: src/Admin/views/settings.php:444
+msgid "子目录"
+msgstr ""
+
+#: src/Admin/Schema.php:270
+#: src/Admin/views/settings.php:452
+msgid "分支"
+msgstr ""
+
+#: src/Admin/Schema.php:278
+#: src/Admin/views/settings.php:479
+msgid "旧链接跳转"
+msgstr ""
+
+#: src/Admin/Schema.php:290
+#: src/Admin/View.php:169
+msgid "已开启"
+msgstr ""
+
+#: src/Admin/Schema.php:291
+#: src/Admin/View.php:170
+msgid "未开启"
+msgstr ""
+
+#: src/Admin/Schema.php:292
+msgid "已保存一个值，出于安全不会显示。留空表示不修改。"
+msgstr ""
+
+#: src/Admin/Schema.php:293
+msgid "尚未填写。"
+msgstr ""
+
+#: src/Admin/Schema.php:294
+msgid "清除已保存的值"
+msgstr ""
+
+#: src/Admin/Schema.php:295
+msgid "设置已保存。"
+msgstr ""
+
+#. translators: %d: number of settings that were not saved.
+#: src/Admin/Schema.php:297
+#, php-format
+msgid "%d 项设置未能保存，请按字段下方的提示修改。"
+msgstr ""
+
+#: src/Admin/Schema.php:298
+msgid "其余设置已保存。"
+msgstr ""
+
+#: src/Admin/Schema.php:299
+#: src/Admin/views/settings.php:139
+#: src/Admin/views/settings.php:140
+#, php-format
+msgid "已选 %1$d / %2$d"
+msgstr ""
+
+#: src/Admin/Schema.php:300
+#: src/Admin/views/settings.php:143
+msgid "全选"
+msgstr ""
+
+#: src/Admin/Schema.php:301
+#: src/Admin/views/settings.php:144
+msgid "清空"
+msgstr ""
+
+#: src/Admin/View.php:44
+msgid "显示深度"
+msgstr ""
+
+#: src/Admin/View.php:47
+msgid "简单"
+msgstr ""
+
+#: src/Admin/View.php:52
+msgid "高级"
+msgstr ""
+
+#: src/Admin/View.php:199
+msgid "本页分区"
+msgstr ""
+
+#: src/Admin/View.php:257
+msgid "已保存。"
+msgstr ""
+
+#: src/Admin/View.php:265
+msgid "未能保存，请检查必填项后重试。"
+msgstr ""
+
+#: src/Admin/View.php:272
+msgid "已匹配 · 301"
+msgstr ""
+
+#: src/Admin/View.php:276
+msgid "已下线 · 410"
+msgstr ""
+
+#: src/Admin/View.php:280
+#: src/Admin/views/redirects.php:75
+#: src/Admin/views/redirects.php:145
+msgid "待处理"
+msgstr ""
+
+#: src/Admin/View.php:284
+#: src/Admin/views/redirects.php:74
+#: src/Admin/views/redirects.php:144
+msgid "未匹配"
+msgstr ""
+
+#: src/Admin/View.php:303
+#: src/Admin/views/bindings.php:144
+msgid "已停用"
+msgstr ""
+
+#: src/Admin/View.php:308
+#: src/Admin/views/bindings.php:143
+msgid "已启用"
+msgstr ""
+
+#: src/Admin/View.php:325
+msgid "远端正常"
+msgstr ""
+
+#: src/Admin/View.php:329
+msgid "远端失效"
+msgstr ""
+
+#: src/Admin/View.php:333
+msgid "别名已变"
+msgstr ""
+
+#: src/Admin/View.php:337
+msgid "无权限"
+msgstr ""
+
+#: src/Admin/View.php:341
+msgid "未探测"
+msgstr ""
+
+#: src/Admin/View.php:345
+#: src/Admin/views/status.php:269
+#: src/Admin/views/status.php:395
+msgid "探测失败"
+msgstr ""
+
+#: src/Admin/View.php:354
+#: src/Admin/views/bindings.php:131
+msgid "手工"
+msgstr ""
+
+#: src/Admin/View.php:355
+#: src/Admin/views/bindings.php:132
+msgid "别名匹配"
+msgstr ""
+
+#: src/Admin/View.php:356
+#: src/Admin/views/bindings.php:133
+msgid "导入"
+msgstr ""
+
+#: src/Admin/View.php:357
+msgid "自动"
+msgstr ""
+
+#: src/Admin/views/bindings.php:25
+msgid "把 WordPress 文章对到 CocoBook 的一页。不改 CocoBook 内容。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:34
+msgid "手工绑定"
+msgstr ""
+
+#: src/Admin/views/bindings.php:35
+msgid "一篇文章对应一页文档。简单模式用书册/页面别名；高级可填文档页 ID 与外部 ID。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:45
+msgid "文章 ID"
+msgstr ""
+
+#: src/Admin/views/bindings.php:46
+msgid "请填写有效的文章 ID。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:47
+msgid "WordPress 文章或页面的数字 ID。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:56
+#: src/Admin/views/bindings.php:195
+#: src/Admin/views/bindings.php:212
+msgid "文章"
+msgstr ""
+
+#: src/Admin/views/bindings.php:57
+#: src/Admin/views/bindings.php:212
+msgid "页面"
+msgstr ""
+
+#: src/Admin/views/bindings.php:64
+msgid "书册别名"
+msgstr ""
+
+#: src/Admin/views/bindings.php:65
+msgid "CocoBook 书册 slug，与下方页面别名一起定位一页。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:72
+msgid "页面别名"
+msgstr ""
+
+#: src/Admin/views/bindings.php:79
+#: src/Admin/views/redirects.php:61
+msgid "文档页 ID"
+msgstr ""
+
+#: src/Admin/views/bindings.php:80
+msgid "有数字 ID 时可填；没有可留 0，靠别名定位。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:87
+msgid "关键词或别名"
+msgstr ""
+
+#: src/Admin/views/bindings.php:88
+msgid "搜索"
+msgstr ""
+
+#: src/Admin/views/bindings.php:109
+msgid "搜索文档页"
+msgstr ""
+
+#: src/Admin/views/bindings.php:110
+msgid "需已配置 CocoBook Token。点候选填入上方别名与文档页 ID。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:118
+#: src/Admin/views/bindings.php:199
+msgid "外部 ID"
+msgstr ""
+
+#: src/Admin/views/bindings.php:119
+msgid "可选。评论挂件用来对文章，例如 wpcy:post:42。不要填密钥或邮箱。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:127
+#: src/Admin/views/bindings.php:200
+msgid "来源"
+msgstr ""
+
+#: src/Admin/views/bindings.php:128
+msgid "别名匹配可按文章别名对照文档页别名。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:140
+#: src/Admin/views/bindings.php:202
+#: src/Admin/views/redirects.php:69
+#: src/Admin/views/redirects.php:167
+msgid "状态"
+msgstr ""
+
+#: src/Admin/views/bindings.php:149
+msgid "文章 ID 或文档页 ID"
+msgstr ""
+
+#: src/Admin/views/bindings.php:150
+msgid "反查"
+msgstr ""
+
+#: src/Admin/views/bindings.php:151
+msgid "按文章 ID 或文档页 ID 查已有绑定。不写命中、不改表。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:164
+msgid "按 ID 反查"
+msgstr ""
+
+#: src/Admin/views/bindings.php:172
+msgid "文章列表"
+msgstr ""
+
+#: src/Admin/views/bindings.php:173
+msgid "文章列表会多一列「文档绑定」，显示书册/页面别名。该列不套本页顶栏。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:176
+msgid "保存绑定"
+msgstr ""
+
+#: src/Admin/views/bindings.php:181
+msgid "已有绑定"
+msgstr ""
+
+#: src/Admin/views/bindings.php:182
+#: src/Admin/views/redirects.php:118
+msgid "点「编辑」回填上方表单。删除前先勾确认门。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:184
+#, php-format
+msgid "共 %d 条绑定，表格显示最近 %d 条。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:187
+msgid "还没有文章绑定到文档页。保存上方表单后会出现在这里。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:190
+msgid "我确认要删除下方绑定行。"
+msgstr ""
+
+#: src/Admin/views/bindings.php:196
+#: src/Admin/views/redirects.php:166
+msgid "文档页"
+msgstr ""
+
+#: src/Admin/views/bindings.php:197
+msgid "远端"
+msgstr ""
+
+#: src/Admin/views/bindings.php:203
+#: src/Admin/views/redirects.php:168
+msgid "操作"
+msgstr ""
+
+#. translators: %d: attachment count
+#: src/Admin/views/bindings.php:248
+#, php-format
+msgid "附件 %d"
+msgstr ""
+
+#: src/Admin/views/bindings.php:273
+#: src/Admin/views/redirects.php:211
+msgid "编辑"
+msgstr ""
+
+#: src/Admin/views/bindings.php:275
+#: src/Admin/views/redirects.php:213
+msgid "启用"
+msgstr ""
+
+#: src/Admin/views/bindings.php:275
+msgid "停用"
+msgstr ""
+
+#: src/Admin/views/bindings.php:276
+#: src/Admin/views/redirects.php:214
+msgid "删除"
+msgstr ""
+
+#: src/Admin/views/help.php:25
+msgid "先选「内容从哪来」，再配置连接、文章绑定与旧链跳转。"
+msgstr ""
+
+#: src/Admin/views/help.php:31
+#: src/Admin/views/status.php:304
+#: src/Core.php:90
+msgid "打开设置"
+msgstr ""
+
+#: src/Admin/views/help.php:32
+msgid "切换内容来源并填写文档站或 Git 连接。"
+msgstr ""
+
+#: src/Admin/views/help.php:37
+#: src/Admin/views/status.php:305
+msgid "打开工具"
+msgstr ""
+
+#: src/Admin/views/help.php:38
+msgid "管理文章绑定、旧链跳转与手动同步。"
+msgstr ""
+
+#: src/Admin/views/help.php:47
+msgid "查看配置说明、REST 接口与多站点说明。"
+msgstr ""
+
+#: src/Admin/views/help.php:56
+msgid "内容从哪来（三条路径）"
+msgstr ""
+
+#: src/Admin/views/help.php:64
+msgid "站点自行维护文章正文。需要把已绑定的 CocoBook 页面一次性写入文章时，可前往「工具 → 同步」执行导入。"
+msgstr ""
+
+#: src/Admin/views/help.php:68
+msgid "访问文章时实时读取 CocoBook / BookStack 正文，不改写本地数据库；统一评论仅在该路径下生效，可按试点或全部范围开启。"
+msgstr ""
+
+#: src/Admin/views/help.php:72
+msgid "从 Forgejo / Gitea、GitHub、GitLab 或本地目录拉取 Markdown 并写入文章，支持 Webhook 自动更新与「工具 → 同步」手动拉取。"
+msgstr ""
+
+#: src/Admin/views/help.php:77
+msgid "快速上手步骤"
+msgstr ""
+
+#: src/Admin/views/help.php:83
+msgid "选择路径并填写连接"
+msgstr ""
+
+#: src/Admin/views/help.php:84
+msgid "在「设置」中选定内容来源，并填写 CocoBook 地址与 Token，或选择 Git 平台与仓库路径。凭据也可通过 wp-config.php 常量注入。"
+msgstr ""
+
+#: src/Admin/views/help.php:87
+msgid "建立文章绑定"
+msgstr ""
+
+#: src/Admin/views/help.php:88
+msgid "在「工具 → 绑定」填写文章 ID 与书册/页面别名。文档站上的 wp-id / wp-path / wp-slug 标签优先匹配，未命中时走已启用绑定。"
+msgstr ""
+
+#: src/Admin/views/help.php:91
+msgid "配置旧链跳转"
+msgstr ""
+
+#: src/Admin/views/help.php:92
+msgid "在「工具 → 跳转」登记旧路径；已匹配返回 301，已下线返回 410，未匹配保持原样不拦截。"
+msgstr ""
+
+#: src/Admin/views/help.php:97
+msgid "简单模式、高级模式与删除确认"
+msgstr ""
+
+#: src/Admin/views/help.php:103
+msgid "简单与高级模式"
+msgstr ""
+
+#: src/Admin/views/help.php:104
+msgid "简单模式聚焦日常必填项；高级模式提供文档页 ID、外部 ID、反查、搜索候选与旧路径试解析，未显示的字段保存时保持原值。"
+msgstr ""
+
+#: src/Admin/views/help.php:107
+msgid "删除确认门"
+msgstr ""
+
+#: src/Admin/views/help.php:108
+msgid "删除绑定行或跳转行需先勾选确认门，仅移除对应映射记录，不会修改 WordPress 文章正文，也不会写入远端文档站。"
+msgstr ""
+
+#: src/Admin/views/help.php:113
+msgid "Webhook、REST 与 Abilities"
+msgstr ""
+
+#: src/Admin/views/help.php:119
+msgid "Webhook 刷新"
+msgstr ""
+
+#: src/Admin/views/help.php:120
+msgid "在「工具 → 同步」复制 CocoBook 或 Git Webhook 地址，远端更新后自动刷新索引与缓存。"
+msgstr ""
+
+#: src/Admin/views/help.php:123
+msgid "REST 与只读诊断能力"
+msgstr ""
+
+#: src/Admin/views/help.php:124
+msgid "REST 命名空间为 /wpdocs/v1（需 manage_options 权限）；同时注册只读 wpdocs/status 能力供站点诊断与管理工具读取脱敏状态。"
+msgstr ""
+
+#: src/Admin/views/help.php:136
+msgid "环境与支持信息"
+msgstr ""
+
+#: src/Admin/views/help.php:137
+msgid "仅包含脱敏后的运行状态与版本摘要，不含任何 API Token、Webhook Secret 或私有凭据。"
+msgstr ""
+
+#: src/Admin/views/help.php:142
+msgid "复制环境信息"
+msgstr ""
+
+#: src/Admin/views/help.php:149
+msgid "问题反馈"
+msgstr ""
+
+#: src/Admin/views/help.php:162
+msgid "统一菜单收纳、全站环境诊断汇总与服务状态卡片联动。"
+msgstr ""
+
+#: src/Admin/views/help.php:163
+msgid "将已绑定与同步的文档自动导出到 llms.txt 与 Markdown Feed。"
+msgstr ""
+
+#: src/Admin/views/help.php:164
+msgid "在笔笙可视化页面中搭配文档中心与帮助入口呈现站点内容。"
+msgstr ""
+
+#: src/Admin/views/redirects.php:27
+msgid "旧文章地址转到 CocoBook 页。没对上就回原文章，不拦截。"
+msgstr ""
+
+#: src/Admin/views/redirects.php:35
+msgid "启用时若跳转表为空且存在旧跳转表，会一次性导入。目标用文档页 ID，不写死网址。"
+msgstr ""
+
+#: src/Admin/views/redirects.php:41
+msgid "手工映射"
+msgstr ""
+
+#: src/Admin/views/redirects.php:42
+msgid "填旧路径和文档页 ID。简单模式只留这三项；试解析放在高级。"
+msgstr ""
+
+#: src/Admin/views/redirects.php:52
+#: src/Admin/views/redirects.php:162
+msgid "旧路径"
+msgstr ""
+
+#: src/Admin/views/redirects.php:53
+msgid "请填写以 / 开头的旧路径。"
+msgstr ""
+
+#: src/Admin/views/redirects.php:54
+msgid "站内路径，例如 /2020/01/hello/。不要带域名。"
+msgstr ""
+
+#: src/Admin/views/redirects.php:62
+msgid "已匹配时请填写文档页 ID。"
+msgstr ""
+
+#: src/Admin/views/redirects.php:70
+msgid "已匹配会 301；已下线回 410。未匹配与待处理不跳转。"
+msgstr ""
+
+#: src/Admin/views/redirects.php:72
+#: src/Admin/views/redirects.php:142
+msgid "已匹配"
+msgstr ""
+
+#: src/Admin/views/redirects.php:73
+#: src/Admin/views/redirects.php:143
+msgid "已下线"
+msgstr ""
+
+#: src/Admin/views/redirects.php:82
+#: src/Admin/views/redirects.php:164
+msgid "原标题"
+msgstr ""
+
+#: src/Admin/views/redirects.php:83
+msgid "可选，方便对照。"
+msgstr ""
+
+#: src/Admin/views/redirects.php:90
+msgid "试一下"
+msgstr ""
+
+#: src/Admin/views/redirects.php:91
+msgid "只告诉你会不会跳、跳到哪。不真跳、不改表。"
+msgstr ""
+
+#: src/Admin/views/redirects.php:104
+msgid "试解析"
+msgstr ""
+
+#: src/Admin/views/redirects.php:110
+msgid "保存映射"
+msgstr ""
+
+#: src/Admin/views/redirects.php:117
+msgid "已有映射"
+msgstr ""
+
+#: src/Admin/views/redirects.php:120
+#, php-format
+msgid "当前筛选共 %d 条，表格显示最近 %d 条。"
+msgstr ""
+
+#: src/Admin/views/redirects.php:138
+msgid "按状态筛选"
+msgstr ""
+
+#: src/Admin/views/redirects.php:154
+msgid "还没有路径映射。保存上方表单后会出现在这里。"
+msgstr ""
+
+#: src/Admin/views/redirects.php:157
+msgid "我确认要删除下方映射行。"
+msgstr ""
+
+#: src/Admin/views/redirects.php:213
+msgid "下线"
+msgstr ""
+
+#: src/Admin/views/settings.php:36
+msgid "先选内容从哪来，再填这一条路径需要的连接。"
+msgstr ""
+
+#: src/Admin/views/settings.php:54
+msgid "品牌站自己管正文；可到工具一次性导入。"
+msgstr ""
+
+#: src/Admin/views/settings.php:59
+msgid "打开文章时读 CocoBook，不改正文库。"
+msgstr ""
+
+#: src/Admin/views/settings.php:64
+msgid "把仓库 Markdown 写入文章。"
+msgstr ""
+
+#: src/Admin/views/settings.php:76
+msgid "只换指定文章。"
+msgstr ""
+
+#: src/Admin/views/settings.php:81
+msgid "凡能对应到文档页的都换。"
+msgstr ""
+
+#: src/Admin/views/settings.php:156
+msgid "保存连接后列出可选书；也可只填站点标签。"
+msgstr ""
+
+#: src/Admin/views/settings.php:190
+msgid "三选一。只走一条路径；统一评论只在「文档站读取」。"
+msgstr ""
+
+#: src/Admin/views/settings.php:195
+#: src/Admin/views/status.php:234
+msgid "主选择"
+msgstr ""
+
+#: src/Admin/views/settings.php:215
+msgid "高级分组"
+msgstr ""
+
+#: src/Admin/views/settings.php:240
+#: src/Admin/views/settings.php:266
+#: src/Admin/views/settings.php:374
+#: src/Admin/views/settings.php:428
+msgid "已由 wp-config.php 常量设置"
+msgstr ""
+
+#: src/Admin/views/settings.php:252
+msgid "打开同步"
+msgstr ""
+
+#: src/Admin/views/settings.php:253
+msgid "前台不换正文"
+msgstr ""
+
+#: src/Admin/views/settings.php:253
+msgid "需要把已绑定的 CocoBook 页写入文章时，到工具 → 同步。"
+msgstr ""
+
+#: src/Admin/views/settings.php:268
+msgid "留空表示不修改已保存的值"
+msgstr ""
+
+#: src/Admin/views/settings.php:271
+msgid "清除密钥"
+msgstr ""
+
+#: src/Admin/views/settings.php:278
+msgid "仅「从 CocoBook 导入」时需要。"
+msgstr ""
+
+#: src/Admin/views/settings.php:308
+#: src/Admin/views/status.php:265
+msgid "CocoBook"
+msgstr ""
+
+#: src/Admin/views/settings.php:309
+#: src/Admin/views/settings.php:398
+#: src/Admin/views/status.php:266
+msgid "未填写"
+msgstr ""
+
+#: src/Admin/views/settings.php:311
+msgid "已配置"
+msgstr ""
+
+#: src/Admin/views/settings.php:311
+msgid "未配置"
+msgstr ""
+
+#: src/Admin/views/settings.php:326
+msgid "可多选。框内上下滑动查看全部书。"
+msgstr ""
+
+#: src/Admin/views/settings.php:334
+msgid "只影响「文档站读取」路径下哪些文章换正文，不是第二条主选择。"
+msgstr ""
+
+#: src/Admin/views/settings.php:345
+msgid "逗号分隔。"
+msgstr ""
+
+#: src/Admin/views/settings.php:361
+msgid "与 CocoBook 同一帖。仅此路径提供。"
+msgstr ""
+
+#: src/Admin/views/settings.php:393
+msgid "已装独立 Git it Write。请停用后再用本页，或继续用那个插件。"
+msgstr ""
+
+#: src/Admin/views/settings.php:407
+#: src/Admin/views/status.php:257
+msgid "已配"
+msgstr ""
+
+#: src/Admin/views/settings.php:407
+#: src/Admin/views/status.php:257
+msgid "待填"
+msgstr ""
+
+#: src/Admin/views/settings.php:436
+msgid "格式 owner/name。拉取在工具 → 同步。"
+msgstr ""
+
+#: src/Admin/views/settings.php:481
+msgid "旁路能力，与内容源无关。"
+msgstr ""
+
+#: src/Admin/views/settings.php:481
+msgid "管理映射"
+msgstr ""
+
+#: src/Admin/views/settings.php:488
+msgid "保存设置"
+msgstr ""
+
+#: src/Admin/views/status.php:32
+#: src/Integration/SuiteDiagnosticsTrait.php:193
+msgid "关闭"
+msgstr ""
+
+#: src/Admin/views/status.php:49
+msgid "尚未探测"
+msgstr ""
+
+#: src/Admin/views/status.php:54
+#: src/Admin/views/status.php:117
+msgid "重新探测"
+msgstr ""
+
+#: src/Admin/views/status.php:58
+msgid "内容从哪来、连接是否通、绑定与跳转。配置去设置；动作去工具。"
+msgstr ""
+
+#: src/Admin/views/status.php:82
+msgid "还没配 Forgejo"
+msgstr ""
+
+#: src/Admin/views/status.php:82
+msgid "当前是 Git 写入。先在设置填写 Forgejo 地址、Token 与仓库。"
+msgstr ""
+
+#: src/Admin/views/status.php:82
+#: src/Admin/views/status.php:89
+#: src/Admin/views/status.php:103
+#: src/Admin/views/status.php:110
+#: src/Admin/views/sync.php:101
+#: src/Admin/views/sync.php:145
+#: src/Admin/views/sync.php:186
+msgid "去设置"
+msgstr ""
+
+#: src/Admin/views/status.php:89
+msgid "还没填仓库"
+msgstr ""
+
+#: src/Admin/views/status.php:89
+msgid "填写 owner/name，再到工具 → 同步拉取。"
+msgstr ""
+
+#: src/Admin/views/status.php:96
+#: src/Admin/views/status.php:124
+msgid "还没有绑定或跳转"
+msgstr ""
+
+#: src/Admin/views/status.php:96
+msgid "保留正文时，绑定用于一次性导入；跳转处理旧路径。"
+msgstr ""
+
+#: src/Admin/views/status.php:96
+#: src/Admin/views/status.php:124
+msgid "去工具"
+msgstr ""
+
+#: src/Admin/views/status.php:103
+msgid "还没连上 CocoBook"
+msgstr ""
+
+#: src/Admin/views/status.php:103
+msgid "当前是文档站读取。先在设置填写地址与 Token。"
+msgstr ""
+
+#: src/Admin/views/status.php:110
+msgid "还没填 API Token"
+msgstr ""
+
+#: src/Admin/views/status.php:110
+msgid "搜索、同步书目和接口探测需要 Token ID 与 Secret。"
+msgstr ""
+
+#: src/Admin/views/status.php:117
+msgid "暂时无法探测 CocoBook"
+msgstr ""
+
+#: src/Admin/views/status.php:117
+msgid "请检查地址后重试。"
+msgstr ""
+
+#: src/Admin/views/status.php:124
+msgid "在工具里添加绑定，或同步书目后按标签对应文章。"
+msgstr ""
+
+#: src/Admin/views/status.php:131
+msgid "首页探测超时或失败，但站点地图或发布树仍可达。可点「重新探测」再试。"
+msgstr ""
+
+#. translators: 1: broken, 2: stale, 3: forbidden
+#: src/Admin/views/status.php:143
+#, php-format
+msgid "绑定抽检：%1$d 失效、%2$d 别名已变、%3$d 无权限。到工具 → 绑定查看「远端」列。"
+msgstr ""
+
+#: src/Admin/views/status.php:150
+#: src/Admin/views/status.php:168
+msgid "打开绑定"
+msgstr ""
+
+#. translators: %d: conflicting mappings
+#: src/Admin/views/status.php:163
+#, php-format
+msgid "映射不一致：%d 篇文章的绑定与文档站标签指向不同页面。文档站标签优先生效，请到工具 → 绑定核对。"
+msgstr ""
+
+#. translators: 1: percent, 2: sample days
+#: src/Admin/views/status.php:191
+#, php-format
+msgid "%1$s%% · %2$d 日样本"
+msgstr ""
+
+#: src/Admin/views/status.php:195
+msgid "尚无日检样本"
+msgstr ""
+
+#: src/Admin/views/status.php:220
+#, php-format
+msgid "逐项探测 · %d 项"
+msgstr ""
+
+#: src/Admin/views/status.php:222
+#, php-format
+msgid "%d 异常"
+msgstr ""
+
+#: src/Admin/views/status.php:224
+#, php-format
+msgid "%d 跳过"
+msgstr ""
+
+#: src/Admin/views/status.php:230
+#, php-format
+msgid "版本 %s。主路径只走一条。"
+msgstr ""
+
+#: src/Admin/views/status.php:237
+msgid "不换正文"
+msgstr ""
+
+#: src/Admin/views/status.php:237
+msgid "已选用"
+msgstr ""
+
+#: src/Admin/views/status.php:243
+msgid "未填写 Forgejo"
+msgstr ""
+
+#: src/Admin/views/status.php:269
+#: src/Admin/views/status.php:395
+msgid "已连接"
+msgstr ""
+
+#: src/Admin/views/status.php:269
+msgid "未连接"
+msgstr ""
+
+#: src/Admin/views/status.php:280
+#: src/Admin/views/status.php:297
+msgid "已有"
+msgstr ""
+
+#: src/Admin/views/status.php:280
+#: src/Admin/views/status.php:297
+msgid "空"
+msgstr ""
+
+#. translators: 1: redirect count, 2: unmatched
+#: src/Admin/views/status.php:291
+#, php-format
+msgid "%1$d 条 · 未匹配 %2$d"
+msgstr ""
+
+#: src/Admin/views/status.php:297
+msgid "有缺口"
+msgstr ""
+
+#: src/Admin/views/status.php:311
+msgid "探测与健康"
+msgstr ""
+
+#: src/Admin/views/status.php:312
+msgid "发布树只读，不写 CocoBook。"
+msgstr ""
+
+#: src/Admin/views/status.php:316
+msgid "探测失败率"
+msgstr ""
+
+#: src/Admin/views/status.php:319
+msgid "偏高"
+msgstr ""
+
+#: src/Admin/views/status.php:319
+#: src/Admin/views/status.php:333
+#: src/Admin/views/status.php:343
+#: src/Admin/views/status.php:365
+msgid "正常"
+msgstr ""
+
+#: src/Admin/views/status.php:319
+#: src/Admin/views/status.php:333
+#: src/Admin/views/status.php:343
+msgid "等待"
+msgstr ""
+
+#: src/Admin/views/status.php:330
+msgid "首页"
+msgstr ""
+
+#: src/Admin/views/status.php:333
+#: src/Admin/views/status.php:365
+msgid "失败"
+msgstr ""
+
+#: src/Admin/views/status.php:340
+msgid "站点地图"
+msgstr ""
+
+#: src/Admin/views/status.php:343
+msgid "异常"
+msgstr ""
+
+#: src/Admin/views/status.php:351
+#: src/Admin/views/status.php:362
+msgid "发布树"
+msgstr ""
+
+#: src/Admin/views/status.php:352
+#: src/Admin/views/status.php:354
+#: src/Admin/views/status.php:377
+msgid "已跳过"
+msgstr ""
+
+#: src/Admin/views/status.php:374
+#: src/Admin/views/status.php:392
+msgid "接口"
+msgstr ""
+
+#: src/Admin/views/status.php:375
+msgid "未配置 Token，搜索与同步不可用"
+msgstr ""
+
+#: src/Admin/views/sync.php:28
+msgid "连接正常。"
+msgstr ""
+
+#: src/Admin/views/sync.php:29
+msgid "暂时无法测试连接，请检查 CocoBook 地址与 Token。"
+msgstr ""
+
+#: src/Admin/views/sync.php:30
+msgid "索引已更新。"
+msgstr ""
+
+#: src/Admin/views/sync.php:31
+msgid "同步失败。"
+msgstr ""
+
+#: src/Admin/views/sync.php:32
+msgid "已写入绑定文章。"
+msgstr ""
+
+#: src/Admin/views/sync.php:33
+msgid "部分写入成功，见日志。"
+msgstr ""
+
+#: src/Admin/views/sync.php:34
+msgid "导入失败。先绑定并检查 Token。"
+msgstr ""
+
+#: src/Admin/views/sync.php:35
+msgid "Git 拉取完成。"
+msgstr ""
+
+#: src/Admin/views/sync.php:36
+msgid "Git 拉取失败。"
+msgstr ""
+
+#: src/Admin/views/sync.php:37
+msgid "本地同步完成。"
+msgstr ""
+
+#. translators: %s: content mode label
+#: src/Admin/views/sync.php:55
+#, php-format
+msgid "当前内容从哪来：%s。设置里可改。"
+msgstr ""
+
+#: src/Admin/views/sync.php:69
+msgid "Git 核心未加载。"
+msgstr ""
+
+#: src/Admin/views/sync.php:74
+msgid "拉取仓库"
+msgstr ""
+
+#: src/Admin/views/sync.php:79
+msgid "强制全量"
+msgstr ""
+
+#: src/Admin/views/sync.php:84
+msgid "同步本地目录"
+msgstr ""
+
+#: src/Admin/views/sync.php:91
+msgid "Webhook"
+msgstr ""
+
+#: src/Admin/views/sync.php:92
+msgid "Forgejo / GitHub / GitLab push → 此地址；Secret 在设置高级里。"
+msgstr ""
+
+#: src/Admin/views/sync.php:100
+msgid "还没配仓库。"
+msgstr ""
+
+#: src/Admin/views/sync.php:127
+#: src/Admin/views/sync.php:182
+msgid "测试连接"
+msgstr ""
+
+#: src/Admin/views/sync.php:131
+msgid "更新索引"
+msgstr ""
+
+#: src/Admin/views/sync.php:136
+#, php-format
+msgid "上次 %1$s · %2$d 书 · %3$d 页"
+msgstr ""
+
+#: src/Admin/views/sync.php:144
+msgid "还没配 Token。"
+msgstr ""
+
+#: src/Admin/views/sync.php:151
+msgid "CocoBook Webhook"
+msgstr ""
+
+#. translators: 1: last check time, 2: last check result
+#: src/Admin/views/sync.php:154
+#, php-format
+msgid "上次检查 %1$s（%2$s）。在 CocoBook 后台把 page 创建/更新/删除事件 POST 到此地址。密钥在路径里；保存设置时自动生成。"
+msgstr ""
+
+#: src/Admin/views/sync.php:164
+msgid "正文留在 WordPress。把已绑定的 CocoBook 页一次性写入文章会覆盖正文。"
+msgstr ""
+
+#: src/Admin/views/sync.php:171
+msgid "我已核对绑定列表，确认覆盖这些文章的正文。"
+msgstr ""
+
+#: src/Admin/views/sync.php:177
+msgid "从 CocoBook 导入"
+msgstr ""
+
+#: src/Admin/views/sync.php:185
+msgid "导入需要 Token：设置 → 保留正文 → 开「高级」填 CocoBook 地址。"
+msgstr ""
+
+#: src/Admin/views/sync.php:194
+msgid "最近日志"
+msgstr ""
+
+#: src/Client.php:59
+msgid "文档站地址或 API Token 未配置。"
+msgstr ""
+
+#: src/Core.php:89
+msgid "文派文档：暂时无法从文档站读取内容。前台继续显示上次成功同步的文档，请检查地址和 API Token。"
+msgstr ""
+
+#: src/Embed.php:100
+msgid "CocoBook 评论：未找到要绑定的页面，请填写页面 ID 或链接（仅编辑可见）。"
+msgstr ""
+
+#. translators: %s: date
+#: src/Frontend.php:208
+#, php-format
+msgid "本文同步自 文派文档，更新于 %s"
+msgstr ""
+
+#: src/Frontend.php:209
+msgid "本文同步自 文派文档"
+msgstr ""
+
+#: src/Frontend.php:245
+msgid "参与讨论"
+msgstr ""
+
+#: src/Git/Engine.php:25
+#: src/Git/Engine.php:50
+#: src/Git/Engine.php:69
+msgid "暂时无法使用 Git 导入：核心未加载。"
+msgstr ""
+
+#: src/Git/Engine.php:37
+msgid "暂时无法拉取仓库，请检查 Git 服务商、地址、访问令牌与仓库配置。"
+msgstr ""
+
+#: src/Git/Engine.php:53
+msgid "暂时无法本地同步：未配置本地目录。"
+msgstr ""
+
+#: src/Git/Engine.php:56
+msgid "暂时无法本地同步：同步模块未加载。"
+msgstr ""
+
+#: src/Import/CocoBook.php:38
+msgid "文档站未配置。"
+msgstr ""
+
+#: src/Import/CocoBook.php:80
+msgid "文章不存在。"
+msgstr ""
+
+#: src/Import/CocoBook.php:92
+msgid "文档页正文为空。"
+msgstr ""
+
+#: src/Integration/Suite.php:77
+msgid "文档站读取、Git 同步、文章绑定与旧链跳转。"
+msgstr ""
+
+#: src/Integration/Suite.php:199
+msgid "管理文档"
+msgstr ""
+
+#: src/Integration/Suite.php:200
+msgid "前往配置"
+msgstr ""
+
+#. translators: %s: git provider label
+#: src/Integration/SuiteDiagnosticsTrait.php:60
+#, php-format
+msgid "%s · 已启用本地目录同步"
+msgstr ""
+
+#. translators: 1: git provider label, 2: repository count
+#: src/Integration/SuiteDiagnosticsTrait.php:66
+#, php-format
+msgid "%1$s · 已配置 %2$d 个仓库"
+msgstr ""
+
+#. translators: %s: git provider label
+#: src/Integration/SuiteDiagnosticsTrait.php:73
+#, php-format
+msgid "%s · 待配置仓库"
+msgstr ""
+
+#. translators: 1: active bindings, 2: total bindings
+#: src/Integration/SuiteDiagnosticsTrait.php:83
+#, php-format
+msgid "已启用 %1$d 篇 / 共 %2$d 篇"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:89
+msgid "已接入文派心思 GEO（llms.txt / Markdown Feed）"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:90
+msgid "已就绪（启用文派心思后自动导出）"
+msgstr ""
+
+#. translators: %s: multisite cache scope key
+#: src/Integration/SuiteDiagnosticsTrait.php:95
+#, php-format
+msgid "已按子站隔离（%s）"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:98
+msgid "单站点独立缓存目录"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:110
+msgid "文档源模式"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:115
+msgid "Git 平台类型"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:119
+msgid "已绑定文档"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:123
+msgid "WPMind GEO 导出"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:128
+msgid "多站点缓存隔离"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:133
+msgid "运行环境"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:159
+msgid "状态摘要"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:235
+#: src/Integration/SuiteDiagnosticsTrait.php:256
+#: src/Integration/SuiteDiagnosticsTrait.php:279
+msgid "待配置"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:243
+msgid "连接异常"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:244
+msgid "文档站读取 · 远端文档站暂时无法连接"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:247
+#: src/Integration/SuiteDiagnosticsTrait.php:264
+msgid "运行中"
+msgstr ""
+
+#. translators: 1: rollout label, 2: active bindings count
+#: src/Integration/SuiteDiagnosticsTrait.php:250
+#, php-format
+msgid "文档站读取（%1$s） · 已绑定 %2$d 篇"
+msgstr ""
+
+#: src/Integration/SuiteDiagnosticsTrait.php:257
+msgid "文档站读取 · 待填写地址与 API Token"
+msgstr ""
+
+#. translators: %s: git provider label
+#: src/Integration/SuiteDiagnosticsTrait.php:268
+#, php-format
+msgid "Git 写入（%s） · 本地目录模式"
+msgstr ""
+
+#. translators: 1: git provider label, 2: repository count
+#: src/Integration/SuiteDiagnosticsTrait.php:273
+#, php-format
+msgid "Git 写入（%1$s） · %2$d 个仓库"
+msgstr ""
+
+#. translators: %s: git provider label
+#: src/Integration/SuiteDiagnosticsTrait.php:282
+#, php-format
+msgid "Git 写入（%s） · 待配置仓库或本地目录"
+msgstr ""
+
+#. translators: %d: active bindings count
+#: src/Integration/SuiteDiagnosticsTrait.php:293
+#, php-format
+msgid "保留正文 · 已绑定 %d 篇文档"
+msgstr ""
+
+#: src/Integration/WPMind.php:111
+msgid "Documentation"
+msgstr ""
+
+#. translators: 1: doc count, 2: content mode label
+#: src/Integration/WPMind.php:233
+#, php-format
+msgid "文档库已接入文派心思 GEO（llms.txt / Markdown Feed），当前可导出 %1$d 篇文档（%2$s）。"
+msgstr ""
+
+#. translators: %s: content mode label
+#: src/Integration/WPMind.php:239
+#, php-format
+msgid "文档库已联动文派心思 GEO（llms.txt / Markdown Feed），当前模式：%s。"
+msgstr ""
+
+#: src/Integration/WPMind.php:262
+msgid "文派文档（WPDocs）"
+msgstr ""
+
+#: src/Integration/WPMind.php:264
+msgid "GEO / 文档库导出"
+msgstr ""
+
+#: src/Redirect/Listener.php:59
+msgid "此文档已移除。"
+msgstr ""
+
+#: src/Redirect/Listener.php:59
+msgid "已删除"
+msgstr ""

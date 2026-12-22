@@ -9,6 +9,9 @@
     "symfony/yaml": "^5.4"
   },
   "config": {
+    "platform": {
+      "php": "8.0.0"
+    },
     "sort-packages": true,
     "optimize-autoloader": true
   }
