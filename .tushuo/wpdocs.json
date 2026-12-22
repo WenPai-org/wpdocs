@@ -1,142 +1,181 @@
 {
+  "name": "wpdocs",
+  "title": "文派文档（WPDocs）快速上手与配置教程",
   "plugin": "wpdocs",
-  "name": "文派文档",
-  "version": "0.4.0",
   "preset": "tutorial",
-  "viewport": {
-    "width": 1440,
-    "height": 900,
-    "deviceScaleFactor": 2
-  },
-  "fixture": {
-    "cliSeed": "wp wpdocs demo seed --state=demo",
-    "cliReset": "wp wpdocs demo reset"
-  },
+  "wpAdminPath": "options-general.php?page=wpdocs",
+  "readyWait": 800,
+  "setup": [
+    {
+      "waitFor": ".wenpai-app",
+      "timeout": 10000
+    }
+  ],
   "shots": [
     {
-      "id": "wpdocs-overview",
+      "name": "overview",
       "title": "概览与文档连接健康巡检",
       "caption": "集中展示当前内容来源模式、远端知识库探测延迟、已启用文章绑定与旧路径跳转统计。",
-      "wpAdminPath": "options-general.php?page=wpdocs",
-      "waitFor": ".wenpai-app .wenpai-page-head",
+      "do": [
+        {
+          "waitFor": ".wenpai-app .wenpai-page-head",
+          "timeout": 10000
+        }
+      ],
       "marks": [
         {
-          "selector": ".wenpai-topbar",
+          "n": 1,
+          "sel": ".wenpai-topbar",
           "label": "统一顶栏导航"
         },
         {
-          "selector": ".wenpai-page-head .btn-ghost",
+          "n": 2,
+          "sel": ".wenpai-page-head .btn-ghost",
           "label": "立即重新探测"
         },
         {
-          "selector": ".wenpai-app .card:first-of-type",
+          "n": 3,
+          "sel": ".wenpai-app .card:first-of-type",
           "label": "内容来源与绑定概览"
         }
       ],
       "masks": []
     },
     {
-      "id": "wpdocs-settings",
+      "name": "settings",
       "title": "三条文档来源路径与连接配置",
       "caption": "在保留正文、文档站实时读取与 Git 仓库写入之间切换，并按需配置书目范围、统一评论与旧链跳转。",
-      "wpAdminPath": "options-general.php?page=wpdocs&tab=settings&mode=advanced",
-      "waitFor": "#wpdocs-settings-form",
+      "do": [
+        {
+          "goto": "options-general.php?page=wpdocs&tab=settings&mode=advanced"
+        },
+        {
+          "waitFor": "#wpdocs-settings-form",
+          "timeout": 10000
+        }
+      ],
       "marks": [
         {
-          "selector": "#wpdocs-settings-form .field.is-hero",
+          "n": 1,
+          "sel": "#wpdocs-settings-form .field.is-hero",
           "label": "选择内容来源路径"
         },
         {
-          "selector": "[data-wenpai-groups]",
+          "n": 2,
+          "sel": "[data-wenpai-groups]",
           "label": "连接与范围分组"
         },
         {
-          "selector": "#wpdocs-redirects-sw",
+          "n": 3,
+          "sel": "#wpdocs-redirects-sw",
           "label": "旧链接跳转开关"
         },
         {
-          "selector": "#wpdocs-settings-form .wenpai-actions .btn-primary",
+          "n": 4,
+          "sel": "#wpdocs-settings-form .wenpai-actions .btn-primary",
           "label": "保存站点配置"
         }
       ],
       "masks": [
         {
-          "selector": "input[name=\"wpdocs_settings[base_url]\"]",
-          "style": "blur"
+          "sel": "input[name=\"wpdocs_settings[base_url]\"]",
+          "mode": "blur"
         },
         {
-          "selector": "input[name=\"wpdocs_settings[token_id]\"]",
-          "style": "blur"
+          "sel": "input[name=\"wpdocs_settings[token_id]\"]",
+          "mode": "blur"
         },
         {
-          "selector": "input[name=\"wpdocs_settings[token_secret]\"]",
-          "style": "blur"
+          "sel": "input[name=\"wpdocs_settings[token_secret]\"]",
+          "mode": "blur"
         },
         {
-          "selector": "input[name=\"wpdocs_settings[refresh_secret]\"]",
-          "style": "blur"
+          "sel": "input[name=\"wpdocs_settings[refresh_secret]\"]",
+          "mode": "blur"
         },
         {
-          "selector": "input[name=\"wpdocs_settings[git_host_url]\"]",
-          "style": "blur"
+          "sel": "input[name=\"wpdocs_settings[git_host_url]\"]",
+          "mode": "blur"
         },
         {
-          "selector": "input[name=\"wpdocs_settings[git_token]\"]",
-          "style": "blur"
+          "sel": "input[name=\"wpdocs_settings[git_token]\"]",
+          "mode": "blur"
         },
         {
-          "selector": "input[name=\"wpdocs_settings[git_webhook_secret]\"]",
-          "style": "blur"
+          "sel": "input[name=\"wpdocs_settings[git_webhook_secret]\"]",
+          "mode": "blur"
         }
       ]
     },
     {
-      "id": "wpdocs-tools-bindings",
+      "name": "tools-bindings",
       "title": "文章绑定与旧路径跳转工具台",
       "caption": "将 WordPress 文章或页面精确绑定到书册别名，支持远端状态校验、按 ID 反查与确认门安全删除。",
-      "wpAdminPath": "options-general.php?page=wpdocs&tab=tools&section=bindings",
-      "waitFor": "#wpdocs-bind-form",
+      "do": [
+        {
+          "goto": "options-general.php?page=wpdocs&tab=tools&section=bindings"
+        },
+        {
+          "waitFor": "#wpdocs-bind-form",
+          "timeout": 10000
+        }
+      ],
       "marks": [
         {
-          "selector": ".wenpai-subnav",
+          "n": 1,
+          "sel": ".wenpai-subnav",
           "label": "绑定、跳转与同步切换"
         },
         {
-          "selector": "#wp_post_id",
+          "n": 2,
+          "sel": "#wp_post_id",
           "label": "填写文章数字 ID"
         },
         {
-          "selector": "#docs_book_slug",
+          "n": 3,
+          "sel": "#docs_book_slug",
           "label": "对应书册与页面别名"
         },
         {
-          "selector": "#wpdocs-bind-form .wenpai-actions .btn-primary",
+          "n": 4,
+          "sel": "#wpdocs-bind-form .wenpai-actions .btn-primary",
           "label": "保存文档绑定"
         }
       ],
       "masks": []
     },
     {
-      "id": "wpdocs-help",
+      "name": "help",
       "title": "快速上手指南、诊断复制与匿名遥测",
       "caption": "提供三条内容路径操作说明、脱敏环境诊断一键复制、可选匿名用量统计开关及文派协同生态推荐。",
-      "wpAdminPath": "options-general.php?page=wpdocs&tab=help",
-      "waitFor": ".wenpai-help-page",
+      "do": [
+        {
+          "goto": "options-general.php?page=wpdocs&tab=help"
+        },
+        {
+          "waitFor": ".wenpai-help-page",
+          "timeout": 10000
+        }
+      ],
       "marks": [
         {
-          "selector": ".wenpai-help-quick",
+          "n": 1,
+          "sel": ".wenpai-help-quick",
           "label": "常用入口快捷直达"
         },
         {
-          "selector": ".wenpai-help-groups",
+          "n": 2,
+          "sel": ".wenpai-help-groups",
           "label": "分步配置与能力说明"
         },
         {
-          "selector": ".wenpai-help-telemetry",
+          "n": 3,
+          "sel": ".wenpai-help-telemetry",
           "label": "默认关闭的匿名遥测开关"
         },
         {
-          "selector": ".wenpai-help-diag",
+          "n": 4,
+          "sel": ".wenpai-help-diag",
           "label": "脱敏环境信息一键复制"
         }
       ],
