@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       文派文档
- * Plugin URI:        https://wpcy.com/docs
+ * Plugin URI:        https://wpcy.com/document
  * Description:       文派文档（WPDocs）：连接站点文档内容来源（保留正文、文档站读取或 Git 写入），提供文档绑定、旧路径跳转与酷可文档协同。
  * Version:           0.3.0
  * Requires at least: 6.0

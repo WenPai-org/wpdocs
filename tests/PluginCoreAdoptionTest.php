@@ -216,7 +216,7 @@ $transport = static function ( string $url, array $args ) use ( $fake_sha ): arr
 							'id'           => 'updates.wenpai.net/wpdocs',
 							'slug'         => 'wpdocs',
 							'version'      => '0.4.0',
-							'url'          => 'https://wpcy.com/docs',
+							'url'          => 'https://wpcy.com/document',
 							'package'      => 'https://updates.wenpai.net/packages/wpdocs-0.4.0.zip',
 							'sha256'       => $fake_sha,
 							'requires'     => '6.0',
@@ -236,7 +236,7 @@ $transport = static function ( string $url, array $args ) use ( $fake_sha ): arr
 					'name'     => '文派文档',
 					'slug'     => 'wpdocs',
 					'version'  => '0.4.0',
-					'homepage' => 'https://wpcy.com/docs',
+					'homepage' => 'https://wpcy.com/document',
 					'sections' => array(
 						'changelog' => '<p>Added PluginCore</p><script>alert(1)</script>',
 					),

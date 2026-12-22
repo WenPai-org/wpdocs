@@ -23,7 +23,7 @@ final class Updater {
 
 	public const VERSION         = '1.0.0';
 	public const API_URL         = 'https://updates.wenpai.net/api/v1';
-	public const PLUGIN_HOME_URL = 'https://wpcy.com/docs';
+	public const PLUGIN_HOME_URL = 'https://wpcy.com/document';
 
 	/**
 	 * Plugin basename (`wpdocs/wpdocs.php`).
