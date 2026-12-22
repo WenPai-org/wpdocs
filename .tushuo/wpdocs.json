@@ -25,7 +25,7 @@
       "marks": [
         {
           "n": 1,
-          "sel": ".wenpai-topbar",
+          "sel": ".wenpai-top",
           "label": "统一顶栏导航"
         },
         {
@@ -160,22 +160,22 @@
       "marks": [
         {
           "n": 1,
-          "sel": ".wenpai-help-quick",
+          "sel": ".wenpai-quick-bar",
           "label": "常用入口快捷直达"
         },
         {
           "n": 2,
-          "sel": ".wenpai-help-groups",
+          "sel": ".wenpai-help",
           "label": "分步配置与能力说明"
         },
         {
           "n": 3,
-          "sel": ".wenpai-help-telemetry",
+          "sel": ".wenpai-help-telemetry-card",
           "label": "默认关闭的匿名遥测开关"
         },
         {
           "n": 4,
-          "sel": ".wenpai-help-diag",
+          "sel": ".wenpai-help-hub-card",
           "label": "脱敏环境信息一键复制"
         }
       ],
