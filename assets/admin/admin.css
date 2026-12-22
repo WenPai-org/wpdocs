@@ -234,3 +234,9 @@ body.wenpai-ui-page .wenpai-app .wpdocs-status-stack details[open] > summary::be
 .wenpai-app .wpdocs-settings-form .field[hidden] {
   display: none;
 }
+
+.wenpai-app .wpdocs-cg-count {
+  color: var(--wenpai-ink-3);
+  font-size: var(--wenpai-text-meta);
+  line-height: var(--wenpai-leading-meta);
+}
