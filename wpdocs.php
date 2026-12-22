@@ -36,6 +36,10 @@ $wpdocs_kit = WPDOCS_DIR . 'lib/wenpai-admin-ui/php/load.php';
 if ( is_readable( $wpdocs_kit ) ) {
 	require_once $wpdocs_kit;
 }
+$wpdocs_core = WPDOCS_DIR . 'lib/wenpai-admin-ui/core/load.php';
+if ( is_readable( $wpdocs_core ) ) {
+	require_once $wpdocs_core;
+}
 
 spl_autoload_register(
 	static function ( string $class ): void {

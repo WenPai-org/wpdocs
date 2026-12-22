@@ -30,6 +30,7 @@ final class Plugin {
 		self::$booted = true;
 
 		Legacy::register_aliases();
+		Updater::register_default();
 		Core::init();
 		Listener::register();
 		\Wpdocs\Git\Bootstrap::maybe_boot();
