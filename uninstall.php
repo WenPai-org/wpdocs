@@ -49,6 +49,7 @@ foreach ( array( 'wpdocs_bindings', 'wpdocs_redirects' ) as $table ) {
 wp_clear_scheduled_hook( 'wpdocs_check' );
 wp_clear_scheduled_hook( 'wpdocs_sync_legacy' );
 wp_clear_scheduled_hook( 'wpdocs_catalog_rebuild' );
+wp_clear_scheduled_hook( 'giw_cron_sync' );
 delete_transient( 'wpdocs_cat_rebuild_lock' );
 
 // File cache: isolated per site in Multisite (`site-{blog_id}/`), root in single-site.

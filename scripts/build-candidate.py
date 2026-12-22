@@ -14,6 +14,7 @@ PLUGIN_SLUG = "wpdocs"
 MAIN_FILE = "wpdocs.php"
 RUNTIME_ROOTS = (
 	"assets/",
+	"languages/",
 	"src/",
 	"lib/wenpai-admin-ui/",
 	"lib/git-it-write/",
@@ -88,6 +89,8 @@ def tracked_runtime_files() -> list[str]:
 		raise SystemExit("candidate zip missing lib/wenpai-admin-ui/")
 	if "LICENSE" not in names:
 		raise SystemExit("candidate zip missing LICENSE")
+	if "languages/wpdocs.pot" not in names:
+		raise SystemExit("candidate zip missing languages/wpdocs.pot")
 	for name in names:
 		if name.startswith(FORBIDDEN_PREFIXES):
 			raise SystemExit(f"refusing path in zip: {name}")

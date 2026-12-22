@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 define( 'ABSPATH', dirname( __DIR__ ) . '/' );
 define( 'WENPAI_CORE_UNIT_TEST', true );
-define( 'WPDOCS_VERSION', '0.3.0' );
+define( 'WPDOCS_VERSION', '0.4.0' );
 define( 'WPDOCS_FILE', dirname( __DIR__ ) . '/wpdocs.php' );
 define( 'WPDOCS_DIR', dirname( __DIR__ ) . '/' );
 
@@ -302,7 +302,7 @@ $assert( is_wp_error( $denied ) && "wpdocs_forbidden" === $denied->get_error_cod
 
 $GLOBALS["wpdocs_pc_is_admin"] = true;
 $status = \Wpdocs\Abilities::execute_status();
-$assert( is_array( $status ) && "0.3.0" === ( $status["plugin_version"] ?? "" ), "wpdocs/status returns plugin_version" );
+$assert( is_array( $status ) && "0.4.0" === ( $status["plugin_version"] ?? "" ), "wpdocs/status returns plugin_version" );
 $assert( true === ( $status["updater_via_plugincore"] ?? false ), "wpdocs/status reports updater_via_plugincore=true" );
 $assert( "" !== ( $status["core_version"] ?? "" ), "wpdocs/status reports non-empty core_version" );
 $assert(

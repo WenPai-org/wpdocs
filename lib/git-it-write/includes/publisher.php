@@ -475,7 +475,7 @@ class GIW_Publisher{
             preg_match( '/[^\?]+\.(' . implode( '|', $allowed_extensions ) . ')\b/i', $file, $matches );
 
             if ( ! $matches ) {
-                return new WP_Error( 'image_sideload_failed', __( 'Unsupported image format.' ) );
+                return new WP_Error( 'image_sideload_failed', __( 'Unsupported image format.', 'wpdocs' ) );
             }
     
             $file_array = array();
@@ -489,7 +489,7 @@ class GIW_Publisher{
 
             $temp_file_path = wp_tempnam( $url_filename );
             if ( ! $temp_file_path ) {
-                return new WP_Error( 'http_no_file', __( 'Could not create temporary file.' ) );
+                return new WP_Error( 'http_no_file', __( 'Could not create temporary file.', 'wpdocs' ) );
             }
 
             $contents = $this->repository->get_item_content($image_props);
