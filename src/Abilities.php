@@ -21,6 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/Cache.php';
+require_once __DIR__ . '/EcoServices.php';
 
 final class Abilities {
 
@@ -346,8 +347,15 @@ final class Abilities {
 		$safe_result = in_array( $raw_result, self::SAFE_SYNC_RESULTS, true ) ? $raw_result : 'unknown';
 		$health      = Client::health();
 
+		$kit_info  = function_exists( 'wenpai_admin_ui_info' ) ? wenpai_admin_ui_info() : array();
+		$core_info = function_exists( 'wenpai_plugin_core_info' ) ? wenpai_plugin_core_info() : array();
+
 		return array(
 			'plugin_version'            => defined( 'WPDOCS_VERSION' ) ? (string) WPDOCS_VERSION : '',
+			'kit_version'               => isset( $kit_info['version'] ) ? (string) $kit_info['version'] : '',
+			'core_version'              => isset( $core_info['version'] ) ? (string) $core_info['version'] : '',
+			'updater_via_plugincore'    => class_exists( '\WenPai\PluginCore\Updater\UpdaterClient' ),
+			'eco_services'              => EcoServices::states(),
 			'is_multisite'              => $cache['is_multisite'],
 			'blog_id'                   => $cache['blog_id'],
 			'multisite_cache_isolated'  => $cache['multisite_isolated'],
