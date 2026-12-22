@@ -150,6 +150,13 @@ if ( '' !== $display['feedback_url'] ) {
 	);
 }
 
+if ( ! class_exists( \Wpdocs\Telemetry::class, false ) && is_readable( WPDOCS_DIR . 'src/Telemetry.php' ) ) {
+	require_once WPDOCS_DIR . 'src/Telemetry.php';
+}
+if ( class_exists( \Wpdocs\Telemetry::class ) ) {
+	$help_args['telemetry_opt_in'] = \Wpdocs\Telemetry::help_page_config( $display );
+}
+
 Wenpai_Admin_UI::help_page( $help_args );
 
 if ( method_exists( 'Wenpai_Admin_UI', 'affiliated_plugins' ) ) {

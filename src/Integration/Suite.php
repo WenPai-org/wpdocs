@@ -38,11 +38,11 @@ final class Suite {
 		self::$registered = true;
 
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared WenPai suite diagnostics contract (D-54).
-		add_filter( 'wenpai_site_diagnostics', array( self::class, 'filter_site_diagnostics' ), 10, 1 );
+		add_filter( 'wenpai_site_diagnostics', array( self::class, 'filter_site_diagnostics' ), 20, 1 );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared WenPai suite diagnostics alias (D-54).
-		add_filter( 'wenpai_admin_ui_site_diagnostics', array( self::class, 'filter_site_diagnostics' ), 10, 1 );
+		add_filter( 'wenpai_admin_ui_site_diagnostics', array( self::class, 'filter_site_diagnostics' ), 20, 1 );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Shared WPCY Services hub contract.
-		add_filter( 'wpcy_service_status', array( self::class, 'filter_service_status' ), 10, 2 );
+		add_filter( 'wpcy_service_status', array( self::class, 'filter_service_status' ), 20, 2 );
 	}
 
 	/**
@@ -168,7 +168,8 @@ final class Suite {
 			$entries = array();
 		}
 
-		$entries['wpdocs'] = self::diagnostics_entry();
+		$existing          = isset( $entries['wpdocs'] ) && is_array( $entries['wpdocs'] ) ? $entries['wpdocs'] : array();
+		$entries['wpdocs'] = array_merge( $existing, self::diagnostics_entry() );
 		return $entries;
 	}
 
@@ -188,7 +189,10 @@ final class Suite {
 		$snapshot     = self::status_snapshot();
 		$settings_url = self::settings_url( 'settings' );
 
-		$status['wpdocs'] = array(
+		$existing         = isset( $status['wpdocs'] ) && is_array( $status['wpdocs'] ) ? $status['wpdocs'] : array();
+		$status['wpdocs'] = array_merge(
+			$existing,
+			array(
 			'configured'   => $snapshot['configured'],
 			'active'       => $snapshot['active'],
 			'state'        => $snapshot['state'],
@@ -200,6 +204,7 @@ final class Suite {
 				: __( '前往配置', 'wpdocs' ),
 			'action_url'   => $settings_url,
 			'settings_url' => $settings_url,
+			)
 		);
 
 		return $status;

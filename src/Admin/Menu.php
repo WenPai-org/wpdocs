@@ -103,6 +103,12 @@ final class Menu {
 	}
 
 	public static function menu(): void {
+		if ( ! class_exists( \Wpdocs\MultisiteStore::class, false ) && is_readable( WPDOCS_DIR . 'src/MultisiteStore.php' ) ) {
+			require_once WPDOCS_DIR . 'src/MultisiteStore.php';
+		}
+		if ( class_exists( \Wpdocs\MultisiteStore::class ) && \Wpdocs\MultisiteStore::should_hide_subsite_menu() ) {
+			return;
+		}
 		$display = class_exists( Suite::class ) ? Suite::display() : array();
 		$title   = ! empty( $display['title'] ) ? (string) $display['title'] : __( '文派文档', 'wpdocs' );
 		$label   = ! empty( $display['whitelabel'] ) && ! empty( $display['brand'] )

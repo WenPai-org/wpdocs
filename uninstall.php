@@ -37,6 +37,12 @@ if ( ! function_exists( 'wpdocs_uninstall_current_site' ) ) {
 			'wpdocs_404_imported',
 			'wpdocs_bindings_db',
 			'wpdocs_redirects_db',
+			'wpdocs_eco_services',
+			'wenpai_eco_services_wpdocs',
+			'wpdocs_telemetry_opt_in',
+			'wpdocs_telemetry_last_sent',
+			'_wpdocs_demo_backup',
+			'_wpdocs_demo_state',
 		);
 		foreach ( $options as $option ) {
 			delete_option( $option );
@@ -62,6 +68,7 @@ if ( ! function_exists( 'wpdocs_uninstall_current_site' ) ) {
 		wp_clear_scheduled_hook( 'wpdocs_sync_legacy' );
 		wp_clear_scheduled_hook( 'wpdocs_catalog_rebuild' );
 		wp_clear_scheduled_hook( 'giw_cron_sync' );
+		wp_clear_scheduled_hook( 'wenpai_core_usage_beacon_wpdocs' );
 		delete_transient( 'wpdocs_cat_rebuild_lock' );
 
 		// File cache: isolated per site in Multisite (`site-{blog_id}/`), root in single-site.
@@ -83,6 +90,9 @@ if ( function_exists( 'delete_site_option' ) ) {
 			'wpdocs_404_imported',
 			'wpdocs_bindings_db',
 			'wpdocs_redirects_db',
+			'wpdocs_eco_services',
+			'wenpai_eco_services_wpdocs',
+			'wenpai_core_hide_subsite_menu_wpdocs',
 		) as $wpdocs_site_opt
 	) {
 		delete_site_option( $wpdocs_site_opt );
