@@ -243,7 +243,7 @@ $html_doc = new WP_Post(
 		'post_title'   => 'HTML Doc',
 		'post_type'    => 'docs',
 		'post_content' => '<!-- wp:heading --><h2>安装步骤</h2><!-- /wp:heading -->'
-			. '<p>使用 <code>Array&lt;string&gt;</code> 访问 <a href="https://wpcy.com/docs">文档中心</a>。</p>'
+			. '<p>使用 <code>Array&lt;string&gt;</code> 访问 <a href="https://wpcy.com/document">文档中心</a>。</p>'
 			. '<pre><code class="language-php">echo "hi";</code></pre>'
 			. '<blockquote><p>第一行</p><p>第二行</p></blockquote>'
 			. '<ol><li>下载插件</li><li>启用设置</li></ol>'
@@ -253,7 +253,7 @@ $html_doc = new WP_Post(
 $converted = (string) WPMind::filter_raw_markdown_for_post( null, $html_doc );
 wpdocs_wm_expect_true( 'converted has H2 heading', str_contains( $converted, '## 安装步骤' ) );
 wpdocs_wm_expect_true( 'converted preserves inline code generics', str_contains( $converted, '`Array<string>`' ) );
-wpdocs_wm_expect_true( 'converted preserves markdown link', str_contains( $converted, '[文档中心](https://wpcy.com/docs)' ) );
+wpdocs_wm_expect_true( 'converted preserves markdown link', str_contains( $converted, '[文档中心](https://wpcy.com/document)' ) );
 wpdocs_wm_expect_true( 'converted preserves fenced php code', str_contains( $converted, "```php\necho \"hi\";\n```" ) );
 wpdocs_wm_expect_true( 'converted preserves multiline blockquote', str_contains( $converted, "> 第一行\n> 第二行" ) );
 wpdocs_wm_expect_true( 'converted preserves ordered list', str_contains( $converted, "1. 下载插件\n2. 启用设置" ) );

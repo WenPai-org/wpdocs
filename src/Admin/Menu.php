@@ -69,7 +69,7 @@ final class Menu {
 				array(
 					'slug'         => 'wpdocs',
 					'menu_slug'    => 'wpdocs',
-					'homepage_url' => 'https://wpcy.com/docs',
+					'homepage_url' => 'https://wpcy.com/document',
 					'docs_url'     => 'https://wpcy.com/document',
 					'support_url'  => 'https://wpcy.com/support',
 				)

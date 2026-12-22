@@ -76,7 +76,7 @@ final class Suite {
 			'title'        => __( '文派文档', 'wpdocs' ),
 			'subtitle'     => __( '文档站读取、Git 同步、文章绑定与旧链跳转。', 'wpdocs' ),
 			'plugin_name'  => 'WPDocs',
-			'homepage_url' => 'https://wpcy.com/docs',
+			'homepage_url' => 'https://wpcy.com/document',
 			'docs_url'     => 'https://wpcy.com/document',
 			'feedback_url' => 'https://wpcy.com/support',
 			'whitelabel'   => false,
