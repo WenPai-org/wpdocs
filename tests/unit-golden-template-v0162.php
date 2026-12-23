@@ -640,13 +640,23 @@ $assert( is_array( $recipe ) && 'wpdocs' === ( $recipe['plugin'] ?? '' ) && 'tut
 $shots = is_array( $recipe['shots'] ?? null ) ? $recipe['shots'] : array();
 $assert( count( $shots ) >= 4, '.tushuo/wpdocs.json defines 4 tutorial shots' );
 
+$root_admin_path = (string) ( $recipe['wpAdminPath'] ?? '' );
+$assert( '' !== $root_admin_path && ! str_starts_with( $root_admin_path, 'http' ), '.tushuo/wpdocs.json top-level wpAdminPath is portable' );
 $mask_selectors = array();
 foreach ( $shots as $shot ) {
-	$assert( ! empty( $shot['wpAdminPath'] ) && ! str_starts_with( (string) $shot['wpAdminPath'], 'http' ), "Shot {$shot['id']} uses portable wpAdminPath" );
-	$assert( count( $shot['marks'] ?? array() ) >= 3, "Shot {$shot['id']} defines >= 3 labeled callout marks" );
+	$shot_label = (string) ( $shot['name'] ?? $shot['id'] ?? 'unnamed' );
+	$shot_path  = (string) ( $shot['wpAdminPath'] ?? $root_admin_path );
+	foreach ( $shot['do'] ?? array() as $step ) {
+		if ( is_array( $step ) && ! empty( $step['goto'] ) ) {
+			$shot_path = (string) $step['goto'];
+		}
+	}
+	$assert( '' !== $shot_path && ! str_starts_with( $shot_path, 'http' ), "Shot {$shot_label} uses portable wpAdminPath" );
+	$assert( count( $shot['marks'] ?? array() ) >= 3, "Shot {$shot_label} defines >= 3 labeled callout marks" );
 	foreach ( $shot['masks'] ?? array() as $mask ) {
-		if ( 'blur' === ( $mask['style'] ?? '' ) ) {
-			$mask_selectors[] = (string) ( $mask['selector'] ?? '' );
+		$mode = (string) ( $mask['mode'] ?? $mask['style'] ?? '' );
+		if ( 'blur' === $mode ) {
+			$mask_selectors[] = (string) ( $mask['sel'] ?? $mask['selector'] ?? '' );
 		}
 	}
 }

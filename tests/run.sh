@@ -29,6 +29,9 @@ php tests/BindResolveDraftTest.php
 echo "== Publish probe unit tests (no WP) =="
 php tests/PublishProbeTest.php
 
+echo "== HttpSource safe HTTP unit tests (no WP) =="
+php tests/HttpSourceTest.php
+
 echo "== BookStack client unit tests (no WP) =="
 php tests/BookStackClientTest.php
 
