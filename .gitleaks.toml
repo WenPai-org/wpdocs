@@ -1,0 +1,13 @@
+title = "wpdocs gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+  [[rules.allowlists]]
+  description = "Synthetic dummy token fixtures in wpdocs offline unit tests only"
+  paths = [
+    '''^tests/unit-wpdocs-multisite-cache\.php$''',
+  ]
