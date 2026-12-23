@@ -101,120 +101,53 @@ final class HttpSource {
 	}
 
 	/**
-	 * Parallel HEAD when curl_multi is available; otherwise sequential wp_remote_head.
+	 * Probe multiple URLs via WordPress HTTP API (respects WP_HTTP_PROXY and SSRF redirect validation).
 	 *
-	 * @param array<string,string> $urls Keyed URL map (empty string → skipped row).
+	 * @param array<string,string> $urls Keyed URL map (empty string -> skipped row).
 	 * @return array<string,array{url:string,method:string,code:int,ms:int,error:string,ok:bool,skipped:bool}>
 	 */
-	private static function probe_many( array $urls ): array {
-		$out      = array();
-		$pending  = array();
+	public static function probe_many( array $urls ): array {
+		$out = array();
 		foreach ( $urls as $key => $url ) {
 			$url = trim( (string) $url );
 			if ( '' === $url ) {
 				$out[ $key ] = Probe::skipped( '' );
 				continue;
 			}
-			$pending[ $key ] = $url;
-		}
-
-		if ( array() === $pending ) {
-			return $out;
-		}
-
-		if ( function_exists( 'curl_multi_init' ) && count( $pending ) > 1 ) {
-			$parallel = self::probe_many_curl( $pending );
-			foreach ( $parallel as $key => $row ) {
-				$out[ $key ] = $row;
-			}
-			return $out;
-		}
-
-		foreach ( $pending as $key => $url ) {
 			$out[ $key ] = self::probe( $url );
 		}
 		return $out;
 	}
 
 	/**
-	 * @param array<string,string> $urls Non-empty keyed URLs.
-	 * @return array<string,array{url:string,method:string,code:int,ms:int,error:string,ok:bool,skipped:bool}>
-	 */
-	private static function probe_many_curl( array $urls ): array {
-		$mh      = curl_multi_init();
-		$handles = array();
-		$started = array();
-		$ua      = 'Wpdocs/' . ( defined( 'WPDOCS_VERSION' ) ? WPDOCS_VERSION : '0' );
-		$t0      = microtime( true );
-
-		foreach ( $urls as $key => $url ) {
-			$ch = curl_init( $url );
-			curl_setopt_array(
-				$ch,
-				array(
-					CURLOPT_NOBODY         => true,
-					CURLOPT_RETURNTRANSFER => true,
-					CURLOPT_FOLLOWLOCATION => true,
-					CURLOPT_MAXREDIRS      => 2,
-					CURLOPT_TIMEOUT        => Probe::TIMEOUT_SEC,
-					CURLOPT_USERAGENT      => $ua,
-					CURLOPT_PROTOCOLS      => CURLPROTO_HTTP | CURLPROTO_HTTPS,
-					CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
-				)
-			);
-			curl_multi_add_handle( $mh, $ch );
-			$handles[ $key ] = $ch;
-			$started[ $key ] = $t0;
-		}
-
-		$running = null;
-		do {
-			$mrc = curl_multi_exec( $mh, $running );
-			if ( $running ) {
-				curl_multi_select( $mh, 0.2 );
-			}
-		} while ( $running && CURLM_OK === $mrc );
-
-		$out = array();
-		$ms_all = (int) round( ( microtime( true ) - $t0 ) * 1000 );
-		foreach ( $handles as $key => $ch ) {
-			$url   = $urls[ $key ];
-			$errno = curl_errno( $ch );
-			$code  = (int) curl_getinfo( $ch, CURLINFO_RESPONSE_CODE );
-			$err   = $errno ? (string) curl_error( $ch ) : '';
-			if ( $errno && 0 === $code ) {
-				$out[ $key ] = Probe::result( $url, Probe::METHOD, 0, $ms_all, $err );
-			} else {
-				$out[ $key ] = Probe::result( $url, Probe::METHOD, $code, $ms_all, $err );
-			}
-			curl_multi_remove_handle( $mh, $ch );
-			curl_close( $ch );
-		}
-		curl_multi_close( $mh );
-		return $out;
-	}
-
-	/**
-	 * HEAD probe. Empty URL is skipped. Transport errors become code=0.
+	 * HEAD probe via WordPress safe HTTP API (inherits WP_HTTP_PROXY & blocks unsafe SSRF redirects).
+	 * Empty URL is skipped. Transport errors become code=0.
 	 *
+	 * @param string $url Target URL.
 	 * @return array{url:string,method:string,code:int,ms:int,error:string,ok:bool,skipped:bool}
 	 */
-	private static function probe( string $url ): array {
+	public static function probe( string $url ): array {
 		$url = trim( $url );
 		if ( '' === $url ) {
 			return Probe::skipped( '' );
 		}
 
+		$args = array(
+			'timeout'            => Probe::TIMEOUT_SEC,
+			'redirection'        => 2,
+			'reject_unsafe_urls' => true,
+			'user-agent'         => 'Wpdocs/' . ( defined( 'WPDOCS_VERSION' ) ? WPDOCS_VERSION : '0' ),
+		);
+
 		$t0 = microtime( true );
 		try {
-			$r = wp_remote_head(
-				$url,
-				array(
-					'timeout'     => Probe::TIMEOUT_SEC,
-					'redirection' => 2,
-					'user-agent'  => 'Wpdocs/' . ( defined( 'WPDOCS_VERSION' ) ? WPDOCS_VERSION : '0' ),
-				)
-			);
+			if ( function_exists( 'wp_safe_remote_head' ) ) {
+				$r = wp_safe_remote_head( $url, $args );
+			} elseif ( function_exists( 'wp_safe_remote_request' ) ) {
+				$r = wp_safe_remote_request( $url, array_merge( $args, array( 'method' => Probe::METHOD ) ) );
+			} else {
+				$r = wp_remote_head( $url, $args );
+			}
 		} catch ( Throwable $e ) {
 			$ms = (int) round( ( microtime( true ) - $t0 ) * 1000 );
 			return Probe::result( $url, Probe::METHOD, 0, $ms, $e->getMessage() );
