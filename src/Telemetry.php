@@ -113,7 +113,7 @@ final class Telemetry {
 		\WenPai\PluginCore\Ecosystem\SuiteRegistrar::register(
 			array(
 				'slug'              => 'wpdocs',
-				'name'              => __( '文派文档', 'wpdocs' ),
+				'name'              => ( function_exists( 'did_action' ) && did_action( 'init' ) ) ? __( '文派文档', 'wpdocs' ) : '文派文档',
 				'plugin_name'       => 'WPDocs',
 				'version'           => defined( 'WPDOCS_VERSION' ) ? (string) WPDOCS_VERSION : '0.4.0',
 				'homepage_url'      => 'https://wpcy.com/document',

@@ -57,6 +57,14 @@ spl_autoload_register(
 );
 
 add_action(
+	'init',
+	static function (): void {
+		load_plugin_textdomain( 'wpdocs', false, dirname( plugin_basename( WPDOCS_FILE ) ) . '/languages' );
+	},
+	1
+);
+
+add_action(
 	'plugins_loaded',
 	static function (): void {
 		\Wpdocs\Plugin::boot();
