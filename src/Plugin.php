@@ -32,7 +32,11 @@ final class Plugin {
 		Legacy::register_aliases();
 		MultisiteStore::register_hooks();
 		Telemetry::init();
-		Telemetry::register_suite();
+		if ( defined( 'WPINC' ) && function_exists( 'add_action' ) && function_exists( 'did_action' ) && ! did_action( 'init' ) ) {
+			add_action( 'init', array( Telemetry::class, 'register_suite' ), 5 );
+		} else {
+			Telemetry::register_suite();
+		}
 		Updater::register_default();
 		Core::init();
 		Listener::register();
