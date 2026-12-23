@@ -488,7 +488,39 @@ echo Wenpai_Admin_UI::row_html( array( 'icon_html' => View::icon( 'info' ), 'tit
 		);
 		?>
 
-		<?php echo $field( 'suite_whitelabel_sync' ) . $field( 'wpmind_ai_docs_enabled' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<?php
+		$wpdocs_s2_rows = array(
+			'suite_whitelabel_sync'  => array(
+				'req'      => 'wp-china-yes',
+				'icon'     => 'shield',
+				'title_id' => 'wpdocs-suite-whitelabel-t',
+			),
+			'wpmind_ai_docs_enabled' => array(
+				'req'      => 'wpmind',
+				'icon'     => 'spark',
+				'title_id' => 'wpdocs-wpmind-ai-t',
+			),
+		);
+		$wpdocs_fw_fields = $fw->fields();
+		foreach ( $wpdocs_s2_rows as $wpdocs_s2_id => $wpdocs_s2_cfg ) {
+			if ( class_exists( 'Wenpai_Admin_UI', false ) && Wenpai_Admin_UI::is_required_plugin_active( $wpdocs_s2_cfg['req'] ) && isset( $wpdocs_fw_fields[ $wpdocs_s2_id ] ) ) {
+				ob_start();
+				$fw->render_control( $wpdocs_s2_id, array( 'labelledby' => $wpdocs_s2_cfg['title_id'] ) );
+				$wpdocs_s2_ctl = (string) ob_get_clean();
+				echo Wenpai_Admin_UI::row_html( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kit-escaped.
+					array(
+						'icon_html'    => View::icon( $wpdocs_s2_cfg['icon'] ),
+						'title'        => (string) ( $wpdocs_fw_fields[ $wpdocs_s2_id ]['label'] ?? '' ),
+						'title_id'     => $wpdocs_s2_cfg['title_id'],
+						'tip'          => (string) ( $wpdocs_fw_fields[ $wpdocs_s2_id ]['desc'] ?? '' ),
+						'control_html' => $wpdocs_s2_ctl,
+					)
+				);
+			} else {
+				echo $field( $wpdocs_s2_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+		}
+		?>
 
 		<div class="wenpai-actions">
 			<button type="submit" class="btn btn-primary"><?php esc_html_e( '保存设置', 'wpdocs' ); ?></button>
