@@ -96,6 +96,24 @@ trait SettingsSaveTrait {
 			$out['page_ttl'] = $ttl <= 0 ? 0 : max( 60, min( DAY_IN_SECONDS, $ttl ) );
 		}
 		$out['redirects'] = isset( $input['redirects'] ) && '1' === (string) $input['redirects'];
+		$gated_toggles     = array(
+			'suite_whitelabel_sync'  => 'wp-china-yes',
+			'wpmind_ai_docs_enabled' => 'wpmind',
+		);
+		foreach ( $gated_toggles as $gate_field => $req_slug ) {
+			if ( ! array_key_exists( $gate_field, $input ) ) {
+				continue;
+			}
+			$req_active = class_exists( '\\Wenpai_Admin_UI', false ) && method_exists( '\\Wenpai_Admin_UI', 'is_required_plugin_active' )
+				? \Wenpai_Admin_UI::is_required_plugin_active( $req_slug )
+				: false;
+			if ( $req_active ) {
+				$out[ $gate_field ] = '1' === (string) $input[ $gate_field ] || true === $input[ $gate_field ];
+			} else {
+				// Server-side S2 gate guard: preserve stored value when required hub plugin is inactive.
+				$out[ $gate_field ] = array_key_exists( $gate_field, $saved_raw ) ? (bool) $saved_raw[ $gate_field ] : (bool) $cur[ $gate_field ];
+			}
+		}
 		if ( self::CONTENT_COCOBOOK === ( $out['content_mode'] ?? '' ) && isset( $input['comment_min_chars'] ) ) {
 			$out['comment_min_chars'] = max( 1, min( 1000, (int) $input['comment_min_chars'] ) );
 		}

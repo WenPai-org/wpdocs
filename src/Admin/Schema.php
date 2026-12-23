@@ -277,6 +277,30 @@ final class Schema {
 				'default' => false,
 				'label'   => __( '旧链接跳转', 'wpdocs' ),
 			),
+			'suite_whitelabel_sync' => array(
+				'type'                 => 'toggle',
+				'default'              => false,
+				'label'                => __( '全套白标与套件线路继承', 'wpdocs' ),
+				'desc'                 => __( '开启后同步隐藏文档页官方外链并继承套件加速线路；保留正文、CocoBook 读取、Git 写入与旧链跳转保持免费。', 'wpdocs' ),
+				'requires_plugin'      => 'wp-china-yes',
+				'requires_plugin_args' => array(
+					'feature_desc' => __( '启用文派叶子后解锁文档站全套白标隐藏与套件加速线路继承。', 'wpdocs' ),
+					'cta_label'    => __( '了解文派叶子', 'wpdocs' ),
+					'manage_label' => __( '前往管理', 'wpdocs' ),
+				),
+			),
+			'wpmind_ai_docs_enabled' => array(
+				'type'                 => 'toggle',
+				'default'              => true,
+				'label'                => __( 'AI 文档摘要、问答与 llms.txt 同步', 'wpdocs' ),
+				'desc'                 => __( '控制向文派心思输出文档 llms.txt 索引、原始 Markdown 源与 AI 摘要问答联动。', 'wpdocs' ),
+				'requires_plugin'      => 'wpmind',
+				'requires_plugin_args' => array(
+					'feature_desc' => __( '启用文派心思（WPMind）后解锁 AI 文档摘要、问答检索与 GEO Markdown Feed 同步。', 'wpdocs' ),
+					'cta_label'    => __( '了解文派心思（WPMind）', 'wpdocs' ),
+					'manage_label' => __( '前往管理', 'wpdocs' ),
+				),
+			),
 		);
 	}
 

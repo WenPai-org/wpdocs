@@ -488,6 +488,8 @@ echo Wenpai_Admin_UI::row_html( array( 'icon_html' => View::icon( 'info' ), 'tit
 		);
 		?>
 
+		<?php echo $field( 'suite_whitelabel_sync' ) . $field( 'wpmind_ai_docs_enabled' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+
 		<div class="wenpai-actions">
 			<button type="submit" class="btn btn-primary"><?php esc_html_e( '保存设置', 'wpdocs' ); ?></button>
 		</div>

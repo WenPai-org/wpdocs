@@ -406,3 +406,51 @@ if ( $probe_bad_n > 0 ) {
 	</details>
 </section>
 <?php endif; ?>
+
+<?php
+$wpdocs_display = class_exists( \Wpdocs\Integration\Suite::class ) ? \Wpdocs\Integration\Suite::display() : array();
+$wpdocs_wl      = ! empty( $wpdocs_display['whitelabel'] );
+$wpdocs_wpcy_on = class_exists( 'Wenpai_Admin_UI', false ) && method_exists( 'Wenpai_Admin_UI', 'is_required_plugin_active' )
+	&& Wenpai_Admin_UI::is_required_plugin_active( 'wp-china-yes' );
+$wpdocs_mind_on = class_exists( 'Wenpai_Admin_UI', false ) && method_exists( 'Wenpai_Admin_UI', 'is_required_plugin_active' )
+	&& Wenpai_Admin_UI::is_required_plugin_active( 'wpmind' );
+$wpdocs_ai_on   = Settings::wpmind_ai_docs_enabled();
+?>
+<section class="card wpdocs-status-stack" id="wpdocs-ecosystem-linkage">
+	<h2 class="section-title"><?php esc_html_e( '生态联动', 'wpdocs' ); ?></h2>
+	<p class="section-desc"><?php esc_html_e( '正文管理、CocoBook 读取、Git 写入与旧链跳转保持独立可用；按需启用套件中枢解锁白标与 AI 文档能力。', 'wpdocs' ); ?></p>
+	<?php
+	Wenpai_Admin_UI::unlock_gate(
+		array(
+			'requires_plugin'     => 'wp-china-yes',
+			'active'              => $wpdocs_wpcy_on,
+			'whitelabel'          => $wpdocs_wl,
+			'feature_title'       => __( '文派叶子 · 白标与套件线路', 'wpdocs' ),
+			'feature_desc'        => $wpdocs_wpcy_on
+				? ( Settings::suite_whitelabel_sync_enabled()
+					? __( '已启用全套白标外链隐藏与套件加速线路继承。', 'wpdocs' )
+					: __( '已检测到文派叶子，可在设置页按需开启白标与套件加速线路继承。', 'wpdocs' ) )
+				: __( '启用文派叶子后解锁文档站全套白标隐藏与套件加速线路继承。', 'wpdocs' ),
+			'active_status_label' => __( '已联动', 'wpdocs' ),
+			'manage_label'        => __( '前往设置', 'wpdocs' ),
+			'manage_url'          => \Wpdocs\Admin\Menu::url( 'settings' ),
+		)
+	);
+	Wenpai_Admin_UI::unlock_gate(
+		array(
+			'requires_plugin'     => 'wpmind',
+			'active'              => $wpdocs_mind_on,
+			'whitelabel'          => $wpdocs_wl,
+			'feature_title'       => __( '文派心思 · AI 文档摘要与 GEO 索引', 'wpdocs' ),
+			'feature_desc'        => $wpdocs_mind_on
+				? ( $wpdocs_ai_on
+					? __( '已联动文派心思，文档 llms.txt 索引、原始 Markdown 源与 AI 摘要问答同步已开启。', 'wpdocs' )
+					: __( '已检测到文派心思，AI 文档摘要与 llms.txt 同步当前在设置页处于关闭状态。', 'wpdocs' ) )
+				: __( '启用文派心思（WPMind）后解锁 AI 文档摘要、问答检索与 GEO Markdown Feed 同步。', 'wpdocs' ),
+			'active_status_label' => __( '已联动', 'wpdocs' ),
+			'manage_label'        => __( '前往设置', 'wpdocs' ),
+			'manage_url'          => \Wpdocs\Admin\Menu::url( 'settings' ),
+		)
+	);
+	?>
+</section>

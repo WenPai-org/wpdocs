@@ -91,8 +91,21 @@ final class WPMind {
 	 * @param string $mode     Generation mode (e.g. 'default', 'full').
 	 * @return array<string,mixed>
 	 */
+	/**
+	 * Whether WPMind AI docs summary/QA and llms.txt sync is enabled in settings.
+	 */
+	public static function is_ai_docs_enabled(): bool {
+		if ( class_exists( Settings::class, false ) ) {
+			return Settings::wpmind_ai_docs_enabled();
+		}
+		return true;
+	}
+
 	public static function filter_llms_txt_sections( $sections, string $mode = 'default' ): array {
 		$sections = is_array( $sections ) ? $sections : array();
+		if ( ! self::is_ai_docs_enabled() ) {
+			return $sections;
+		}
 
 		$limit = self::LLMS_MAX_ITEMS;
 		if ( function_exists( 'apply_filters' ) ) {
@@ -125,6 +138,9 @@ final class WPMind {
 	 * @return mixed
 	 */
 	public static function filter_raw_markdown_for_post( $raw, $post ) {
+		if ( ! self::is_ai_docs_enabled() ) {
+			return $raw;
+		}
 		if ( is_string( $raw ) && '' !== trim( $raw ) ) {
 			return $raw;
 		}

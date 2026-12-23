@@ -80,6 +80,8 @@ final class Settings {
 			'git_default_post_author' => 1,
 			'git_sync_interval'       => 'hourly',
 			'git_repositories'        => array(),
+			'suite_whitelabel_sync'   => false,
+			'wpmind_ai_docs_enabled'  => true,
 		);
 	}
 
@@ -380,6 +382,17 @@ final class Settings {
 	/** Whether legacy-path redirects are on and connection is configured. */
 	public static function redirects_enabled(): bool {
 		return (bool) self::get( 'redirects' ) && self::is_configured();
+	}
+
+	/** Whether WPCY white-label & suite route inheritance toggle is enabled. */
+	public static function suite_whitelabel_sync_enabled(): bool {
+		return (bool) self::get( 'suite_whitelabel_sync' );
+	}
+
+	/** Whether WPMind AI docs summary/QA and llms.txt sync is enabled. */
+	public static function wpmind_ai_docs_enabled(): bool {
+		$v = self::get( 'wpmind_ai_docs_enabled' );
+		return null === $v ? true : (bool) $v;
 	}
 
 }
