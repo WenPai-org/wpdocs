@@ -71,6 +71,9 @@ php tests/PluginCoreAdoptionTest.php
 echo "== Wave 2 release hygiene, PHP 8.0 lock, i18n & Cron cleanup tests (no WP) =="
 php tests/Wave2ReleaseHygieneTest.php
 
+echo "== Bundled symfony/yaml security & GIW parser tests (no WP) =="
+php tests/YamlSecurityTest.php
+
 echo "== Golden Template v0.16.2 Multisite M2, Telemetry, Demo & Tushuo tests (no WP) =="
 php tests/unit-golden-template-v0162.php
 
