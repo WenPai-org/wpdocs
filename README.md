@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".wordpress-org/og-1200x630-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset=".wordpress-org/og-1200x630.png">
+    <img alt="文派文档（WPDocs）" src=".wordpress-org/og-1200x630.png" width="100%">
+  </picture>
+</p>
+
 # 文派文档（WPDocs）
 
 文派文档（`wpdocs`）用于连接 WordPress 站点与外部结构化文档来源（支持保留本地正文、BookStack 文档站读取或 Git 仓库双向同步），提供文档目录绑定、旧路径 301/302 跳转治理、多站点按 `blog_id` 独立文件缓存隔离以及文派生态能力契约。
