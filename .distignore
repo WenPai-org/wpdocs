@@ -12,6 +12,7 @@ prototypes
 node_modules
 .tmp-giw
 dist
+DESIGN.md
 *.md
 !readme.txt
 

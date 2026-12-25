@@ -35,5 +35,10 @@
     "src",
     "lib",
     "vendor"
-  ]
+  ],
+  "visual": {
+    "store_assets_dir": ".wordpress-org",
+    "accent": "#3B82C4",
+    "archetype": "layered-toc-pages"
+  }
 }
