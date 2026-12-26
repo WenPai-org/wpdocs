@@ -172,6 +172,17 @@ final class Controller {
 		if ( ! is_array( $publish ) ) {
 			$publish = Probe::failed_status( 'invalid publish status' );
 		}
+		$timeout = (int) ( $publish['timeout'] ?? Probe::TIMEOUT_SEC );
+		foreach ( array( 'home', 'sitemap', 'tree', 'api' ) as $probe_key ) {
+			if ( isset( $publish[ $probe_key ] ) && is_array( $publish[ $probe_key ] ) ) {
+				$row = $publish[ $probe_key ];
+				$err = (string) ( $row['error'] ?? '' );
+				$code = (int) ( $row['code'] ?? 0 );
+				$publish[ $probe_key ]['human_error'] = ( '' !== $err || ( empty( $row['ok'] ) && empty( $row['skipped'] ) ) )
+					? Probe::human_error( $err, $code, $timeout )
+					: '';
+			}
+		}
 		return new WP_REST_Response(
 			array(
 				'version'   => WPDOCS_VERSION,

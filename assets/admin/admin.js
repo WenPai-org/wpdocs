@@ -336,7 +336,152 @@
     }
   }
 
+
+  function humanProbeError(raw, code, timeoutSec) {
+    var msg = String(raw || "").trim();
+    var low = msg.toLowerCase();
+    var t = Number(timeoutSec) > 0 ? Number(timeoutSec) : 5;
+    if (msg) {
+      if (low.indexOf("timed out") !== -1 || low.indexOf("timeout") !== -1 || low.indexOf("curl error 28") !== -1) {
+        return "连接超时（" + t + " 秒）";
+      }
+      if (low.indexOf("could not resolve") !== -1 || low.indexOf("curl error 6") !== -1) {
+        return "域名无法解析";
+      }
+      if (low.indexOf("failed to connect") !== -1 || low.indexOf("connection refused") !== -1 || low.indexOf("curl error 7") !== -1) {
+        return "无法连接目标主机";
+      }
+      if (low.indexOf("ssl") !== -1 || low.indexOf("certificate") !== -1 || low.indexOf("curl error 60") !== -1) {
+        return "SSL 证书校验失败";
+      }
+      if (low.indexOf("curl error") !== -1 || low.indexOf("http_request_failed") !== -1) {
+        return "网络请求失败";
+      }
+    }
+    var c = Number(code) || 0;
+    if (c >= 500) return "文档站服务异常（HTTP " + c + "）";
+    if (c >= 400) return "接口返回异常（HTTP " + c + "）";
+    return "连接异常";
+  }
+
+  function updateProbeRow(key, detailText, pillText, state) {
+    var row = document.querySelector('[data-wpdocs-probe-row="' + key + '"]');
+    if (!row) return;
+    var desc = row.querySelector(".d");
+    if (desc && typeof detailText === "string") {
+      desc.textContent = detailText;
+    }
+    var pill = row.querySelector(".pill");
+    if (pill && typeof pillText === "string") {
+      pill.textContent = pillText;
+      pill.classList.remove("ok", "warn", "bad", "mute");
+      if (state) pill.classList.add(state);
+    }
+  }
+
+  function bindProbeRefresh() {
+    var form = document.querySelector("[data-wpdocs-probe-form]");
+    var btn = document.querySelector("[data-wpdocs-probe-refresh]");
+    if (!form || !btn || typeof window.fetch !== "function") return;
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+      var origLabel = btn.textContent;
+      setBusy(btn, true);
+      btn.textContent = "探测中…";
+
+      fetch(root + "/status?refresh=1", {
+        credentials: "same-origin",
+        headers: headers(),
+      })
+        .then(function (r) {
+          return r.json().then(function (data) {
+            return { ok: r.ok, data: data };
+          });
+        })
+        .then(function (res) {
+          if (!res.ok || !res.data || !res.data.publish) {
+            updateProbeRow("summary", "探测请求失败，请稍后重试。", "探测失败", "bad");
+            return;
+          }
+          var pub = res.data.publish;
+          var timeoutSec = pub.timeout || 5;
+          var fmt = function (item) {
+            if (!item) return "尚未探测";
+            if (item.skipped) return "已跳过";
+            var ms = Number(item.ms) || 0;
+            if (item.ok) {
+              return item.version
+                ? item.version + " · " + ms + "ms"
+                : "HTTP " + (item.code || 200) + " · " + ms + "ms";
+            }
+            var errText = item.human_error || humanProbeError(item.error, item.code, timeoutSec);
+            return ms > 0 ? errText + " · " + ms + "ms" : errText;
+          };
+
+          var home = pub.home || {};
+          var site = pub.sitemap || {};
+          var tree = pub.tree || {};
+          var api = pub.api || { skipped: true };
+          var badN = 0;
+          var skipN = 0;
+
+          if (pub.base_url) {
+            updateProbeRow("cocobook", pub.base_url, home.ok ? "已连接" : "连接异常", home.ok ? "ok" : "bad");
+          }
+          updateProbeRow("home", fmt(home), home.ok ? "正常" : "连接异常", home.ok ? "ok" : "bad");
+          if (pub.base_url && !home.ok) badN++;
+
+          updateProbeRow("sitemap", fmt(site), site.ok ? "正常" : "连接异常", site.ok ? "ok" : "warn");
+          if (pub.base_url && !site.ok) badN++;
+
+          if (tree.skipped) {
+            updateProbeRow("tree", "已跳过", "已跳过", "mute");
+            skipN++;
+          } else {
+            updateProbeRow("tree", fmt(tree), tree.ok ? "正常" : "连接异常", tree.ok ? "ok" : "bad");
+            if (pub.base_url && !tree.ok) badN++;
+          }
+
+          if (api.skipped || !api.configured) {
+            updateProbeRow("api", "未配置 Token，搜索与同步不可用", "已跳过", "mute");
+            skipN++;
+          } else {
+            updateProbeRow("api", fmt(api), api.ok ? "已连接" : "连接异常", api.ok ? "ok" : "bad");
+            if (!api.ok) badN++;
+          }
+
+          var sumText = "逐项探测 · 4 项";
+          if (badN > 0) sumText += " · " + badN + " 异常";
+          else if (skipN > 0) sumText += " · " + skipN + " 跳过";
+          else sumText += " · 全部正常";
+
+          var sumEl = document.querySelector("[data-wpdocs-probe-summary]");
+          if (sumEl) sumEl.textContent = sumText;
+
+          var detailsEl = document.querySelector("[data-wpdocs-probe-details]");
+          if (detailsEl && badN > 0) detailsEl.open = true;
+
+          updateProbeRow(
+            "summary",
+            "刚刚完成按需探测（已更新本地缓存快照）",
+            badN > 0 ? "部分异常" : "正常",
+            badN > 0 ? "warn" : "ok"
+          );
+        })
+        .catch(function () {
+          updateProbeRow("summary", "网络请求失败，请检查站点连接后重试。", "探测失败", "bad");
+        })
+        .finally(function () {
+          setBusy(btn, false);
+          btn.textContent = origLabel;
+        });
+    });
+  }
+
   bindFill();
+  bindProbeRefresh();
   bindResolve();
   if (typeof window.wpdocsAdminSuggest === "function") {
     window.wpdocsAdminSuggest({

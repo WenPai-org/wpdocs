@@ -65,7 +65,7 @@ $help_groups = array(
 			),
 			array(
 				'title' => __( '文档站读取', 'wpdocs' ),
-				'body'  => __( '访问文章时实时读取 CocoBook / BookStack 正文，不改写本地数据库；统一评论仅在该路径下生效，可按试点或全部范围开启。', 'wpdocs' ),
+				'body'  => __( '访问文章时实时读取 CocoBook / BookStack 正文，不改写本地数据库；统一评论仅在该路径下生效，可按指定文章或全部范围开启。', 'wpdocs' ),
 			),
 			array(
 				'title' => __( 'Git 写入', 'wpdocs' ),

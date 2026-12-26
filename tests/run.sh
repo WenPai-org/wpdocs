@@ -77,6 +77,9 @@ php tests/YamlSecurityTest.php
 echo "== Golden Template v0.16.2 Multisite M2, Telemetry, Demo & Tushuo tests (no WP) =="
 php tests/unit-golden-template-v0162.php
 
+echo "== Admin zero-sync-HTTP performance & UI hygiene tests (no WP) =="
+php tests/AdminZeroSyncHttpTest.php
+
 echo "== Wave 7 declarative S2 unlock gate tests (no WP) =="
 php tests/Wave7UnlockGateTest.php
 

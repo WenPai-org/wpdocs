@@ -69,6 +69,24 @@ final class Catalog {
 	}
 
 	/**
+	 * Read-only cached catalog lookup for admin screens (strictly ZERO HTTP calls).
+	 *
+	 * @return array<string,mixed>|null
+	 */
+	public static function cached(): ?array {
+		$scope = Cache::scope_key();
+		if ( isset( self::$memo[ $scope ] ) ) {
+			return self::$memo[ $scope ];
+		}
+		$hit = Client::peek( self::KEY );
+		if ( $hit && isset( $hit['d'] ) && is_array( $hit['d'] ) ) {
+			self::$memo[ $scope ] = $hit['d'];
+			return self::$memo[ $scope ];
+		}
+		return null;
+	}
+
+	/**
 	 * Get catalog (cached, stale on failure). Index only: no page HTML.
 	 *
 	 * @return array<string,mixed>|\WP_Error

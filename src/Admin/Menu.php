@@ -228,6 +228,7 @@ final class Menu {
 			'mark_html'          => $mark,
 			'home_url'           => self::url( 'overview' ),
 			'current'            => $current,
+			'row_icon_style'     => 'bare',
 			'tabs'               => array(
 				array(
 					'id'        => 'overview',
@@ -283,9 +284,8 @@ final class Menu {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only refresh flag.
-		$fresh = isset( $_GET['refresh'] ) && '1' === (string) wp_unslash( $_GET['refresh'] );
-		$st    = HttpSource::status( $fresh );
+		// Strictly read cached snapshot on GET render: zero synchronous remote HTTP calls.
+		$st = HttpSource::cached_status();
 		self::open_shell( 'overview' );
 		include WPDOCS_DIR . 'src/Admin/views/status.php';
 		self::close_shell( 'overview' );
@@ -337,7 +337,7 @@ final class Menu {
 		if ( 'bindings' === $section ) {
 			$items      = BindRepo::list();
 			$bind_total = BindRepo::count();
-			$remote     = RemoteMeta::for_rows( is_array( $items ) ? $items : array() );
+			$remote     = RemoteMeta::cached_for_rows( is_array( $items ) ? $items : array() );
 		} elseif ( 'redirects' === $section ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$filter         = isset( $_GET['filter'] ) ? sanitize_key( (string) wp_unslash( $_GET['filter'] ) ) : '';
@@ -346,7 +346,7 @@ final class Menu {
 			$redir_filtered = RedirectRepo::count( $filter );
 		} elseif ( 'sync' === $section ) {
 			$s   = Settings::raw();
-			$cat = Settings::is_configured() ? Catalog::get() : null;
+			$cat = Settings::is_configured() ? Catalog::cached() : null;
 			$log   = Legacy::get_option( 'wpdocs_log', array() );
 			$log   = is_array( $log ) ? array_reverse( $log ) : array();
 		}
@@ -419,13 +419,15 @@ final class Menu {
 		if ( ! Settings::is_configured() ) {
 			return null;
 		}
-		return Client::remember(
-			'admin-books',
-			3600,
-			static function () {
-				return Client::get( 'books', array( 'count' => 500, 'sort' => 'name' ) );
-			}
-		);
+		$hit = Client::peek( 'admin-books' );
+		if ( $hit && isset( $hit['d'] ) && is_array( $hit['d'] ) ) {
+			return $hit['d'];
+		}
+		$cat = Catalog::cached();
+		if ( is_array( $cat ) && ! empty( $cat['books'] ) && is_array( $cat['books'] ) ) {
+			return array( 'data' => array_values( $cat['books'] ) );
+		}
+		return null;
 	}
 
 	public static function render_help(): void {

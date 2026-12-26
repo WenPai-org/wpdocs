@@ -76,7 +76,7 @@ final class Schema {
 				'default' => Settings::MODE_PILOT,
 				'label'   => __( '读取范围', 'wpdocs' ),
 				'choices' => array(
-					Settings::MODE_PILOT => __( '试点', 'wpdocs' ),
+					Settings::MODE_PILOT => __( '指定文章', 'wpdocs' ),
 					Settings::MODE_ALL   => __( '全部', 'wpdocs' ),
 				),
 			),
@@ -230,7 +230,7 @@ final class Schema {
 			'pilot_post_ids' => array(
 				'type'      => 'text',
 				'default'   => '',
-				'label'     => __( '试点文章 ID', 'wpdocs' ),
+				'label'     => __( '指定文章 ID', 'wpdocs' ),
 				'mode'      => 'advanced',
 				'group'     => 'scope',
 				'depends_on' => array(
@@ -296,8 +296,8 @@ final class Schema {
 				'desc'                 => __( '控制向文派心思输出文档 llms.txt 索引、原始 Markdown 源与 AI 摘要问答联动。', 'wpdocs' ),
 				'requires_plugin'      => 'wpmind',
 				'requires_plugin_args' => array(
-					'feature_desc' => __( '启用文派心思（WPMind）后解锁 AI 文档摘要、问答检索与 GEO Markdown Feed 同步。', 'wpdocs' ),
-					'cta_label'    => __( '了解文派心思（WPMind）', 'wpdocs' ),
+					'feature_desc' => __( '启用文派心思后解锁 AI 文档摘要、问答检索与 GEO Markdown Feed 同步。', 'wpdocs' ),
+					'cta_label'    => __( '了解文派心思', 'wpdocs' ),
 					'manage_label' => __( '前往管理', 'wpdocs' ),
 				),
 			),

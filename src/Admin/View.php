@@ -115,6 +115,15 @@ final class View {
 		if ( '' !== $detail ) {
 			$row['desc'] = $detail;
 		}
+		if ( ! empty( $args['url'] ) ) {
+			$row['desc_is_url'] = true;
+		}
+		if ( ! empty( $args['tip'] ) ) {
+			$row['tip'] = (string) $args['tip'];
+		}
+		if ( ! empty( $args['attrs'] ) && is_array( $args['attrs'] ) ) {
+			$row['attrs'] = $args['attrs'];
+		}
 		if ( '' !== $pill ) {
 			$row['pill'] = array(
 				'text'  => $pill,

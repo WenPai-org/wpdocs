@@ -25,7 +25,7 @@ final class HttpSource {
 	public const STATUS_CACHE_KEY = 'wpdocs_publish_status_v1';
 
 	/** Seconds. Admin open should hit cache; 「重新探测」forces fresh. */
-	public const STATUS_CACHE_TTL = 300;
+	public const STATUS_CACHE_TTL = 1800;
 
 	public static function base_url(): string {
 		return Settings::base_url();
@@ -60,10 +60,33 @@ final class HttpSource {
 	 * @param bool $fresh When true, skip transient and re-probe.
 	 * @return array<string,mixed>
 	 */
-	public static function status( bool $fresh = false ): array {
-		if ( ! $fresh ) {
+	/**
+	 * Read-only cached status snapshot for admin page renders.
+	 * Strictly issues ZERO synchronous HTTP requests; returns a neutral
+	 * unprobed envelope when no transient snapshot exists yet.
+	 *
+	 * @return array<string,mixed>
+	 */
+	public static function cached_status(): array {
+		if ( function_exists( 'get_transient' ) ) {
 			$cached = get_transient( self::STATUS_CACHE_KEY );
 			if ( is_array( $cached ) && isset( $cached['home'] ) && is_array( $cached['home'] ) ) {
+				if ( ! array_key_exists( 'probed', $cached ) ) {
+					$cached['probed'] = true;
+				}
+				return $cached;
+			}
+		}
+		return Probe::unprobed_status( self::base_url(), self::tree_url(), Settings::is_configured() );
+	}
+
+	public static function status( bool $fresh = false ): array {
+		if ( ! $fresh && function_exists( 'get_transient' ) ) {
+			$cached = get_transient( self::STATUS_CACHE_KEY );
+			if ( is_array( $cached ) && isset( $cached['home'] ) && is_array( $cached['home'] ) ) {
+				if ( ! array_key_exists( 'probed', $cached ) ) {
+					$cached['probed'] = true;
+				}
 				return $cached;
 			}
 		}
@@ -93,7 +116,11 @@ final class HttpSource {
 					)
 				)
 			);
-			set_transient( self::STATUS_CACHE_KEY, $payload, self::STATUS_CACHE_TTL );
+			$payload['probed']     = true;
+			$payload['checked_at'] = time();
+			if ( function_exists( 'set_transient' ) ) {
+				set_transient( self::STATUS_CACHE_KEY, $payload, self::STATUS_CACHE_TTL );
+			}
 			return $payload;
 		} catch ( Throwable $e ) {
 			return Probe::failed_status( $e->getMessage() );

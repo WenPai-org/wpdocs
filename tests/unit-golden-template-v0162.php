@@ -568,7 +568,7 @@ $assert( in_array( 'multisite_m2', $features, true ) && ! str_contains( $feat_st
 ob_start();
 include WPDOCS_DIR . 'src/Admin/views/help.php';
 $help_default = (string) ob_get_clean();
-$assert( str_contains( $help_default, 'wenpai-help-telemetry' ) && str_contains( $help_default, 'updates.wenpai.net' ), 'Help page renders D-54 telemetry opt-in card disclosing updates.wenpai.net' );
+$assert( str_contains( $help_default, 'wenpai-help-telemetry' ) && ! str_contains( $help_default, 'updates.wenpai.net' ), 'Help page renders D-54 telemetry opt-in card without leaking internal hostname' );
 
 add_filter(
 	'wenpai_plugin_display',

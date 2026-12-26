@@ -87,6 +87,41 @@ final class RemoteMeta {
 		return $out;
 	}
 
+	/**
+	 * Cache-only variant of for_rows() for admin page renders: strictly ZERO HTTP calls.
+	 *
+	 * @param object[] $rows Binding rows.
+	 * @return array<int, array{state:string,title:string,slug:string,updated_at:string,error:string,slug_match:bool,attachments:int}>
+	 */
+	public static function cached_for_rows( array $rows ): array {
+		$out = array();
+		foreach ( $rows as $row ) {
+			if ( ! is_object( $row ) ) {
+				continue;
+			}
+			$pid = (int) ( $row->docs_page_id ?? 0 );
+			if ( $pid < 1 || isset( $out[ $pid ] ) ) {
+				continue;
+			}
+			$stored_slug = (string) ( $row->docs_page_slug ?? '' );
+			$cached      = function_exists( 'get_transient' ) ? get_transient( self::cache_key( $pid ) ) : false;
+			if ( is_array( $cached ) && isset( $cached['state'] ) ) {
+				$out[ $pid ] = self::normalize( $cached, $stored_slug );
+			} else {
+				$out[ $pid ] = array(
+					'state'       => self::STATE_SKIPPED,
+					'title'       => '',
+					'slug'        => '',
+					'updated_at'  => '',
+					'error'       => '',
+					'slug_match'  => true,
+					'attachments' => 0,
+				);
+			}
+		}
+		return $out;
+	}
+
 	/** Placeholder row when the circuit breaker skips remaining probes. */
 	private static function circuit_open(): array {
 		return array(

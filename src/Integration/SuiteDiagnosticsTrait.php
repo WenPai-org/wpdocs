@@ -188,7 +188,7 @@ trait SuiteDiagnosticsTrait {
 			Settings::CONTENT_KEEP     => __( '保留正文', 'wpdocs' ),
 		);
 		$rollout_labels = array(
-			Settings::MODE_PILOT => __( '试点', 'wpdocs' ),
+			Settings::MODE_PILOT => __( '指定文章', 'wpdocs' ),
 			Settings::MODE_ALL   => __( '全部', 'wpdocs' ),
 			Settings::MODE_OFF   => __( '关闭', 'wpdocs' ),
 		);

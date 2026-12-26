@@ -33,6 +33,13 @@ trait MenuPostHandlerTrait {
 			return;
 		}
 
+		// Explicit manual probe refresh (non-JS fallback; JS uses async REST /wpdocs/v1/status?refresh=1).
+		if ( isset( $_POST['wpdocs_probe_refresh_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wpdocs_probe_refresh_nonce'] ) ), 'wpdocs_probe_refresh' ) ) {
+			HttpSource::status( true );
+			wp_safe_redirect( self::url( 'overview' ) );
+			exit;
+		}
+
 		// Full settings (connection / books / rollout / comments).
 		if ( isset( $_POST['wpdocs_settings_full_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wpdocs_settings_full_nonce'] ) ), 'wpdocs_settings_full' ) ) {
 			$input = array();

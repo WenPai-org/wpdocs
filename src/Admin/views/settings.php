@@ -76,7 +76,7 @@ $rollout_ctl = View::choice_cards(
 	$rollout,
 	array(
 		Settings::MODE_PILOT => array(
-			'label' => __( '试点', 'wpdocs' ),
+			'label' => __( '指定文章', 'wpdocs' ),
 			'desc'  => __( '只换指定文章。', 'wpdocs' ),
 			'icon_html'  => View::icon( 'flash' ),
 		),
@@ -343,7 +343,7 @@ echo Wenpai_Admin_UI::row_html( array( 'icon_html' => View::icon( 'info' ), 'tit
 			?>
 			<div<?php echo Wenpai_Admin_UI::mode_attrs( 'advanced' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<div class="field" data-wenpai-depends-on="<?php echo esc_attr( $opt ); ?>[mode]" data-wenpai-depends-value="pilot" data-wenpai-depends-mode="disable"<?php echo Settings::MODE_PILOT === $rollout ? '' : ' hidden'; ?>>
-				<label class="field-label" for="wpdocs-pilot"><?php esc_html_e( '试点文章 ID', 'wpdocs' ); ?></label>
+				<label class="field-label" for="wpdocs-pilot"><?php esc_html_e( '指定文章 ID', 'wpdocs' ); ?></label>
 				<div class="field-ctl">
 					<input id="wpdocs-pilot" type="text" name="<?php echo esc_attr( $opt ); ?>[pilot_post_ids]" value="<?php echo esc_attr( implode( ', ', Settings::pilot_post_ids() ) ); ?>" />
 					<p class="hint"><?php esc_html_e( '逗号分隔。', 'wpdocs' ); ?></p>
@@ -522,8 +522,20 @@ echo Wenpai_Admin_UI::row_html( array( 'icon_html' => View::icon( 'info' ), 'tit
 		}
 		?>
 
-		<div class="wenpai-actions">
-			<button type="submit" class="btn btn-primary"><?php esc_html_e( '保存设置', 'wpdocs' ); ?></button>
-		</div>
+		<?php
+		Wenpai_Admin_UI::card_foot(
+			array(
+				'start'   => true,
+				'meta'    => __( '保存后即时生效，敏感密钥留空则保持不变。', 'wpdocs' ),
+				'actions' => array(
+					array(
+						'label'   => __( '保存设置', 'wpdocs' ),
+						'type'    => 'submit',
+						'variant' => 'primary',
+					),
+				),
+			)
+		);
+		?>
 	</section>
 </form>

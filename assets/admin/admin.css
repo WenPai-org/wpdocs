@@ -61,21 +61,13 @@ body.wenpai-ui-page .wenpai-main > .wenpai-stack {
 }
 
 body.wenpai-ui-page .wenpai-app .section-title {
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
+  font-weight: var(--wenpai-weight-regular, 400);
 }
 
 body.wenpai-ui-page .wenpai-app .section-desc {
   margin: var(--wenpai-space-1) 0 var(--wenpai-space-2);
-  font-size: 13px;
-  line-height: 20px;
-}
-
-body.wenpai-ui-page .wenpai-app .wenpai-lede {
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--wenpai-ink-3);
+  font-size: var(--wenpai-text-caption, 12px);
+  line-height: var(--wenpai-leading-caption, 18px);
 }
 
 body.wenpai-ui-page .wenpai-app .card {
