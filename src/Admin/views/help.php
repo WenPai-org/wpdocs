@@ -61,7 +61,7 @@ $help_groups = array(
 		'steps'       => array(
 			array(
 				'title' => __( '保留正文', 'wpdocs' ),
-				'body'  => __( '站点自行维护文章正文。需要把已绑定的 CocoBook 页面一次性写入文章时，可前往「工具 → 同步」执行导入。', 'wpdocs' ),
+				'body'  => __( '站点自行维护文章正文。需要把已绑定的 CocoBook 页面一次性写入文章时，可在「工具 → 同步」中执行导入。', 'wpdocs' ),
 			),
 			array(
 				'title' => __( '文档站读取', 'wpdocs' ),

@@ -96,19 +96,19 @@ foreach ( $git_repos as $gr ) {
 
 $next_card = null;
 if ( Settings::CONTENT_GIT === $content && '' === $git_url ) {
-	$next_card = array( 'settings', 'accent', __( '尚未配置 Git 服务地址', 'wpdocs' ), __( '当前使用 Git 写入模式，请先前往设置填写服务地址、访问 Token 与仓库。', 'wpdocs' ), __( '去设置', 'wpdocs' ), Menu::url( 'settings' ) );
+	$next_card = array( 'settings', 'accent', __( '尚未配置 Git 服务地址', 'wpdocs' ), __( '当前使用 Git 写入模式，请先在设置页填写服务地址、访问 Token 与仓库。', 'wpdocs' ), __( '去设置', 'wpdocs' ), Menu::url( 'settings' ) );
 } elseif ( Settings::CONTENT_GIT === $content && ! $git_has_repo && '' === (string) Settings::get( 'git_base_directory' ) ) {
-	$next_card = array( 'settings', 'accent', __( '尚未配置同步仓库', 'wpdocs' ), __( '前往设置填写仓库路径，再到「工具 → 同步」拉取文档。', 'wpdocs' ), __( '去设置', 'wpdocs' ), Menu::url( 'settings' ) );
+	$next_card = array( 'settings', 'accent', __( '尚未配置同步仓库', 'wpdocs' ), __( '在设置页填写仓库路径，再到「工具 → 同步」拉取文档。', 'wpdocs' ), __( '去设置', 'wpdocs' ), Menu::url( 'settings' ) );
 } elseif ( Settings::CONTENT_KEEP === $content && $empty_maps ) {
 	$next_card = array( 'link', 'accent', __( '尚未添加文章绑定或旧链跳转', 'wpdocs' ), __( '保留正文模式下，绑定用于一次性导入文档，跳转用于承接旧链接。', 'wpdocs' ), __( '去工具', 'wpdocs' ), Menu::url( 'tools', 'bindings' ) );
 } elseif ( Settings::CONTENT_COCOBOOK === $content && '' === $base_show ) {
-	$next_card = array( 'settings', 'accent', __( '尚未连接 CocoBook 文档站', 'wpdocs' ), __( '当前使用文档站读取模式，请先前往设置填写文档站地址与 Token。', 'wpdocs' ), __( '去设置', 'wpdocs' ), Menu::url( 'settings' ) );
+	$next_card = array( 'settings', 'accent', __( '尚未连接 CocoBook 文档站', 'wpdocs' ), __( '当前使用文档站读取模式，请先在设置页填写文档站地址与 Token。', 'wpdocs' ), __( '去设置', 'wpdocs' ), Menu::url( 'settings' ) );
 } elseif ( Settings::CONTENT_COCOBOOK === $content && ! Settings::is_configured() ) {
 	$next_card = array( 'plug', 'warn', __( '尚未填写 API Token', 'wpdocs' ), __( '搜索文档页、同步书目和接口探测需要填写 Token ID 与 Secret。', 'wpdocs' ), __( '去设置', 'wpdocs' ), Menu::url( 'settings' ) );
 } elseif ( Settings::CONTENT_COCOBOOK === $content && $probe_failed ) {
-	$next_card = array( 'external', 'bad', __( '暂时无法连接 CocoBook 文档站', 'wpdocs' ), __( '请核对文档站地址与网络连通性，确认后点击右上角「重新探测」。', 'wpdocs' ), __( '前往设置', 'wpdocs' ), Menu::url( 'settings' ) );
+	$next_card = array( 'external', 'bad', __( '暂时无法连接 CocoBook 文档站', 'wpdocs' ), __( '请核对文档站地址与网络连通性，确认后点击右上角「重新探测」。', 'wpdocs' ), __( '去设置', 'wpdocs' ), Menu::url( 'settings' ) );
 } elseif ( Settings::CONTENT_COCOBOOK === $content && $empty_maps ) {
-	$next_card = array( 'link', 'accent', __( '尚未添加文章绑定或旧链跳转', 'wpdocs' ), __( '前往工具添加文章绑定，或同步书目后按标签自动对应文章。', 'wpdocs' ), __( '去工具', 'wpdocs' ), Menu::url( 'tools', 'bindings' ) );
+	$next_card = array( 'link', 'accent', __( '尚未添加文章绑定或旧链跳转', 'wpdocs' ), __( '在工具页添加文章绑定，或同步书目后按标签自动对应文章。', 'wpdocs' ), __( '去工具', 'wpdocs' ), Menu::url( 'tools', 'bindings' ) );
 }
 if ( null !== $next_card ) {
 	Wenpai_Admin_UI::next( array(
@@ -256,7 +256,7 @@ if ( $samp > 0 && null !== $fail_r ) {
 	) );
 	Wenpai_Admin_UI::card_foot( array(
 		'start'   => true,
-		'meta'    => __( '配置内容来源请前往设置，管理绑定、跳转与同步请前往工具。', 'wpdocs' ),
+		'meta'    => __( '配置内容来源请打开设置，管理绑定、跳转与同步请打开工具。', 'wpdocs' ),
 		'actions' => array(
 			array( 'label' => __( '打开设置', 'wpdocs' ), 'href' => Menu::url( 'settings' ), 'variant' => 'ghost' ),
 			array( 'label' => __( '打开工具', 'wpdocs' ), 'href' => Menu::url( 'tools' ), 'variant' => 'ghost' ),
@@ -361,11 +361,14 @@ $wpdocs_ai_on   = Settings::wpmind_ai_docs_enabled();
 		'active'              => $wpdocs_wpcy_on,
 		'whitelabel'          => $wpdocs_wl,
 		'feature_title'       => $wpdocs_wl ? __( '品牌白标与套件线路', 'wpdocs' ) : __( '文派叶子 · 白标与套件线路', 'wpdocs' ),
-		'feature_desc'        => $wpdocs_wpcy_on
-			? ( Settings::suite_whitelabel_sync_enabled() ? __( '已启用全套白标外链隐藏与套件加速线路继承。', 'wpdocs' ) : __( '已联动套件中枢，可在设置页按需开启白标与加速线路继承。', 'wpdocs' ) )
-			: ( $wpdocs_wl ? __( '核心正文管理、文档站读取与旧链跳转保持独立可用。', 'wpdocs' ) : __( '启用文派叶子后解锁文档站全套白标隐藏与套件加速线路继承。', 'wpdocs' ) ),
+		'feature_desc'        => $wpdocs_wl
+			? __( '启用套件中枢后解锁白标与加速线路。', 'wpdocs' )
+			: __( '启用文派叶子后解锁全套白标与加速线路。', 'wpdocs' ),
+		'active_desc'         => Settings::suite_whitelabel_sync_enabled()
+			? __( '已联动文派叶子，白标与加速线路已开启。', 'wpdocs' )
+			: __( '已联动文派叶子，可在设置页开启同步。', 'wpdocs' ),
 		'active_status_label' => __( '已联动', 'wpdocs' ),
-		'manage_label'        => __( '前往设置', 'wpdocs' ),
+		'manage_label'        => __( '打开设置', 'wpdocs' ),
 		'manage_url'          => Menu::url( 'settings' ),
 	) );
 	Wenpai_Admin_UI::unlock_gate( array(
@@ -373,11 +376,14 @@ $wpdocs_ai_on   = Settings::wpmind_ai_docs_enabled();
 		'active'              => $wpdocs_mind_on,
 		'whitelabel'          => $wpdocs_wl,
 		'feature_title'       => $wpdocs_wl ? __( 'AI 文档摘要与 GEO 索引', 'wpdocs' ) : __( '文派心思 · AI 文档摘要与 GEO 索引', 'wpdocs' ),
-		'feature_desc'        => $wpdocs_mind_on
-			? ( $wpdocs_ai_on ? __( '已开启文档 llms.txt 索引、原始 Markdown 源与 AI 摘要问答同步。', 'wpdocs' ) : __( '已检测到 AI 引擎，可在设置页开启文档摘要与 llms.txt 同步。', 'wpdocs' ) )
-			: ( $wpdocs_wl ? __( '接入站内 AI 引擎后可解锁文档摘要与 GEO 索引输出。', 'wpdocs' ) : __( '启用文派心思后解锁 AI 文档摘要、问答检索与 GEO Markdown Feed 同步。', 'wpdocs' ) ),
+		'feature_desc'        => $wpdocs_wl
+			? __( '接入站内 AI 引擎后解锁摘要与索引。', 'wpdocs' )
+			: __( '启用文派心思后解锁文档摘要与 GEO 索引。', 'wpdocs' ),
+		'active_desc'         => $wpdocs_ai_on
+			? __( '已联动文派心思，摘要与索引同步已开启。', 'wpdocs' )
+			: __( '已联动文派心思，可在设置页开启同步。', 'wpdocs' ),
 		'active_status_label' => __( '已联动', 'wpdocs' ),
-		'manage_label'        => __( '前往设置', 'wpdocs' ),
+		'manage_label'        => __( '打开设置', 'wpdocs' ),
 		'manage_url'          => Menu::url( 'settings' ),
 	) );
 	?>

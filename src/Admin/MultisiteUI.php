@@ -110,7 +110,7 @@ final class MultisiteUI {
 				'title'         => __( '当前子站独立配置（文派多站点 M2 隔离模式）', 'wpdocs' ),
 				'desc'          => $desc,
 				'network_url'   => self::network_page_url(),
-				'network_label' => __( '前往网络菜单策略', 'wpdocs' ),
+				'network_label' => __( '网络菜单策略', 'wpdocs' ),
 			)
 		);
 	}

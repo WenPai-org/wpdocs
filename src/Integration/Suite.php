@@ -201,7 +201,7 @@ final class Suite {
 			'summary'      => $snapshot['summary'],
 			'action_label' => 'ok' === $snapshot['state']
 				? __( '管理文档', 'wpdocs' )
-				: __( '前往配置', 'wpdocs' ),
+				: __( '去配置', 'wpdocs' ),
 			'action_url'   => $settings_url,
 			'settings_url' => $settings_url,
 			)

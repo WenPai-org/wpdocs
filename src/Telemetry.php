@@ -195,7 +195,7 @@ final class Telemetry {
 		return array(
 			'status'       => 'bad' === $snap['state'] ? 'error' : ( 'warn' === $snap['state'] ? 'warn' : 'ok' ),
 			'summary'      => (string) $snap['summary'],
-			'action_label' => 'ok' === $snap['state'] ? __( '管理文档', 'wpdocs' ) : __( '前往配置', 'wpdocs' ),
+			'action_label' => 'ok' === $snap['state'] ? __( '管理文档', 'wpdocs' ) : __( '去配置', 'wpdocs' ),
 			'action_url'   => Suite::settings_url( 'settings' ),
 		);
 	}
