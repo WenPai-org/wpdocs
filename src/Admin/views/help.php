@@ -20,10 +20,11 @@ $wp_ver   = isset( $GLOBALS['wp_version'] ) && is_scalar( $GLOBALS['wp_version']
 	? (string) $GLOBALS['wp_version']
 	: 'unknown';
 
-View::page_head(
-	__( '帮助', 'wpdocs' ),
-	__( '先选「内容从哪来」，再配置连接、文章绑定与旧链跳转。', 'wpdocs' )
-);
+View::page_head( __( '帮助', 'wpdocs' ), '' );
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only telemetry save confirmation flag.
+if ( isset( $_GET['saved'] ) && '1' === (string) wp_unslash( $_GET['saved'] ) && class_exists( 'Wenpai_Admin_UI', false ) ) {
+	Wenpai_Admin_UI::notice( array( 'level' => 'ok', 'text' => __( '匿名使用统计设置已保存。', 'wpdocs' ) ) );
+}
 
 $quick_links = array(
 	array(
@@ -42,7 +43,7 @@ $quick_links = array(
 
 if ( '' !== $display['docs_url'] ) {
 	$quick_links[] = array(
-		'icon'     => 'book',
+		'icon'     => 'external',
 		'title'    => __( '使用文档', 'wpdocs' ),
 		'desc'     => __( '查看配置说明、REST 接口与多站点说明。', 'wpdocs' ),
 		'href'     => $display['docs_url'],
@@ -85,7 +86,7 @@ $help_groups = array(
 			),
 			array(
 				'title'     => __( '建立文章绑定', 'wpdocs' ),
-				'body_html' => '<p>' . esc_html__( '在「工具 → 绑定」填写文章 ID 与书册/页面别名。文档站上的 wp-id / wp-path / wp-slug 标签优先匹配，未命中时走已启用绑定。', 'wpdocs' ) . '</p>',
+				'body_html' => '<p>' . esc_html__( '在「工具 → 绑定」填写文章编号与书册、页面别名。文档站上的对应标签优先匹配，未命中时走已启用绑定。', 'wpdocs' ) . '</p>',
 			),
 			array(
 				'title'     => __( '配置旧链跳转', 'wpdocs' ),
@@ -110,18 +111,18 @@ $help_groups = array(
 		),
 	),
 	array(
-		'title'       => __( 'Webhook、REST 与 Abilities', 'wpdocs' ),
+		'title'       => __( '自动刷新与接口能力', 'wpdocs' ),
 		'icon'        => 'server',
 		'collapsible' => true,
 		'numbered'    => false,
 		'steps'       => array(
 			array(
-				'title' => __( 'Webhook 刷新', 'wpdocs' ),
-				'body'  => __( '在「工具 → 同步」复制 CocoBook 或 Git Webhook 地址，远端更新后自动刷新索引与缓存。', 'wpdocs' ),
+				'title' => __( '推送自动刷新', 'wpdocs' ),
+				'body'  => __( '在「工具 → 同步」复制回调地址，远端文档更新后自动刷新索引与缓存。', 'wpdocs' ),
 			),
 			array(
-				'title' => __( 'REST 与只读诊断能力', 'wpdocs' ),
-				'body'  => __( 'REST 命名空间为 /wpdocs/v1（需站点管理员权限）；同时注册只读 wpdocs/status 能力供站点诊断与管理工具读取脱敏状态。', 'wpdocs' ),
+				'title' => __( '接口与只读诊断', 'wpdocs' ),
+				'body'  => __( '提供受站点管理员权限保护的站内接口与只读诊断摘要，便于管理工具读取运行状态。', 'wpdocs' ),
 			),
 		),
 	),
@@ -167,7 +168,7 @@ if ( method_exists( 'Wenpai_Admin_UI', 'affiliated_plugins' ) ) {
 			'only'         => array( 'wp-china-yes', 'wpmind', 'bisheng' ),
 			'synergies'    => array(
 				'wp-china-yes' => __( '统一菜单收纳、全站环境诊断汇总与服务状态卡片联动。', 'wpdocs' ),
-				'wpmind'       => __( '将已绑定与同步的文档自动导出到 llms.txt 与 Markdown Feed。', 'wpdocs' ),
+				'wpmind'       => __( '将已绑定与同步的文档自动提供给站内 AI 检索与摘要。', 'wpdocs' ),
 				'bisheng'      => __( '在笔笙可视化页面中搭配文档中心与帮助入口呈现站点内容。', 'wpdocs' ),
 			),
 		)

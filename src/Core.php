@@ -190,7 +190,7 @@ final class Core {
 		$st['changed'] = $now;
 		$st['result']  = is_wp_error( $cat ) ? 'error' : 'manual';
 		self::save_state( $st );
-		Client::log( is_wp_error( $cat ) ? 'error' : 'info', sprintf( 'Manual sync: %d cached pages marked stale, catalog %s.', $n, is_wp_error( $cat ) ? 'failed: ' . $cat->get_error_message() : 'rebuilt' ) );
+		Client::log( is_wp_error( $cat ) ? 'error' : 'info', sprintf( 'Manual sync: %d cached pages marked stale, catalog %s.', $n, is_wp_error( $cat ) ? 'failed (' . sanitize_key( (string) $cat->get_error_code() ) . ')' : 'rebuilt' ) );
 		return $cat;
 	}
 
@@ -207,7 +207,7 @@ final class Core {
 		if ( is_wp_error( $fp ) ) {
 			$st['result'] = 'error';
 			self::save_state( $st );
-			Client::log( 'error', 'Daily check failed: ' . $fp->get_error_message() );
+			Client::log( 'error', 'Daily check failed (' . sanitize_key( (string) $fp->get_error_code() ) . ')' );
 			return;
 		}
 
@@ -250,7 +250,7 @@ final class Core {
 		self::save_state( $st );
 		Client::log(
 			is_wp_error( $cat ) ? 'error' : 'info',
-			sprintf( 'Daily check: 文档站有更新, %d page caches marked stale (%s), catalog %s.', $cleared, $how, is_wp_error( $cat ) ? 'failed: ' . $cat->get_error_message() : 'rebuilt' )
+			sprintf( 'Daily check: 文档站有更新, %d page caches marked stale (%s), catalog %s.', $cleared, $how, is_wp_error( $cat ) ? 'failed (' . sanitize_key( (string) $cat->get_error_code() ) . ')' : 'rebuilt' )
 		);
 		self::maybe_drift_check();
 	}
@@ -261,7 +261,7 @@ final class Core {
 			try {
 				\Wpdocs\Bind\DriftCheck::run();
 			} catch ( \Throwable $e ) {
-				Client::log( 'error', 'Drift check failed: ' . $e->getMessage() );
+				Client::log( 'error', 'Drift check failed.' );
 			}
 		}
 		try {

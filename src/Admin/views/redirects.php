@@ -156,6 +156,7 @@ endif;
 		<?php
 echo Wenpai_Admin_UI::gate_html( array( 'label' => __( '我确认要删除下方映射行。', 'wpdocs' ) ) );
 ?>
+		<div class="wenpai-table-wrap">
 		<table class="tbl">
 			<thead>
 				<tr>
@@ -220,5 +221,16 @@ echo Wenpai_Admin_UI::gate_html( array( 'label' => __( '我确认要删除下方
 			<?php endforeach; ?>
 			</tbody>
 		</table>
+		</div>
+		<?php
+		if ( class_exists( 'Wenpai_Admin_UI', false ) && method_exists( 'Wenpai_Admin_UI', 'pagination_html' ) ) {
+			echo Wenpai_Admin_UI::pagination_html( array(
+				'page'     => isset( $paged ) ? (int) $paged : 1,
+				'total'    => isset( $redir_filtered ) ? (int) $redir_filtered : count( $items ),
+				'per_page' => isset( $per_page ) ? (int) $per_page : 20,
+				'base_url' => \Wpdocs\Admin\Menu::url( 'tools', 'redirects', '' !== $filter ? 'filter=' . rawurlencode( $filter ) : '' ),
+			) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kit-escaped.
+		}
+		?>
 	<?php endif; ?>
 </section>

@@ -62,7 +62,7 @@ if ( ! $embed ) {
 			array(
 				'for'     => 'docs_book_slug',
 				'label'   => __( '书册别名', 'wpdocs' ),
-				'help'    => __( 'CocoBook 书册 slug，与下方页面别名一起定位一页。', 'wpdocs' ),
+				'help'    => __( '远端文档书册别名，与下方页面别名一起定位一页。', 'wpdocs' ),
 				'control' => '<input id="docs_book_slug" type="text" name="docs_book_slug" autocomplete="off" />',
 			)
 		);
@@ -116,9 +116,9 @@ if ( ! $embed ) {
 			array(
 				'for'      => 'external_id',
 				'label'    => __( '外部 ID', 'wpdocs' ),
-				'help'     => __( '可选。评论挂件用来对文章，例如 wpcy:post:42。不要填密钥或邮箱。', 'wpdocs' ),
+				'help'     => __( '可选。用于外部评论关联标识，例如 site:doc:42，切勿填写密钥或邮箱。', 'wpdocs' ),
 				'advanced' => true,
-				'control'  => '<input id="external_id" type="text" name="external_id" placeholder="wpcy:post:42" autocomplete="off" />',
+				'control'  => '<input id="external_id" type="text" name="external_id" placeholder="site:doc:42" autocomplete="off" />',
 			)
 		);
 		View::field(
@@ -170,7 +170,7 @@ if ( ! $embed ) {
 		<?php if ( $adv ) : ?>
 			<div class="field is-note">
 				<div class="field-label"><?php esc_html_e( '文章列表', 'wpdocs' ); ?></div>
-				<div class="field-ctl"><p class="hint"><?php esc_html_e( '文章列表会多一列「文档绑定」，显示书册/页面别名。该列不套本页顶栏。', 'wpdocs' ); ?></p></div>
+				<div class="field-ctl"><p class="hint"><?php esc_html_e( '文章列表会显示「文档绑定」列，方便核对书册与页面别名。', 'wpdocs' ); ?></p></div>
 			</div>
 		<?php endif; ?>
 		<div class="wenpai-actions"><button type="submit" class="btn btn-primary"><?php esc_html_e( '保存绑定', 'wpdocs' ); ?></button></div>
@@ -189,6 +189,7 @@ if ( ! $embed ) {
 		<?php
 echo Wenpai_Admin_UI::gate_html( array( 'label' => __( '我确认要删除下方绑定行。', 'wpdocs' ) ) );
 ?>
+		<div class="wenpai-table-wrap">
 		<table class="tbl">
 			<thead>
 				<tr>
@@ -282,5 +283,16 @@ echo Wenpai_Admin_UI::gate_html( array( 'label' => __( '我确认要删除下方
 			<?php endforeach; ?>
 			</tbody>
 		</table>
+		</div>
+		<?php
+		if ( class_exists( 'Wenpai_Admin_UI', false ) && method_exists( 'Wenpai_Admin_UI', 'pagination_html' ) ) {
+			echo Wenpai_Admin_UI::pagination_html( array(
+				'page'     => isset( $paged ) ? (int) $paged : 1,
+				'total'    => isset( $bind_total ) ? (int) $bind_total : count( $items ),
+				'per_page' => isset( $per_page ) ? (int) $per_page : 20,
+				'base_url' => \Wpdocs\Admin\Menu::url( 'tools', 'bindings' ),
+			) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kit-escaped.
+		}
+		?>
 	<?php endif; ?>
 </section>

@@ -110,7 +110,7 @@ $mode_lab = array(
 					$last = ! empty( $repo['last_publish'] ) ? wp_date( 'Y-m-d H:i', (int) $repo['last_publish'] ) : '—';
 					?>
 					<li>
-						<strong><?php echo esc_html( $repo['username'] . '/' . $repo['repository'] ); ?></strong>
+						<span><?php echo esc_html( $repo['username'] . '/' . $repo['repository'] ); ?></span>
 						· <?php echo esc_html( (string) ( $repo['branch'] ?? 'main' ) ); ?>
 						· <?php echo esc_html( (string) ( $repo['folder'] ?? '' ) ); ?>
 						· <?php echo esc_html( $last ); ?>
@@ -139,7 +139,7 @@ $mode_lab = array(
 				count( $cat['pages'] ?? array() )
 			) ); ?></p>
 		<?php elseif ( is_wp_error( $cat ) ) : ?>
-			<p class="hint is-bad"><?php echo esc_html( $cat->get_error_message() ); ?></p>
+			<p class="hint is-bad"><?php esc_html_e( '暂时无法读取远端文档目录，请检查文档站地址与访问密钥后重试。', 'wpdocs' ); ?></p>
 		<?php elseif ( ! Settings::is_configured() ) : ?>
 			<p class="hint"><?php esc_html_e( '还没配 Token。', 'wpdocs' ); ?>
 				<a href="<?php echo esc_url( \Wpdocs\Admin\Menu::url( 'settings' ) ); ?>"><?php esc_html_e( '去设置', 'wpdocs' ); ?></a>

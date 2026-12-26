@@ -62,7 +62,7 @@ final class CocoBook {
 			$res = self::import_one( $post_id, $page_id );
 			if ( is_wp_error( $res ) ) {
 				++$stats['fail'];
-				$stats['errors'][] = sprintf( '#%d: %s', $post_id, $res->get_error_message() );
+				$stats['errors'][] = sprintf( '#%d: %s', $post_id, sanitize_key( (string) $res->get_error_code() ) ?: 'import_failed' );
 			} else {
 				++$stats['ok'];
 			}

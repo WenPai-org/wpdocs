@@ -486,7 +486,7 @@ MultisiteStore::set_subsite_menu_hidden( false );
 
 // Subsite M2 scope banner & Network Admin UI render cleanly.
 $banner_html = MultisiteUI::subsite_scope_banner_html();
-$assert( str_contains( $banner_html, 'wenpai-ms-scope' ) && str_contains( $banner_html, 'M2' ), 'MultisiteUI renders M2 subsite isolation scope banner' );
+$assert( str_contains( $banner_html, 'wenpai-ms-scope' ) && str_contains( $banner_html, '子站独立' ), 'MultisiteUI renders subsite isolation scope banner without internal M2 code' );
 
 MultisiteUI::register();
 MultisiteUI::register_network_menu();

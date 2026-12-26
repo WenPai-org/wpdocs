@@ -143,10 +143,12 @@ trait SettingsSaveTrait {
 				$out['git_token'] = '';
 			}
 		}
-		if ( isset( $input['git_webhook_secret'] ) && ! self::is_locked( 'git_webhook_secret' ) ) {
-			$secret = trim( (string) $input['git_webhook_secret'] );
-			if ( '' !== $secret ) {
-				$out['git_webhook_secret'] = sanitize_text_field( $secret );
+		if ( ! self::is_locked( 'git_webhook_secret' ) ) {
+			if ( isset( $input['git_webhook_secret'] ) && '' !== trim( (string) $input['git_webhook_secret'] ) ) {
+				$out['git_webhook_secret'] = sanitize_text_field( trim( (string) $input['git_webhook_secret'] ) );
+			}
+			if ( ! empty( $input['git_webhook_secret_clear'] ) || self::kit_cleared( $input, 'git_webhook_secret' ) ) {
+				$out['git_webhook_secret'] = '';
 			}
 		}
 		if ( isset( $input['git_base_directory'] ) ) {

@@ -53,15 +53,29 @@ final class MultisiteUI {
 	 * Register Network Admin settings submenu (`settings.php?page=wpdocs-network`).
 	 */
 	public static function register_network_menu(): void {
+		$display = class_exists( Suite::class ) ? Suite::display() : array();
+		$title   = ! empty( $display['title'] ) ? (string) $display['title'] : __( '文派文档', 'wpdocs' );
+		$label   = __( '文档', 'wpdocs' );
+		if ( class_exists( 'Wenpai_Admin_Menu', false ) && method_exists( 'Wenpai_Admin_Menu', 'register' ) ) {
+			\Wenpai_Admin_Menu::register(
+				array(
+					'slug'       => self::NETWORK_PAGE_SLUG,
+					'label'      => $label,
+					'title'      => $title,
+					'capability' => 'manage_network_options',
+					'network'    => true,
+					'render'     => array( self::class, 'render_network_page' ),
+				)
+			);
+			return;
+		}
 		if ( ! function_exists( 'add_submenu_page' ) ) {
 			return;
 		}
-		$display = class_exists( Suite::class ) ? Suite::display() : array();
-		$title   = ! empty( $display['title'] ) ? (string) $display['title'] : __( '文派文档', 'wpdocs' );
 		add_submenu_page(
 			'settings.php',
 			$title,
-			$title,
+			$label,
 			'manage_network_options',
 			self::NETWORK_PAGE_SLUG,
 			array( self::class, 'render_network_page' )
@@ -107,7 +121,7 @@ final class MultisiteUI {
 		return (string) \Wenpai_Admin_UI::multisite_scope_banner_html(
 			array(
 				'scope'         => 'site',
-				'title'         => __( '当前子站独立配置（文派多站点 M2 隔离模式）', 'wpdocs' ),
+				'title'         => __( '当前子站独立配置', 'wpdocs' ),
 				'desc'          => $desc,
 				'network_url'   => self::network_page_url(),
 				'network_label' => __( '网络菜单策略', 'wpdocs' ),
@@ -179,8 +193,8 @@ final class MultisiteUI {
 					'url'   => self::network_page_url(),
 				),
 			),
-			'version'    => 'WPDocs ' . ( defined( 'WPDOCS_VERSION' ) ? WPDOCS_VERSION : '0.4.0' ),
-			'doc_url'    => (string) ( $display['docs_url'] ?? 'https://wpcy.com/document' ),
+			'version'    => ( ! empty( $display['plugin_name'] ) ? (string) $display['plugin_name'] : 'WPDocs' ) . ' ' . ( defined( 'WPDOCS_VERSION' ) ? WPDOCS_VERSION : '0.4.0' ),
+			'doc_url'    => array_key_exists( 'docs_url', $display ) ? (string) $display['docs_url'] : ( ! empty( $display['whitelabel'] ) ? '' : 'https://wpcy.com/document' ),
 			'doc_label'  => __( '使用文档', 'wpdocs' ),
 			'whitelabel' => ! empty( $display['whitelabel'] ),
 		);
@@ -193,19 +207,19 @@ final class MultisiteUI {
 
 		View::page_head(
 			__( '文派多站点策略', 'wpdocs' ),
-			__( '文派文档采用子站独立隔离模式（M2），网络层仅管理子站后台菜单可见性。', 'wpdocs' )
+			__( '各子站独立维护配置，网络层仅管理子站后台菜单可见性。', 'wpdocs' )
 		);
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only status flag.
 		if ( isset( $_GET['updated'] ) && '1' === (string) wp_unslash( $_GET['updated'] ) && class_exists( 'Wenpai_Admin_UI', false ) ) {
-			echo \Wenpai_Admin_UI::notice_html( array( 'type' => 'ok', 'text' => __( '文派多站点菜单可见性策略已保存。', 'wpdocs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo \Wenpai_Admin_UI::notice_html( array( 'level' => 'ok', 'text' => __( '文派多站点菜单可见性策略已保存。', 'wpdocs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 
 		if ( class_exists( 'Wenpai_Admin_UI', false ) && method_exists( 'Wenpai_Admin_UI', 'multisite_scope_banner' ) ) {
 			\Wenpai_Admin_UI::multisite_scope_banner(
 				array(
 					'scope' => 'network',
-					'title' => __( '文派多站点子站隔离模式（M2 · Site-Only）', 'wpdocs' ),
+					'title' => __( '子站独立隔离模式', 'wpdocs' ),
 					'desc'  => __( '各子站独立维护自己的文档源、文章绑定表、旧链跳转表、缓存目录与 API 凭据；删除子站时自动清理该站专属数据。', 'wpdocs' ),
 				)
 			);

@@ -252,8 +252,8 @@ $assert( true === \Wpdocs\Integration\WPMind::is_ai_docs_enabled(), 'WPMind::is_
 $status_src = (string) file_get_contents( $root . '/src/Admin/views/status.php' );
 $assert(
 	false !== strpos( $status_src, 'wpdocs-ecosystem-linkage' )
-	&& false !== strpos( $status_src, 'Wenpai_Admin_UI::unlock_gate(' ),
-	'status.php includes ecosystem linkage section powered by native Wenpai_Admin_UI::unlock_gate()'
+	&& false !== strpos( $status_src, 'Wenpai_Admin_UI::ecosystem_card(' ),
+	'status.php includes ecosystem linkage section powered by native Wenpai_Admin_UI::ecosystem_card()'
 );
 
 if ( $failures > 0 ) {

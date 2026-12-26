@@ -278,11 +278,11 @@ final class View {
 	public static function redirect_status_pill( string $status ): array {
 		$map = array(
 			'matched'   => array(
-				'label' => __( '已匹配 · 301', 'wpdocs' ),
+				'label' => __( '已匹配', 'wpdocs' ),
 				'class' => 'ok',
 			),
 			'gone'      => array(
-				'label' => __( '已下线 · 410', 'wpdocs' ),
+				'label' => __( '已下线', 'wpdocs' ),
 				'class' => 'bad',
 			),
 			'pending'   => array(

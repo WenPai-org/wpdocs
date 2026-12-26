@@ -269,8 +269,16 @@ echo Wenpai_Admin_UI::row_html( array( 'icon_html' => View::icon( 'info' ), 'tit
 				if ( Settings::is_locked( 'token_secret' ) ) {
 					$secret_ctl_keep = '<code>' . esc_html__( '已由 wp-config.php 常量设置', 'wpdocs' ) . '</code>';
 				} else {
-					$ph_keep         = ! empty( $s['token_secret'] ) ? esc_attr__( '留空表示不修改已保存的值', 'wpdocs' ) : '';
-					$secret_ctl_keep = '<input id="wpdocs-token-secret-keep" type="password" name="' . esc_attr( $opt ) . '[token_secret]" value="" autocomplete="new-password" placeholder="' . $ph_keep . '" />';
+					$secret_ctl_keep = class_exists( 'Wenpai_Admin_UI', false ) && method_exists( 'Wenpai_Admin_UI', 'secret_input_html' )
+						? Wenpai_Admin_UI::secret_input_html(
+							array(
+								'id'          => 'wpdocs-token-secret-keep',
+								'name'        => $opt . '[token_secret]',
+								'saved'       => ! empty( $s['token_secret'] ),
+								'placeholder' => ! empty( $s['token_secret'] ) ? __( '留空表示不修改已保存的值', 'wpdocs' ) : '',
+							)
+						)
+						: '<input id="wpdocs-token-secret-keep" type="password" data-wenpai-secret="1" name="' . esc_attr( $opt ) . '[token_secret]" value="" autocomplete="new-password" />';
 					if ( ! empty( $s['token_secret'] ) ) {
 						$secret_ctl_keep .= '<label class="chk wpdocs-clear-chk"><input type="checkbox" name="' . esc_attr( $opt ) . '[token_secret_clear]" value="1" /> ' . esc_html__( '清除密钥', 'wpdocs' ) . '</label>';
 					}
@@ -394,7 +402,7 @@ echo Wenpai_Admin_UI::row_html( array( 'icon_html' => View::icon( 'info' ), 'tit
 
 		<div class="wpdocs-when-content"<?php echo $dep_attr( 'git' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo Settings::CONTENT_GIT === $content_mode ? '' : ' hidden'; ?>>
 			<?php if ( $giw_standalone ) : ?>
-				<div class="notice warn"><span><?php esc_html_e( '已装独立 Git it Write。请停用后再用本页，或继续用那个插件。', 'wpdocs' ); ?></span></div>
+				<div class="notice warn"><span><?php esc_html_e( '已安装独立的第三方 Git 同步插件，请停用后再使用本页，或继续沿用原插件。', 'wpdocs' ); ?></span></div>
 			<?php endif; ?>
 			<?php if ( ! $adv ) : ?>
 				<?php
@@ -439,7 +447,7 @@ echo Wenpai_Admin_UI::row_html( array( 'icon_html' => View::icon( 'info' ), 'tit
 					'label'     => __( '仓库', 'wpdocs' ),
 					'help'      => __( '格式 owner/name。拉取在工具 → 同步。', 'wpdocs' ),
 					'advanced'  => true,
-					'control'   => '<input id="wpdocs-git-slug" type="text" name="' . esc_attr( $opt ) . '[git_repo_slug]" value="' . esc_attr( $git_slug ) . '" placeholder="WenPai-org/docs" />',
+					'control'   => '<input id="wpdocs-git-slug" type="text" name="' . esc_attr( $opt ) . '[git_repo_slug]" value="' . esc_attr( $git_slug ) . '" placeholder="org/docs" />',
 				)
 			);
 			View::field(
@@ -492,12 +500,12 @@ echo Wenpai_Admin_UI::row_html( array( 'icon_html' => View::icon( 'info' ), 'tit
 		$wpdocs_s2_rows = array(
 			'suite_whitelabel_sync'  => array(
 				'req'      => 'wp-china-yes',
-				'icon'     => 'shield',
+				'icon'     => 'shield-check',
 				'title_id' => 'wpdocs-suite-whitelabel-t',
 			),
 			'wpmind_ai_docs_enabled' => array(
 				'req'      => 'wpmind',
-				'icon'     => 'spark',
+				'icon'     => 'sparkle',
 				'title_id' => 'wpdocs-wpmind-ai-t',
 			),
 		);

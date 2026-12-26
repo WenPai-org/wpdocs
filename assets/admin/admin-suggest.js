@@ -121,7 +121,7 @@
             if (res.status === 503 || code === "wpdocs_no_token") {
               showPreview(
                 msg,
-                "未配置 Token（WPDOCS_TOKEN_ID / SECRET），无法搜索。",
+                "尚未配置访问密钥，无法搜索文档页。",
                 "bad"
               );
               return;

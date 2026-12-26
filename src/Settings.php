@@ -70,7 +70,7 @@ final class Settings {
 			'refresh_secret'          => '',
 			'redirects'               => false, // 301 legacy WP paths to CocoBook (see Redirects).
 			'comment_min_chars'       => 30, // Legacy comments shorter than this are not migrated.
-			// Git import (ex-Git it Write; Forgejo/Gitea, GitHub, GitLab, or local directory).
+			// Git import (Forgejo/Gitea, GitHub, GitLab, or local directory).
 			'git_provider'            => 'forgejo',
 			'git_host_url'            => '',
 			'git_token'               => '',

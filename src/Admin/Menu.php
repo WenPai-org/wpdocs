@@ -63,18 +63,25 @@ final class Menu {
 		add_filter( 'manage_posts_columns', array( self::class, 'post_column' ) );
 		add_action( 'manage_posts_custom_column', array( self::class, 'post_column_content' ), 10, 2 );
 
-		if ( defined( 'WPDOCS_FILE' ) && class_exists( 'Wenpai_Admin_Shell', false ) && method_exists( 'Wenpai_Admin_Shell', 'register_plugin_links' ) ) {
-			\Wenpai_Admin_Shell::register_plugin_links(
-				WPDOCS_FILE,
-				array(
-					'slug'         => 'wpdocs',
-					'menu_slug'    => 'wpdocs',
-					'homepage_url' => 'https://wpcy.com/document',
-					'docs_url'     => 'https://wpcy.com/document',
-					'support_url'  => 'https://wpcy.com/support',
-				)
-			);
+		add_action( 'admin_init', array( self::class, 'register_plugin_links' ), 5 );
+	}
+
+	public static function register_plugin_links(): void {
+		if ( ! defined( 'WPDOCS_FILE' ) || ! class_exists( 'Wenpai_Admin_Shell', false ) || ! method_exists( 'Wenpai_Admin_Shell', 'register_plugin_links' ) ) {
+			return;
 		}
+		$display = class_exists( \Wpdocs\Integration\Suite::class ) ? \Wpdocs\Integration\Suite::display() : array();
+		$wl      = ! empty( $display['whitelabel'] ) || ! empty( $display['hide_links'] );
+		\Wenpai_Admin_Shell::register_plugin_links(
+			WPDOCS_FILE,
+			array(
+				'slug'         => 'wpdocs',
+				'menu_slug'    => 'wpdocs',
+				'homepage_url' => ! empty( $display['homepage_url'] ) ? (string) $display['homepage_url'] : ( $wl ? '' : 'https://wpcy.com/document' ),
+				'docs_url'     => array_key_exists( 'docs_url', $display ) ? (string) $display['docs_url'] : ( $wl ? '' : 'https://wpcy.com/document' ),
+				'support_url'  => array_key_exists( 'feedback_url', $display ) ? (string) $display['feedback_url'] : ( $wl ? '' : 'https://wpcy.com/support' ),
+			)
+		);
 	}
 
 	/**
@@ -331,19 +338,23 @@ final class Menu {
 	}
 
 	private static function render_tools_section( string $section ): void {
-		$items = null;
-		$filter = '';
-		$remote = array();
+		$items    = null;
+		$filter   = '';
+		$remote   = array();
+		$per_page = 20;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$paged    = isset( $_GET['paged'] ) ? max( 1, (int) $_GET['paged'] ) : 1;
+		$offset   = ( $paged - 1 ) * $per_page;
 		if ( 'bindings' === $section ) {
-			$items      = BindRepo::list();
 			$bind_total = BindRepo::count();
+			$items      = BindRepo::list( $per_page, $offset );
 			$remote     = RemoteMeta::cached_for_rows( is_array( $items ) ? $items : array() );
 		} elseif ( 'redirects' === $section ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$filter         = isset( $_GET['filter'] ) ? sanitize_key( (string) wp_unslash( $_GET['filter'] ) ) : '';
-			$items          = RedirectRepo::list( $filter );
 			$redir_total    = RedirectRepo::count();
 			$redir_filtered = RedirectRepo::count( $filter );
+			$items          = RedirectRepo::list( $filter, $per_page, $offset );
 		} elseif ( 'sync' === $section ) {
 			$s   = Settings::raw();
 			$cat = Settings::is_configured() ? Catalog::cached() : null;
@@ -377,7 +388,7 @@ final class Menu {
 		$titles = array(
 			'bindings'  => array( __( '绑定', 'wpdocs' ), __( '文章对到文档页。', 'wpdocs' ) ),
 			'redirects' => array( __( '跳转', 'wpdocs' ), __( '旧路径 301 / 410。', 'wpdocs' ) ),
-			'sync'      => array( __( '同步', 'wpdocs' ), __( '按「内容从哪来」更新索引、一次性导入或拉取 Git。', 'wpdocs' ) ),
+			'sync'      => array( __( '同步', 'wpdocs' ), __( '按当前来源更新索引、导入或拉取仓库。', 'wpdocs' ) ),
 		);
 		$title = $titles[ $section ][0] ?? __( '工具', 'wpdocs' );
 		$lede  = $titles[ $section ][1] ?? '';

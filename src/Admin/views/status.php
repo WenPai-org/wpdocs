@@ -353,38 +353,48 @@ $wpdocs_mind_on = class_exists( 'Wenpai_Admin_UI', false ) && method_exists( 'We
 	&& Wenpai_Admin_UI::is_required_plugin_active( 'wpmind' );
 $wpdocs_ai_on   = Settings::wpmind_ai_docs_enabled();
 ?>
-<section class="card wpdocs-status-stack" id="wpdocs-ecosystem-linkage">
-	<h2 class="section-title"><?php echo esc_html( $wpdocs_wl ? __( '运行联动', 'wpdocs' ) : __( '生态联动', 'wpdocs' ) ); ?></h2>
-	<?php
-	Wenpai_Admin_UI::unlock_gate( array(
-		'requires_plugin'     => 'wp-china-yes',
-		'active'              => $wpdocs_wpcy_on,
-		'whitelabel'          => $wpdocs_wl,
-		'feature_title'       => $wpdocs_wl ? __( '品牌白标与套件线路', 'wpdocs' ) : __( '文派叶子 · 白标与套件线路', 'wpdocs' ),
-		'feature_desc'        => $wpdocs_wl
-			? __( '启用套件中枢后解锁白标与加速线路。', 'wpdocs' )
-			: __( '启用文派叶子后解锁全套白标与加速线路。', 'wpdocs' ),
-		'active_desc'         => Settings::suite_whitelabel_sync_enabled()
-			? __( '已联动文派叶子，白标与加速线路已开启。', 'wpdocs' )
-			: __( '已联动文派叶子，可在设置页开启同步。', 'wpdocs' ),
-		'active_status_label' => __( '已联动', 'wpdocs' ),
-		'manage_label'        => __( '打开设置', 'wpdocs' ),
-		'manage_url'          => Menu::url( 'settings' ),
-	) );
-	Wenpai_Admin_UI::unlock_gate( array(
-		'requires_plugin'     => 'wpmind',
-		'active'              => $wpdocs_mind_on,
-		'whitelabel'          => $wpdocs_wl,
-		'feature_title'       => $wpdocs_wl ? __( 'AI 文档摘要与 GEO 索引', 'wpdocs' ) : __( '文派心思 · AI 文档摘要与 GEO 索引', 'wpdocs' ),
-		'feature_desc'        => $wpdocs_wl
-			? __( '接入站内 AI 引擎后解锁摘要与索引。', 'wpdocs' )
-			: __( '启用文派心思后解锁文档摘要与 GEO 索引。', 'wpdocs' ),
-		'active_desc'         => $wpdocs_ai_on
-			? __( '已联动文派心思，摘要与索引同步已开启。', 'wpdocs' )
-			: __( '已联动文派心思，可在设置页开启同步。', 'wpdocs' ),
-		'active_status_label' => __( '已联动', 'wpdocs' ),
-		'manage_label'        => __( '打开设置', 'wpdocs' ),
-		'manage_url'          => Menu::url( 'settings' ),
-	) );
-	?>
-</section>
+<?php
+if ( method_exists( 'Wenpai_Admin_UI', 'ecosystem_card' ) ) {
+	Wenpai_Admin_UI::ecosystem_card(
+		array(
+			array(
+				'requires_plugin'     => 'wp-china-yes',
+				'active'              => $wpdocs_wpcy_on,
+				'feature_title'       => __( '品牌白标与套件线路', 'wpdocs' ),
+				'feature_desc'        => $wpdocs_wl
+					? __( '启用套件中枢后解锁白标与加速线路。', 'wpdocs' )
+					: __( '启用文派叶子后解锁全套白标与加速线路。', 'wpdocs' ),
+				'active_desc'         => Settings::suite_whitelabel_sync_enabled()
+					? __( '已联动文派叶子，白标与加速线路已开启。', 'wpdocs' )
+					: __( '已联动文派叶子，可在设置页开启同步。', 'wpdocs' ),
+				'active_status_label' => __( '已联动', 'wpdocs' ),
+				'cta_label'           => __( '了解叶子', 'wpdocs' ),
+				'manage_label'        => __( '去设置', 'wpdocs' ),
+				'manage_url'          => Menu::url( 'settings' ),
+			),
+			array(
+				'requires_plugin'     => 'wpmind',
+				'active'              => $wpdocs_mind_on,
+				'feature_title'       => __( 'AI 文档摘要与智能索引', 'wpdocs' ),
+				'feature_desc'        => $wpdocs_wl
+					? __( '接入站内 AI 引擎后解锁摘要与索引。', 'wpdocs' )
+					: __( '启用文派心思后解锁文档摘要与索引。', 'wpdocs' ),
+				'active_desc'         => $wpdocs_ai_on
+					? __( '已联动文派心思，摘要与索引同步已开启。', 'wpdocs' )
+					: __( '已联动文派心思，可在设置页开启同步。', 'wpdocs' ),
+				'active_status_label' => __( '已联动', 'wpdocs' ),
+				'cta_label'           => __( '了解心思', 'wpdocs' ),
+				'manage_label'        => __( '去设置', 'wpdocs' ),
+				'manage_url'          => Menu::url( 'settings' ),
+			),
+		),
+		array(
+			'title'       => $wpdocs_wl ? __( '运行联动', 'wpdocs' ) : __( '生态联动', 'wpdocs' ),
+			'caller_slug' => 'wpdocs',
+			'whitelabel'  => $wpdocs_wl,
+			'class'       => 'wpdocs-status-stack',
+			'attrs'       => array( 'id' => 'wpdocs-ecosystem-linkage' ),
+		)
+	);
+}
+?>
