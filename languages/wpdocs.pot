@@ -33,7 +33,7 @@ msgstr ""
 
 #. Description of the plugin
 #: wpdocs.php
-msgid "文派文档（WPDocs）：连接站点文档内容来源（保留正文、文档站读取或 Git 写入），提供文档绑定、旧路径跳转与酷可文档协同。"
+msgid "文派文档（WPDocs）：连接站点文档内容来源（保留正文、文档站读取或 Git 写入），提供文档绑定、旧路径跳转与青册文档协同。"
 msgstr ""
 
 #. Author of the plugin

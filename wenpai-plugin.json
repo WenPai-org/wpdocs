@@ -3,7 +3,7 @@
   "slug": "wpdocs",
   "name_zh": "文派文档",
   "name_en": "WPDocs",
-  "tagline_zh": "连接站点文档内容来源（保留正文、文档站读取或 Git 写入），提供文档绑定、旧路径跳转与酷可文档协同。",
+  "tagline_zh": "连接站点文档内容来源（保留正文、文档站读取或 Git 写入），提供文档绑定、旧路径跳转与青册文档协同。",
   "tier": "A",
   "brand_style": "wenpai",
   "channel": "wenpai",
