@@ -1,0 +1,45 @@
+{
+  "$schema": "https://bisheng.wenpai.org/schemas/plugin-v1.schema.json",
+  "schemaVersion": 1,
+  "plugin": {
+    "slug": "wpdocs",
+    "name": "文派文档",
+    "version": "0.4.0",
+    "textDomain": "wpdocs"
+  },
+  "surfaces": {
+    "mode": "bound_only",
+    "shortcodePages": [
+      {
+        "shortcode": "cocobook_comments",
+        "label": "青册文档社区评论区",
+        "editScope": "bound_only"
+      },
+      {
+        "shortcode": "wpdocs_comments",
+        "label": "文派文档社区评论区",
+        "editScope": "bound_only"
+      }
+    ]
+  },
+  "slots": {
+    "sync_attribution_dated": {
+      "label": "文档同步来源署名文案（含更新时间）",
+      "type": "text",
+      "maxChars": 240,
+      "scopeHint": "保存后全站生效"
+    },
+    "sync_attribution_plain": {
+      "label": "文档同步来源简版署名",
+      "type": "text",
+      "maxChars": 240,
+      "scopeHint": "保存后全站生效"
+    },
+    "join_discussion_btn": {
+      "label": "参与讨论链接文案",
+      "type": "text",
+      "maxChars": 80,
+      "scopeHint": "保存后全站生效"
+    }
+  }
+}

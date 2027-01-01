@@ -85,3 +85,13 @@ register_deactivation_hook(
 		\Wpdocs\Plugin::deactivate();
 	}
 );
+
+// Bisheng Open Plugin Editable Contract v1.0 (zero lock-in; lazy path registration only).
+if ( function_exists( 'add_filter' ) ) {
+	add_filter( 'bisheng_plugin_manifests', static function ( $manifests ) {
+		if ( is_array( $manifests ) ) {
+			$manifests['wpdocs'] = __DIR__ . '/bisheng.json';
+		}
+		return $manifests;
+	} );
+}
