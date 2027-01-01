@@ -83,6 +83,10 @@ php tests/AdminZeroSyncHttpTest.php
 echo "== Wave 7 declarative S2 unlock gate tests (no WP) =="
 php tests/Wave7UnlockGateTest.php
 
+echo "== Bisheng v1.0 declarative slots, comments block & JS syntax checks (no WP) =="
+node --check assets/comments-block.js
+php tests/BishengContractTest.php
+
 echo "== dry-run must not persist =="
 # Listener::dry_run body (until the next method) must not call hit() or log_unmatched().
 dry_body="$(awk '

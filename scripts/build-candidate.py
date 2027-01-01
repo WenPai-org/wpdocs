@@ -22,6 +22,7 @@ RUNTIME_ROOTS = (
 )
 RUNTIME_FILES = {
 	"wpdocs.php",
+	"bisheng.json",
 	"uninstall.php",
 	"readme.txt",
 	"LICENSE",

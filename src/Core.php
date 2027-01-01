@@ -47,6 +47,9 @@ final class Core {
 		}
 		self::$booted = true;
 
+		if ( ! class_exists( Embed::class, false ) && is_readable( __DIR__ . '/Embed.php' ) ) {
+			require_once __DIR__ . '/Embed.php';
+		}
 		Frontend::register();
 		Embed::register();
 		Integration\Suite::register();

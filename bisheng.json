@@ -13,33 +13,282 @@
       {
         "shortcode": "cocobook_comments",
         "label": "青册文档社区评论区",
-        "editScope": "bound_only"
+        "editScope": "bound_only",
+        "preserveSelectors": [
+          ".wpdocs-comments-stream",
+          "[data-product-comments]",
+          "#product-comments-root"
+        ]
       },
       {
         "shortcode": "wpdocs_comments",
         "label": "文派文档社区评论区",
+        "editScope": "bound_only",
+        "preserveSelectors": [
+          ".wpdocs-comments-stream",
+          "[data-product-comments]",
+          "#product-comments-root"
+        ]
+      },
+      {
+        "shortcode": "giw_edit_link",
+        "label": "文档源码协同编辑入口",
         "editScope": "bound_only"
+      }
+    ],
+    "blocks": [
+      {
+        "blockName": "cocobook-docs/comments",
+        "label": "文派文档社区评论区块",
+        "editScope": "bound_only",
+        "preserveSelectors": [
+          ".wpdocs-comments-stream",
+          "[data-product-comments]",
+          "#product-comments-root"
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "pattern": "/document/*",
+        "label": "文派文档章节正文与讨论页",
+        "editScope": "bound_only",
+        "preserveSelectors": [
+          ".wpdocs-comments-stream",
+          "[data-product-comments]",
+          "#product-comments-root"
+        ]
       }
     ]
   },
   "slots": {
     "sync_attribution_dated": {
+      "group": "文档来源与协同",
       "label": "文档同步来源署名文案（含更新时间）",
       "type": "text",
+      "tokens": [
+        "date"
+      ],
       "maxChars": 240,
-      "scopeHint": "保存后全站生效"
+      "scopeHint": "展示在同步文档正文底部，需保留 {date} 更新日期变量，保存后全站生效",
+      "ai": {
+        "intent": "说明当前文档同步来源并展示最近更新日期",
+        "tone": "准确、克制、专业",
+        "audience": "站点文档读者与开发者",
+        "mustPreserve": [
+          "{date}"
+        ],
+        "autoApplyPolicy": "allow_with_guard"
+      }
     },
     "sync_attribution_plain": {
+      "group": "文档来源与协同",
       "label": "文档同步来源简版署名",
       "type": "text",
       "maxChars": 240,
-      "scopeHint": "保存后全站生效"
+      "scopeHint": "当远端文档无更新时间时展示在正文底部，保存后全站生效",
+      "ai": {
+        "intent": "说明当前文档由知识库同步发布",
+        "tone": "准确、简洁",
+        "audience": "站点文档读者",
+        "autoApplyPolicy": "allow_with_guard"
+      }
+    },
+    "git_edit_link_label": {
+      "group": "文档来源与协同",
+      "label": "源码仓库编辑入口文案",
+      "type": "text",
+      "maxChars": 80,
+      "scopeHint": "用于 [giw_edit_link] 未显式传参时的默认链接文字，保存后全站生效",
+      "ai": {
+        "intent": "引导贡献者打开对应源码文件提交文档修订",
+        "tone": "清晰、直接",
+        "audience": "开源协作者与文档维护者",
+        "autoApplyPolicy": "allow_with_guard"
+      }
+    },
+    "comments_heading": {
+      "group": "文档社区评论区",
+      "label": "评论区块与短码标题",
+      "type": "text",
+      "maxChars": 80,
+      "scopeHint": "展示在文档评论区顶部标题栏，保存后全站生效",
+      "ai": {
+        "intent": "标示章节底部的读者反馈与社区讨论区",
+        "tone": "友好、精炼",
+        "audience": "文档读者",
+        "autoApplyPolicy": "allow_with_guard"
+      }
     },
     "join_discussion_btn": {
+      "group": "文档社区评论区",
       "label": "参与讨论链接文案",
       "type": "text",
       "maxChars": 80,
-      "scopeHint": "保存后全站生效"
+      "scopeHint": "展示在评论区标题栏右侧跳转入口及无障碍标签，保存后全站生效",
+      "ai": {
+        "intent": "引导读者定位到评论输入区参与互动",
+        "tone": "简洁、行动导向",
+        "audience": "文档读者",
+        "autoApplyPolicy": "allow_with_guard"
+      }
+    },
+    "comments_intro_region": {
+      "group": "文档社区评论区",
+      "label": "评论区引导说明区段",
+      "type": "region",
+      "maxChars": 600,
+      "scopeHint": "展示在评论流上方的引导说明，支持内联链接，保存后全站生效",
+      "ai": {
+        "intent": "引导读者围绕当前章节提问、补充经验或反馈勘误，并说明与青册文档社区同步机制",
+        "tone": "温和、务实、开放",
+        "audience": "文档读者与社区成员",
+        "autoApplyPolicy": "proposal_only"
+      }
+    },
+    "comments_empty_state": {
+      "group": "文档社区评论区",
+      "label": "评论区默认空态提示",
+      "type": "text",
+      "maxChars": 200,
+      "scopeHint": "当远程讨论流尚未加载或无留言时展示的默认提示，保存后全站生效",
+      "ai": {
+        "intent": "在评论流尚未挂载或尚无留言时鼓励读者发起首条讨论",
+        "tone": "自然、鼓励互动",
+        "audience": "文档读者",
+        "autoApplyPolicy": "allow_with_guard"
+      }
+    },
+    "comments_unbound_notice": {
+      "group": "文档社区评论区",
+      "label": "未关联文档页提示（仅编辑可见）",
+      "type": "text",
+      "maxChars": 240,
+      "scopeHint": "当评论区块或短码尚未关联青册文档页时向编辑人员展示的引导文案",
+      "ai": {
+        "intent": "提醒站点编辑在区块设置或短码参数中补充青册页面编号或链接",
+        "tone": "明确、易操作",
+        "audience": "站点编辑与管理员",
+        "autoApplyPolicy": "proposal_only"
+      }
+    },
+    "js.block_title": {
+      "group": "评论区块与前端提示字典",
+      "label": "编辑器评论区块标题",
+      "type": "text",
+      "delivery": "js_dict",
+      "maxChars": 60,
+      "scopeHint": "区块编辑器中的评论区块名称，保存后全站生效",
+      "ai": {
+        "intent": "在古腾堡插入器与区块卡片顶部显示区块名称",
+        "tone": "简洁、规范",
+        "audience": "站点编辑",
+        "autoApplyPolicy": "proposal_only"
+      }
+    },
+    "js.block_description": {
+      "group": "评论区块与前端提示字典",
+      "label": "编辑器评论区块简介",
+      "type": "text",
+      "delivery": "js_dict",
+      "maxChars": 160,
+      "scopeHint": "区块编辑器中的评论区块说明文案，保存后全站生效",
+      "ai": {
+        "intent": "概括评论区块将当前文章与青册文档讨论线程关联的用途",
+        "tone": "清晰、平实",
+        "audience": "站点编辑",
+        "autoApplyPolicy": "proposal_only"
+      }
+    },
+    "js.block_instructions_bound": {
+      "group": "评论区块与前端提示字典",
+      "label": "区块已关联页面提示",
+      "type": "text",
+      "delivery": "js_dict",
+      "tokens": [
+        "page"
+      ],
+      "maxChars": 180,
+      "scopeHint": "区块已填写页面参数时的状态提示，需保留 {page} 变量",
+      "ai": {
+        "intent": "确认区块已关联指定文档页并将在前台渲染讨论区",
+        "tone": "清晰、确认感",
+        "audience": "站点编辑",
+        "mustPreserve": [
+          "{page}"
+        ],
+        "autoApplyPolicy": "allow_with_guard"
+      }
+    },
+    "js.block_instructions_empty": {
+      "group": "评论区块与前端提示字典",
+      "label": "区块未填写页面引导提示",
+      "type": "text",
+      "delivery": "js_dict",
+      "maxChars": 180,
+      "scopeHint": "区块未填写页面参数时的输入引导文案，保存后全站生效",
+      "ai": {
+        "intent": "说明可填写文档页编号或链接，留空则回退到当前文章关联项",
+        "tone": "直观、易懂",
+        "audience": "站点编辑",
+        "autoApplyPolicy": "allow_with_guard"
+      }
+    },
+    "js.block_field_label": {
+      "group": "评论区块与前端提示字典",
+      "label": "区块页面输入框标签",
+      "type": "text",
+      "delivery": "js_dict",
+      "maxChars": 60,
+      "scopeHint": "区块设置面板中的页面参数字段标题，保存后全站生效",
+      "ai": {
+        "intent": "标识页面编号或链接输入框",
+        "tone": "极简",
+        "audience": "站点编辑",
+        "autoApplyPolicy": "allow_with_guard"
+      }
+    },
+    "js.block_field_example": {
+      "group": "评论区块与前端提示字典",
+      "label": "区块页面输入框示例文字",
+      "type": "text",
+      "delivery": "js_dict",
+      "maxChars": 160,
+      "scopeHint": "区块页面参数输入框内的输入格式示例，保存后全站生效",
+      "ai": {
+        "intent": "提供数字编号或完整文档页链接的输入示例",
+        "tone": "具体、直观",
+        "audience": "站点编辑",
+        "autoApplyPolicy": "allow_with_guard"
+      }
+    },
+    "js.comments_offline_hint": {
+      "group": "评论区块与前端提示字典",
+      "label": "前台评论脚本加载失败提示",
+      "type": "text",
+      "delivery": "js_dict",
+      "maxChars": 200,
+      "scopeHint": "当前台远程评论组件加载异常时展示的友好提示文案",
+      "ai": {
+        "intent": "在远程评论脚本加载受阻时给出刷新或访问文档社区的替代引导",
+        "tone": "平和、有帮助",
+        "audience": "文档读者",
+        "autoApplyPolicy": "allow_with_guard"
+      }
     }
+  },
+  "sanitizer": {
+    "allowedDataPrefixes": [
+      "data-cocobook-page",
+      "data-product-comments",
+      "data-pc-mode",
+      "data-external-id",
+      "data-sort",
+      "data-page-title",
+      "data-wpdocs-comments-blank"
+    ],
+    "allowedUrlDataAttrs": [
+      "data-page-url"
+    ]
   }
 }

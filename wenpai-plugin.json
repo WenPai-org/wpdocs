@@ -25,6 +25,7 @@
   ],
   "include_paths": [
     "wpdocs.php",
+    "bisheng.json",
     "uninstall.php",
     "readme.txt",
     "LICENSE",

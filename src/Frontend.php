@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/Cache.php';
+require_once __DIR__ . '/BishengSlots.php';
 
 /**
  * Renders CocoBook pages on existing brand-site URLs.
@@ -32,12 +33,21 @@ final class Frontend {
 	 */
 	private static array $decided = array();
 
+	/** @var bool Whether the comments mount has already rendered in this request. */
+	private static bool $comments_mounted = false;
+
+	/** Reset single-mount guard (used across isolated tests or multisite switches). */
+	public static function reset_comments_mount(): void {
+		self::$comments_mounted = false;
+	}
+
 	/**
 	 * Clear per-request decision cache for active site (or target Multisite blog_id).
 	 *
 	 * @param int|null $blog_id Optional target blog ID.
 	 */
 	public static function reset_cache( ?int $blog_id = null ): void {
+		self::$comments_mounted = false;
 		$prefix = ( null === $blog_id ? Cache::scope_key() : Cache::scope_key( $blog_id ) ) . ':';
 		foreach ( array_keys( self::$decided ) as $key ) {
 			if ( 0 === strncmp( (string) $key, $prefix, strlen( $prefix ) ) ) {
@@ -54,6 +64,7 @@ final class Frontend {
 		add_filter( 'render_block', array( self::class, 'filter_comments_block' ), 25, 2 );
 		add_filter( 'slim_seo_canonical_url', array( self::class, 'filter_canonical' ), 20, 2 );
 		add_filter( 'slim_seo_meta_description', array( self::class, 'filter_description' ), 20, 2 );
+		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue_front_styles' ) );
 		add_action( 'wp_head', array( self::class, 'print_head' ), 2 );
 		add_action( 'send_headers', array( self::class, 'send_headers' ) );
 	}
@@ -203,11 +214,16 @@ final class Frontend {
 	private static function source_note( array $entry, array $page ): string {
 		$url     = Settings::base_url() . '/link/' . (int) $entry['id'];
 		$updated = ! empty( $page['updated_at'] ) ? mysql2date( get_option( 'date_format' ), get_date_from_gmt( gmdate( 'Y-m-d H:i:s', strtotime( (string) $page['updated_at'] ) ) ) ) : '';
-		$text    = $updated
-			/* translators: %s: date */
-			? sprintf( __( '本文同步自 文派文档，更新于 %s', 'wpdocs' ), esc_html( $updated ) )
-			: __( '本文同步自 文派文档', 'wpdocs' );
-		return '<p class="wpdocs-source"><a href="' . esc_url( $url ) . '" rel="noopener">' . $text . '</a></p>';
+		if ( '' !== (string) $updated ) {
+			$default = __( '本文同步自 文派文档，更新于 {date}', 'wpdocs' );
+			$text    = wpdocs_slot_text( 'sync_attribution_dated', $default, array( 'date' => (string) $updated ) );
+			$attrs   = wpdocs_slot_attrs( 'sync_attribution_dated', $default );
+		} else {
+			$default = __( '本文同步自 文派文档', 'wpdocs' );
+			$text    = wpdocs_slot_text( 'sync_attribution_plain', $default );
+			$attrs   = wpdocs_slot_attrs( 'sync_attribution_plain', $default );
+		}
+		return '<p class="wpdocs-source"><a href="' . esc_url( $url ) . '" rel="noopener"' . $attrs . '>' . esc_html( $text ) . '</a></p>';
 	}
 
 	/**
@@ -234,22 +250,59 @@ final class Frontend {
 	 * @param string $url     URL of the discussion.
 	 */
 	public static function mount_for_page( int $page_id, string $title = '', string $url = '' ): string {
-		static $done = false;
-		if ( $done || $page_id <= 0 ) {
+		if ( self::$comments_mounted || $page_id <= 0 ) {
 			return '';
 		}
-		$done = true;
-		$api  = Settings::bff_url();
-		$eid  = self::external_id( array( 'id' => $page_id ) );
-		$sort = 'desc' === strtolower( (string) get_option( 'comment_order', 'asc' ) ) ? 'desc' : 'asc';
-		$html = '<section id="comments" class="wpdocs-comments" aria-label="' . esc_attr__( '参与讨论', 'wpdocs' ) . '">'
-			. '<div data-product-comments data-pc-mode="inline"'
+		self::$comments_mounted = true;
+		$api                    = Settings::bff_url();
+		$eid                    = self::external_id( array( 'id' => $page_id ) );
+		$sort                   = 'desc' === strtolower( (string) get_option( 'comment_order', 'asc' ) ) ? 'desc' : 'asc';
+
+		$def_heading   = __( '文档讨论与反馈', 'wpdocs' );
+		$heading       = wpdocs_slot_text( 'comments_heading', $def_heading );
+		$heading_attrs = wpdocs_slot_attrs( 'comments_heading', $def_heading );
+
+		$def_cta   = __( '参与讨论', 'wpdocs' );
+		$cta       = wpdocs_slot_text( 'join_discussion_btn', $def_cta );
+		$cta_attrs = wpdocs_slot_attrs( 'join_discussion_btn', $def_cta );
+
+		$def_intro   = '<p class="wpdocs-comments-lead">' . esc_html__( '欢迎围绕当前章节补充实践经验、提问或反馈勘误，讨论内容将与青册文档社区同步。', 'wpdocs' ) . '</p>';
+		$intro_raw   = wpdocs_slot_region( 'comments_intro_region', $def_intro );
+		$intro_html  = function_exists( 'wp_kses_post' ) ? wp_kses_post( $intro_raw ) : $intro_raw;
+		$intro_attrs = wpdocs_region_attrs( 'comments_intro_region' );
+
+		$def_empty   = __( '当前还没有读者留言，欢迎在下方输入框发起首条讨论。', 'wpdocs' );
+		$empty_text  = wpdocs_slot_text( 'comments_empty_state', $def_empty );
+		$empty_attrs = wpdocs_slot_attrs( 'comments_empty_state', $def_empty );
+
+		$html = '<section id="comments" class="wpdocs-comments" aria-label="' . esc_attr( $cta ) . '">'
+			. '<div class="wpdocs-comments-head">'
+			. '<h3 class="wpdocs-comments-title"' . $heading_attrs . '>' . esc_html( $heading ) . '</h3>'
+			. '<a class="wpdocs-comments-cta" href="#wpdocs-comments-stream"' . $cta_attrs . '>' . esc_html( $cta ) . '</a>'
+			. '</div>'
+			. '<div class="wpdocs-comments-guide"' . $intro_attrs . '>' . $intro_html . '</div>'
+			. '<p class="wpdocs-comments-blank" data-wpdocs-comments-blank="1"' . $empty_attrs . '>' . esc_html( $empty_text ) . '</p>'
+			. '<div id="wpdocs-comments-stream" class="wpdocs-comments-stream" data-bs-preserve="1" data-product-comments data-pc-mode="inline"'
 			. ' data-external-id="' . esc_attr( $eid ) . '"'
 			. ' data-sort="' . esc_attr( $sort ) . '"'
 			. ' data-page-title="' . esc_attr( $title ) . '"'
 			. ' data-page-url="' . esc_url( $url ) . '"></div>'
 			. '</section>';
-		wp_enqueue_script( 'wpdocs-comments-widget', $api . '/static/widget.js', array(), WPDOCS_VERSION, true );
+
+		self::enqueue_front_stylesheet();
+		if ( function_exists( 'wp_enqueue_script' ) ) {
+			wp_enqueue_script( 'wpdocs-comments-widget', $api . '/static/widget.js', array(), WPDOCS_VERSION, true );
+			if ( function_exists( 'wp_localize_script' ) ) {
+				wp_localize_script( 'wpdocs-comments-widget', 'WpdocsCommentsI18n', BishengSlots::js_dict() );
+			}
+			if ( function_exists( 'wp_add_inline_script' ) ) {
+				wp_add_inline_script(
+					'wpdocs-comments-widget',
+					"window.addEventListener('error',function(e){var t=e&&e.target;if(t&&t.tagName==='SCRIPT'&&t.getAttribute('data-external-id')){var n=document.querySelector('[data-wpdocs-comments-blank]');var d=window.WpdocsCommentsI18n||{};if(n&&d['js.comments_offline_hint']&&!n.hasAttribute('data-bs-bind')){n.textContent=d['js.comments_offline_hint'];}}},true);",
+					'before'
+				);
+			}
+		}
 		add_filter(
 			'script_loader_tag',
 			static function ( string $tag, string $handle ) use ( $api, $sort, $eid ): string {
@@ -336,14 +389,26 @@ final class Frontend {
 		return '' !== $text ? mb_substr( $text, 0, 150 ) : $desc;
 	}
 
-	/** Minimal body styles + alternate link to the docs page. */
+	/** Enqueue front-end stylesheet on taken-over singular views. */
+	public static function enqueue_front_styles(): void {
+		if ( self::current_entry() ) {
+			self::enqueue_front_stylesheet();
+		}
+	}
+
+	private static function enqueue_front_stylesheet(): void {
+		if ( defined( 'WPDOCS_FILE' ) && function_exists( 'wp_enqueue_style' ) && function_exists( 'plugins_url' ) ) {
+			wp_enqueue_style( 'wpdocs-comments-front', plugins_url( 'assets/comments-front.css', WPDOCS_FILE ), array(), WPDOCS_VERSION );
+		}
+	}
+
+	/** Alternate link to the synced docs page. */
 	public static function print_head(): void {
 		$entry = self::current_entry();
 		if ( ! $entry ) {
 			return;
 		}
 		echo '<link rel="alternate" href="' . esc_url( Settings::base_url() . '/link/' . (int) $entry['id'] ) . '" title="CocoBook" />' . "\n";
-		echo '<style id="wpdocs-body-css">.wpdocs-body img{max-width:100%;height:auto}.wpdocs-body pre{overflow:auto}.wpdocs-body table{display:block;overflow-x:auto;border-collapse:collapse}.wpdocs-body td,.wpdocs-body th{border:1px solid rgba(127,127,127,.25);padding:.4em .6em}.wpdocs-source{margin-top:2em;font-size:.85em;opacity:.7}</style>' . "\n";
 	}
 
 	/** Debug header so pilots are easy to verify with curl. */
