@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
-"""Thin wrapper: prefer linuxjoy wenpai-public-docs-gate, else local minimal."""
+"""Thin wrapper: delegate to WENPAI_PUBLIC_DOCS_GATE when configured, else local minimal."""
 
 from __future__ import annotations
 
+import os
 import runpy
 import sys
 from pathlib import Path
 
 CWD = Path(__file__).resolve().parents[1]
-CANDIDATES = [
-    Path.home() / "Projects/linuxjoy/scripts/wenpai/wenpai-public-docs-gate.py",
-    Path("/Users/feibisi-studio/Projects/linuxjoy/scripts/wenpai/wenpai-public-docs-gate.py"),
-]
 
 
 def main() -> int:
-    for gate in CANDIDATES:
+    extra = sys.argv[1:]
+    has_cwd = any(a == "--cwd" or a.startswith("--cwd=") for a in extra)
+    external_gate = os.environ.get("WENPAI_PUBLIC_DOCS_GATE", "").strip()
+    if external_gate:
+        gate = Path(external_gate).expanduser()
         if gate.is_file():
-            sys.argv = [str(gate), "--cwd", str(CWD), *sys.argv[1:]]
+            forwarded = extra if has_cwd else ["--cwd", str(CWD), *extra]
+            sys.argv = [str(gate), *forwarded]
             runpy.run_path(str(gate), run_name="__main__")
             return 0
     # Minimal fallback: docs/ may only contain README.md
