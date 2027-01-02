@@ -104,6 +104,14 @@ def tracked_runtime_files(repo: Path) -> list[tuple[str, str]]:
 		if is_runtime_path(name):
 			entries.append((mode, name))
 
+	tracked_names = {n for _m, n in entries}
+	vendor_dir = repo / "vendor"
+	if vendor_dir.is_dir():
+		for f in vendor_dir.rglob("*"):
+			if f.is_file():
+				rel = f.relative_to(repo).as_posix()
+				if rel not in tracked_names and is_runtime_path(rel):
+					entries.append(("100644", rel))
 	entries.sort(key=lambda pair: pair[1].encode("utf-8"))
 	names = [name for _mode, name in entries]
 
@@ -159,7 +167,11 @@ def write_deterministic_zip(
 ) -> None:
 	with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
 		for mode, name in entries:
-			data = git(repo, "show", f"HEAD:{name}")
+			disk_path = repo / name
+			if name.startswith("vendor/") and disk_path.is_file():
+				data = disk_path.read_bytes()
+			else:
+				data = git(repo, "show", f"HEAD:{name}")
 			arc = f"{PLUGIN_SLUG}/{name}"
 			info = zipfile.ZipInfo(arc, timestamp)
 			info.create_system = 3

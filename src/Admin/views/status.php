@@ -377,7 +377,7 @@ if ( method_exists( 'Wenpai_Admin_UI', 'ecosystem_card' ) ) {
 				'active'              => $wpdocs_mind_on,
 				'feature_title'       => __( 'AI 文档摘要与智能索引', 'wpdocs' ),
 				'feature_desc'        => $wpdocs_wl
-					? __( '接入站内 AI 引擎后解锁摘要与索引。', 'wpdocs' )
+					? __( '接入站内 AI 服务后解锁摘要与索引。', 'wpdocs' )
 					: __( '启用文派心思后解锁文档摘要与索引。', 'wpdocs' ),
 				'active_desc'         => $wpdocs_ai_on
 					? __( '已联动文派心思，摘要与索引同步已开启。', 'wpdocs' )

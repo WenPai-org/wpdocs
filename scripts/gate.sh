@@ -22,6 +22,9 @@ run_lint() {
 }
 
 run_test() {
+  if [ ! -f vendor/autoload.php ] && [ -f composer.json ] && command -v composer >/dev/null 2>&1; then
+    composer install --no-dev --no-interaction --prefer-dist --no-progress >/dev/null
+  fi
   bash tests/run.sh
   echo "TEST PASS (wpdocs)"
 }
