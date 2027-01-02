@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0] - 2027-01-02
+
+- **双核管理界面与生态接入**：内嵌 `wenpai-admin-ui` v0.19.3 与 `wenpai-plugin-core` v0.4.5，接入 `UpdaterClient`、`EcoServiceGuard`、`SuiteRegistrar` 与 `wpdocs/status` Ability；新增 WPCY 与 WPMind 联动开关、文派心思 GEO 文档导出及 `bisheng.json` v1.0 区块可编辑契约。
+- **多站点与性能隔离**：磁盘缓存按 `blog_id` 隔离，兼容多站点子站点未建表与卸载去重；后台远端探测改为异步执行，设置页书目列表改为按需缓存加载。
+- **安全与运行环境加固**：新增 PHP 8.0 版本前置检查，锁定 Composer 生产依赖平台至 PHP 8.0.0，`symfony/yaml` 升级至 5.4.57 修复 5 项依赖漏洞；远端 HEAD 探测由原生 `curl_init` 替换为 `wp_safe_remote_head`，卸载与停用流程清理 `giw_cron_sync` 定时任务。
+- **兼容与品牌信息**：WordPress 兼容版本更新至 `Tested up to: 7.2`，产品文档链接统一至 `https://wpcy.com/document`，中文品牌名更新为「青册」，补齐 `languages/wpdocs.pot` 多语言模板与发版打包检查。
+
 ## Unreleased，审计修复（绑定接管 + 反查 + UI 细节）
 
 - **绑定可驱动内容接管**：`Frontend::entry_for()` 在 catalog（BookStack `wp-id`/`wp-path`/`wp-slug` 标签）未命中时，回退查 `wpdocs_bindings` 的 active 绑定；绑定文章在「文档站读取」模式下渲染 CocoBook 正文并共用 `cocobook:page:{id}` 评论。标签仍是首选来源。
