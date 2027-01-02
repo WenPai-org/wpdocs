@@ -20,6 +20,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
+	if ( function_exists( 'add_action' ) ) {
+		add_action(
+			'admin_notices',
+			static function () {
+				if ( function_exists( 'current_user_can' ) && ! current_user_can( 'activate_plugins' ) ) {
+					return;
+				}
+				$msg = sprintf(
+					/* translators: 1: Required PHP version, 2: Current PHP version. */
+					__( '文派文档需要 PHP %1$s 及以上版本（当前为 PHP %2$s），插件已自动暂停加载。', 'wpdocs' ),
+					'8.0',
+					PHP_VERSION
+				);
+				echo '<div class="notice notice-error"><p>' . esc_html( $msg ) . '</p></div>';
+			}
+		);
+	}
+	return;
+}
+
 define( 'WPDOCS_VERSION', '0.4.0' );
 define( 'WPDOCS_FILE', __FILE__ );
 define( 'WPDOCS_DIR', plugin_dir_path( __FILE__ ) );
@@ -74,15 +95,15 @@ add_action(
 
 register_activation_hook(
 	__FILE__,
-	static function (): void {
-		\Wpdocs\Plugin::activate();
+	static function ( $network_wide = false ): void {
+		\Wpdocs\Plugin::activate( (bool) $network_wide );
 	}
 );
 
 register_deactivation_hook(
 	__FILE__,
-	static function (): void {
-		\Wpdocs\Plugin::deactivate();
+	static function ( $network_wide = false ): void {
+		\Wpdocs\Plugin::deactivate( (bool) $network_wide );
 	}
 );
 

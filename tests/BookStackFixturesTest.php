@@ -44,6 +44,14 @@ if ( ! function_exists( 'is_wp_error' ) ) {
 		return $v instanceof WP_Error;
 	}
 }
+if ( ! function_exists( 'wp_safe_remote_get' ) ) {
+	/**
+	 * @return WP_Error
+	 */
+	function wp_safe_remote_get( $url, $args = array() ) {
+		return new WP_Error( 'no_http', 'transport required in fixture test' );
+	}
+}
 if ( ! function_exists( 'wp_remote_get' ) ) {
 	/**
 	 * @return WP_Error

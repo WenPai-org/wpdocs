@@ -17,6 +17,9 @@
 
 declare(strict_types=1);
 
+// Mirror WordPress core (wp-settings.php), which sets UTC before mysql2date/gmdate calls.
+date_default_timezone_set( 'UTC' );
+
 $wpdocs_root = dirname( __DIR__ );
 define( 'ABSPATH', $wpdocs_root . '/' );
 define( 'WP_CONTENT_DIR', sys_get_temp_dir() . '/wpdocs-bs-contract-wp-content' );

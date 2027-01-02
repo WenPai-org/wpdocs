@@ -9,6 +9,7 @@ namespace Wpdocs\Import;
 
 use Wpdocs\Bind\Repository as BindRepo;
 use Wpdocs\Catalog;
+use Wpdocs\Frontend;
 use Wpdocs\Settings;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -92,13 +93,18 @@ final class CocoBook {
 			return new \WP_Error( 'wpdocs_import_empty', __( '文档页正文为空。', 'wpdocs' ) );
 		}
 
+		$clean_html = Frontend::prepare_html( $html );
+		if ( '' === trim( $clean_html ) ) {
+			return new \WP_Error( 'wpdocs_import_empty', __( '文档页正文为空。', 'wpdocs' ) );
+		}
+
 		$update = array(
 			'ID'           => $post_id,
-			'post_content' => $html,
+			'post_content' => wp_slash( $clean_html ),
 		);
-		$title = is_array( $page ) ? (string) ( $page['name'] ?? $page['title'] ?? '' ) : '';
+		$title = is_array( $page ) ? trim( sanitize_text_field( (string) ( $page['name'] ?? $page['title'] ?? '' ) ) ) : '';
 		if ( '' !== $title ) {
-			$update['post_title'] = $title;
+			$update['post_title'] = wp_slash( $title );
 		}
 
 		$r = wp_update_post( $update, true );

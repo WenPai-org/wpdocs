@@ -45,6 +45,16 @@ if ( ! class_exists( 'WP_Error', false ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_safe_remote_get' ) ) {
+	/**
+	 * Unused when transport injected.
+	 *
+	 * @return WP_Error
+	 */
+	function wp_safe_remote_get( $url, $args = array() ) {
+		return new WP_Error( 'no_http', 'transport required in unit test' );
+	}
+}
 if ( ! function_exists( 'wp_remote_get' ) ) {
 	/**
 	 * Unused when transport injected.
