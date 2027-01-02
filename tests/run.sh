@@ -87,6 +87,9 @@ echo "== Bisheng v1.0 declarative slots, comments block & JS syntax checks (no W
 node --check assets/comments-block.js
 php tests/BishengContractTest.php
 
+echo "== Release audit fixes (PHP 8.0 guard, WD-01 XSS+slash, WD-02 safe HTTP, WD-03 multisite) =="
+php tests/ReleaseAudit20270102Test.php
+
 echo "== dry-run must not persist =="
 # Listener::dry_run body (until the next method) must not call hit() or log_unmatched().
 dry_body="$(awk '

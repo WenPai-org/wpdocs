@@ -109,7 +109,7 @@ if (
 	$wpdocs_site_ids = get_sites(
 		array(
 			'fields' => 'ids',
-			'number' => 200,
+			'number' => 0,
 		)
 	);
 	if ( is_array( $wpdocs_site_ids ) ) {

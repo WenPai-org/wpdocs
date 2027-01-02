@@ -204,8 +204,10 @@ final class BookStackClient {
 
 		$url  = $this->base_url . $path;
 		$args = array(
-			'timeout' => $this->timeout,
-			'headers' => array(
+			'timeout'            => $this->timeout,
+			'redirection'        => 0,
+			'reject_unsafe_urls' => true,
+			'headers'            => array(
 				'Authorization' => 'Token ' . $this->token_id . ':' . $this->token_secret,
 				'Accept'        => 'application/json',
 			),
@@ -214,7 +216,7 @@ final class BookStackClient {
 		if ( null !== $this->transport ) {
 			$response = call_user_func( $this->transport, $url, $args );
 		} else {
-			$response = wp_remote_get( $url, $args );
+			$response = wp_safe_remote_get( $url, $args );
 		}
 
 		if ( is_wp_error( $response ) ) {

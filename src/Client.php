@@ -62,15 +62,17 @@ final class Client {
 		if ( $query ) {
 			$url = add_query_arg( array_map( 'rawurlencode', array_map( 'strval', $query ) ), $url );
 		}
-		$res = wp_remote_get(
+		$res = wp_safe_remote_get(
 			$url,
 			array(
-				'timeout'    => 10,
-				'headers'    => array(
+				'timeout'            => 10,
+				'redirection'        => 0,
+				'reject_unsafe_urls' => true,
+				'headers'            => array(
 					'Authorization' => 'Token ' . $token,
 					'Accept'        => 'application/json',
 				),
-				'user-agent' => 'wpdocs/' . WPDOCS_VERSION . '; ' . home_url( '/' ),
+				'user-agent'         => 'wpdocs/' . WPDOCS_VERSION . '; ' . home_url( '/' ),
 			)
 		);
 		if ( is_wp_error( $res ) ) {

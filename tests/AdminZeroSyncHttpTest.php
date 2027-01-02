@@ -67,6 +67,7 @@ if ( ! class_exists( 'WP_Error' ) ) {
 
 function is_wp_error( $t ): bool { return $t instanceof WP_Error; }
 function wp_safe_remote_head( $url, $args = array() ) { $GLOBALS['wpdocs_z_http_calls'][] = array( 'wp_safe_remote_head', $url ); return new WP_Error( 'blocked', 'HTTP must not run during render' ); }
+function wp_safe_remote_get( $url, $args = array() ) { $GLOBALS['wpdocs_z_http_calls'][] = array( 'wp_safe_remote_get', $url ); return new WP_Error( 'blocked', 'HTTP must not run during render' ); }
 function wp_safe_remote_request( $url, $args = array() ) { $GLOBALS['wpdocs_z_http_calls'][] = array( 'wp_safe_remote_request', $url ); return new WP_Error( 'blocked', 'HTTP must not run during render' ); }
 function wp_remote_head( $url, $args = array() ) { $GLOBALS['wpdocs_z_http_calls'][] = array( 'wp_remote_head', $url ); return new WP_Error( 'blocked', 'HTTP must not run during render' ); }
 function wp_remote_get( $url, $args = array() ) { $GLOBALS['wpdocs_z_http_calls'][] = array( 'wp_remote_get', $url ); return new WP_Error( 'blocked', 'HTTP must not run during render' ); }
