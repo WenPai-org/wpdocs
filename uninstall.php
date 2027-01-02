@@ -76,8 +76,6 @@ if ( ! function_exists( 'wpdocs_uninstall_current_site' ) ) {
 	}
 }
 
-wpdocs_uninstall_current_site();
-
 if ( function_exists( 'delete_site_option' ) ) {
 	foreach (
 		array(
@@ -123,6 +121,8 @@ if (
 			}
 		}
 	}
+} else {
+	wpdocs_uninstall_current_site();
 }
 
 if ( function_exists( 'delete_site_transient' ) ) {

@@ -5,6 +5,7 @@
  * Description:       文派文档（WPDocs）：连接站点文档内容来源（保留正文、文档站读取或 Git 写入），提供文档绑定、旧路径跳转与青册文档协同。
  * Version:           0.4.0
  * Requires at least: 6.0
+ * Tested up to:      7.2
  * Requires PHP:      8.0
  * Author:            文派开源
  * Author URI:        https://wpcy.com

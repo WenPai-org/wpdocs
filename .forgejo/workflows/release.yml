@@ -32,6 +32,7 @@ jobs:
         shell: bash
         run: |
           php -v | head -1 || true
+          composer --version || true
           git --version
           rsync --version | head -1 || true
           zip --version | head -2 || true
@@ -157,6 +158,12 @@ jobs:
             exit 1
           fi
           echo "PHP lint passed"
+
+      - name: Install runtime Composer dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          composer install --no-dev --no-interaction --no-progress --prefer-dist --optimize-autoloader
 
       - name: Build reproducible ZIP and manifest
         id: build
